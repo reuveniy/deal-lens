@@ -233,9 +233,54 @@
       "compare": "Compare areas",
       "reality": "What your budget buys",
       "tutor": "Learn the market",
-      "requirements": "Requirement translator"
+      "requirements": "Requirement translator",
+      "advisorsHome": "Mortgage advisors",
+      "workbench": "Client workbench"
     },
     "comingSoon": "Coming soon"
+  },
+  "advisors": {
+    "landing": {
+      "eyebrow": "For mortgage advisors",
+      "title": "Your whole client book — real buying power, in one place",
+      "subtitle": "Add several clients and get each one's purchase budget, binding constraint and matching deals — all under Bank of Israel rules, grounded in deals that actually closed.",
+      "cta": "Open the workbench",
+      "ctaNote": "No sign-in required",
+      "bullet1": "Buying power under Bank of Israel LTV limits (75/70/50) and a 40% payment cap.",
+      "bullet2": "Per client: budget, the binding constraint (income or equity) and matching-deal count.",
+      "bullet3": "Every number is grounded in real deals — when data is thin, we say so plainly.",
+      "grounding": "Numbers are computed deterministically by the mortgage engine over closed deals. Not financial advice."
+    },
+    "workbench": {
+      "title": "Client workbench",
+      "subtitle": "Every client's buying power head to head, under Bank of Israel rules",
+      "label": "Client name / label",
+      "labelPlaceholder": "e.g. The Cohen family",
+      "city": "Target city (optional)",
+      "anyCity": "Any city",
+      "income": "Net monthly income (₪)",
+      "cash": "Cash on hand (₪)",
+      "buyerType": "Buyer type",
+      "single": "First / only home (75%)",
+      "upgrader": "Upgrading home (70%)",
+      "investor": "Investment (50%)",
+      "add": "Add client",
+      "remove": "Remove",
+      "empty": "No clients yet — add one to get started.",
+      "clientCount": "Clients",
+      "totalBudget": "Combined budget",
+      "budget": "Purchase budget",
+      "binding": "Binding constraint",
+      "bindingIncome": "Income",
+      "bindingEquity": "Equity",
+      "maxPayment": "Max monthly payment (40%)",
+      "ltv": "LTV ceiling",
+      "matchingLabel": "Deals within budget",
+      "showDeals": "Show matching deals",
+      "hideDeals": "Hide deals",
+      "notEnough": "Not enough deals in this budget to show responsibly (need 5+). That's not a failure — it's how we avoid guessing.",
+      "note": "Estimate under Bank of Israel LTV (75/70/50), a 40% payment-to-income cap and ~3.5% purchase costs. Not financial advice."
+    }
   },
   "saferoom": {
     "title": "Safe-room (ממ\"ד) premium",

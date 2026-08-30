@@ -6,6 +6,7 @@ import type {
   Nearby,
   OnePager,
   Overview,
+  WorkbenchResult,
 } from '@deallens/shared';
 
 export const sampleDeals: Deal[] = [
@@ -397,6 +398,70 @@ export const requirements = {
   ],
   explanation:
     'הדרישה היקרה ביותר היא הממ"ד — ויתור עליה לבדה פותח 244 עסקאות. תקציב של 2.5 מיליון ₪ הוא המגבלה הבאה. פשרה סבירה: לוותר על הממ"ד או להעלות מעט את התקציב.',
+};
+
+export const workbench: WorkbenchResult = {
+  clientCount: 3,
+  totalBudget: 5423000,
+  clients: [
+    {
+      id: 'seed-1',
+      label: 'משפחת כהן',
+      buyerType: 'single',
+      city: 'חולון',
+      enoughData: true,
+      mortgage: {
+        maxMonthlyPayment: 8800,
+        maxLoanByIncome: 1504000,
+        ltvCeiling: 0.75,
+        budgetByIncome: 2180000,
+        budgetByEquity: 2704000,
+        budget: 2180000,
+        binding: 'income',
+        purchaseCosts: 23600,
+        matchingDeals: 42,
+        sampleDeals,
+      },
+    },
+    {
+      id: 'seed-2',
+      label: 'דנה — משקיעה',
+      buyerType: 'investor',
+      city: null,
+      enoughData: true,
+      mortgage: {
+        maxMonthlyPayment: 12000,
+        maxLoanByIncome: 2052000,
+        ltvCeiling: 0.5,
+        budgetByIncome: 3211000,
+        budgetByEquity: 2318000,
+        budget: 2318000,
+        binding: 'equity',
+        purchaseCosts: 40600,
+        matchingDeals: 130,
+        sampleDeals,
+      },
+    },
+    {
+      id: 'seed-3',
+      label: 'משפחה צעירה',
+      buyerType: 'single',
+      city: 'אורנית',
+      enoughData: false,
+      mortgage: {
+        maxMonthlyPayment: 4000,
+        maxLoanByIncome: 684000,
+        ltvCeiling: 0.75,
+        budgetByIncome: 925000,
+        budgetByEquity: 966000,
+        budget: 925000,
+        binding: 'income',
+        purchaseCosts: 8450,
+        matchingDeals: 3,
+        sampleDeals: sampleDeals.slice(0, 1),
+      },
+    },
+  ],
 };
 
 export const reality = {

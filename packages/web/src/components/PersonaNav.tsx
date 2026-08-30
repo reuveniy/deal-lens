@@ -32,7 +32,13 @@ const PERSONAS: Persona[] = [
   { key: 'sellers', features: [] },
   { key: 'brokers', features: [] },
   { key: 'yazamim', features: [] },
-  { key: 'advisors', features: [] },
+  {
+    key: 'advisors',
+    features: [
+      { key: 'advisorsHome', to: '/advisors' },
+      { key: 'workbench', to: '/advisors/workbench' },
+    ],
+  },
 ];
 
 export function PersonaNav() {
