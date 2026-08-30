@@ -1,8 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { AdminPage } from './pages/admin/AdminPage';
 import { BuyPage } from './pages/buy/BuyPage';
+import { OnePagerPage } from './pages/buy/OnePagerPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,6 +30,9 @@ function Header() {
           {t('buy.nav')}
         </Link>
       </nav>
+      <div className="ms-auto">
+        <LanguageSwitcher />
+      </div>
     </header>
   );
 }
@@ -51,6 +56,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/buy" element={<BuyPage />} />
+          <Route path="/buy/city/:city" element={<OnePagerPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>

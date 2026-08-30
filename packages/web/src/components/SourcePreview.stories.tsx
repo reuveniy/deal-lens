@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SourcePreview, type SourcePreviewData } from './SourcePreview';
 
 const data: SourcePreviewData = {
@@ -48,13 +47,6 @@ const data: SourcePreviewData = {
 const meta: Meta<typeof SourcePreview> = {
   component: SourcePreview,
   title: 'Admin/SourcePreview',
-  decorators: [
-    (Story) => (
-      <QueryClientProvider client={new QueryClient()}>
-        <Story />
-      </QueryClientProvider>
-    ),
-  ],
 };
 export default meta;
 type Story = StoryObj<typeof SourcePreview>;

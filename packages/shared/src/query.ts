@@ -60,3 +60,32 @@ export const AskResponseSchema = z.object({
   citedDealIds: z.array(z.string()),
 });
 export type AskResponse = z.infer<typeof AskResponseSchema>;
+
+export const NearbySchema = z.object({
+  city: z.string().nullable(),
+  detectedCity: z.string().nullable(),
+  detectedCountry: z.string().nullable(),
+  result: QueryResultSchema,
+});
+export type Nearby = z.infer<typeof NearbySchema>;
+
+export const NeighborhoodStatSchema = z.object({
+  city: z.string(),
+  neighborhood: z.string().nullable(),
+  deals: z.number().int().nonnegative(),
+  medianPrice: z.number().nullable(),
+  medianPpsqm: z.number().nullable(),
+});
+export type NeighborhoodStat = z.infer<typeof NeighborhoodStatSchema>;
+
+export const OnePagerSchema = z.object({
+  city: z.string(),
+  totalDeals: z.number().int().nonnegative(),
+  medianPrice: z.number().nullable(),
+  medianPpsqm: z.number().nullable(),
+  byRooms: z.array(
+    z.object({ rooms: z.number(), deals: z.number().int(), medianPrice: z.number().nullable() }),
+  ),
+  neighborhoods: z.array(NeighborhoodStatSchema),
+});
+export type OnePager = z.infer<typeof OnePagerSchema>;

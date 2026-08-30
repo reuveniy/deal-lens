@@ -1,0 +1,141 @@
+{
+  "brand": "DealLens",
+  "admin": {
+    "title": "Dashboard",
+    "nav": "Admin",
+    "login": {
+      "title": "Admin sign-in",
+      "body": "This area is protected — sign in with an allowlisted account.",
+      "devButton": "Dev sign-in (DEV)",
+      "notAdmin": "The signed-in account is not on the admin allowlist."
+    },
+    "tiles": {
+      "requests": "Requests",
+      "llmCost": "LLM cost",
+      "deals": "Deals in memory",
+      "cities": "Localities",
+      "flags": "Flagged clients"
+    },
+    "sources": {
+      "title": "Data sources",
+      "hint": "Updating a source ⇒ recompute + reload into memory",
+      "update": "Update",
+      "running": "Computing…",
+      "rows": "raw rows",
+      "files": "files",
+      "fixed": "fixed file",
+      "lastRecompute": "Last recompute",
+      "recomputeOk": "succeeded",
+      "recomputeFailed": "failed",
+      "recomputeRunning": "running",
+      "recomputeIdle": "—",
+      "conflict": "Another recompute is already running — try again when it finishes.",
+      "swapNote": "The in-memory swap is atomic — on failure the previous store keeps serving.",
+      "dealsNote": "Updating deals downloads the most-populous settlement not yet fetched from nadlan.gov.il (up to ~1,000 deals per settlement when logged out; takes a few minutes).",
+      "memoryNote": "More rows load into memory than the raw source: each asset's prior deals (prevDeals) become their own rows, and the madlan sample joins in — after cleaning and de-duplication.",
+      "phaseDownloading": "Downloading data…",
+      "phaseRecomputing": "Download complete — computing and swapping in memory…"
+    },
+    "llm": {
+      "title": "LLM provider",
+      "provider": "Provider",
+      "noKey": "No key set — the site runs in deterministic mode.",
+      "keyEnding": "Key ending in ",
+      "validatedAt": "validated",
+      "rotate": "Rotate key",
+      "apiKey": "API key",
+      "save": "Validate and save",
+      "saving": "Validating…",
+      "invalid": "Key validation failed — the key was not saved.",
+      "saved": "Key validated and rotated.",
+      "kindApi": "API key",
+      "kindSubscription": "Claude subscription (Max)",
+      "keyHint": "Anthropic accepts an API key (sk-ant-api…) or a subscription token from claude setup-token (sk-ant-oat…). A subscription token counts against your plan quota — fine for development and demos.",
+      "workspaceId": "Workspace ID (wrkspc_…) — for identity-linked keys",
+      "workspaceRequired": "This key is identity-linked and Anthropic requires a Workspace ID (the literal 'default' is rejected by the API). Copy the Default workspace's id from console.anthropic.com → Settings → Workspaces → Default → Workspace ID (starts with wrkspc_), paste it and try again."
+    },
+    "scraper": {
+      "title": "Flagged clients — scraping protection",
+      "empty": "No flagged clients.",
+      "client": "Client ID",
+      "reqPerHour": "Requests/hour",
+      "pattern": "Pattern",
+      "flaggedAt": "Flagged",
+      "poisoned": "Fake responses",
+      "unflag": "Unflag"
+    },
+    "store": {
+      "swappedAt": "Swapped",
+      "reload": "Reload"
+    },
+    "preview": {
+      "showing": "Rows {{from}}–{{to}} of {{total}} (clean, in memory)",
+      "hoverHint": "Blue values were changed by cleaning — hover to see the original value",
+      "originalPrefix": "original:",
+      "prev": "Prev",
+      "next": "Next"
+    },
+    "quality": {
+      "title": "Data quality — madlan file (raw)",
+      "hint": "Only anomalies actually found are shown; the in-memory cleaning handles them all",
+      "clean": "No anomalies found in the file."
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong — try refreshing.",
+    "close": "Close"
+  },
+  "buy": {
+    "title": "Buyers — Ask the deals",
+    "nav": "Buyers",
+    "askPlaceholder": "Ask anything: \"how much for a 4-room with a safe room in Holon?\"",
+    "askButton": "Ask",
+    "asking": "Checking the deals…",
+    "examples": "Examples",
+    "example1": "How much for a 3-room in Tel Aviv-Yafo?",
+    "example2": "Renovated apartments in Holon in the last year",
+    "example3": "A private house in Oranit up to 3 million",
+    "evidence": "Based on {{count}} deals",
+    "source": "Tax Authority and reported sources",
+    "fallbackBanner": "Limited mode — the answer was computed without the language model (keyword search). The table data is complete and accurate.",
+    "notEnough": "Not enough data to answer responsibly — only {{count}} relevant deals were found (at least 5 needed). That's not a failure; it's how we avoid guessing.",
+    "noAnswer": "The model did not return a grounded answer — the full data is in the table below.",
+    "results": "{{total}} matching deals",
+    "medianPrice": "Median price",
+    "medianPpsqm": "Median ₪/sqm",
+    "table": {
+      "address": "Address",
+      "city": "City",
+      "rooms": "Rooms",
+      "sqm": "sqm",
+      "floor": "Floor",
+      "date": "Date",
+      "price": "Price",
+      "ppsqm": "₪/sqm",
+      "showing": "Showing {{shown}} of {{total}}"
+    },
+    "nearbyTitle": "Deals in your area",
+    "nearbyDetected": "Detected {{city}} from your network location",
+    "nearbyFallback": "Showing deals in {{city}}",
+    "viewOnePager": "Full neighborhood page for {{city}} ←"
+  },
+  "onepager": {
+    "title": "{{city}} — market overview",
+    "totalDeals": "Deals (12 months)",
+    "medianPrice": "Median price",
+    "medianPpsqm": "Median ₪/sqm",
+    "byRooms": "Median price by rooms",
+    "rooms": "Rooms",
+    "deals": "Deals",
+    "neighborhoods": "Neighborhoods",
+    "neighborhood": "Neighborhood",
+    "ppsqm": "₪/sqm",
+    "generated": "This page is computed from identified deals and refreshes on every data update"
+  },
+  "lang": {
+    "label": "Language",
+    "he": "עברית",
+    "en": "English"
+  }
+}

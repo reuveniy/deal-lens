@@ -1,4 +1,11 @@
-import type { AskResponse, LlmKeyStatus, Overview, ScraperFlag } from '@deallens/shared';
+import type {
+  AskResponse,
+  LlmKeyStatus,
+  Nearby,
+  OnePager,
+  Overview,
+  ScraperFlag,
+} from '@deallens/shared';
 
 class ApiError extends Error {
   constructor(
@@ -23,6 +30,8 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 export const api = {
   ask: (question: string) =>
     request<AskResponse>('/api/ask', { method: 'POST', body: JSON.stringify({ question }) }),
+  nearby: () => request<Nearby>('/api/nearby'),
+  onePager: (city: string) => request<OnePager>(`/api/onepager/${encodeURIComponent(city)}`),
   me: () => request<{ email: string | null; isAdmin: boolean }>('/api/auth/me'),
   devLogin: () => request<{ email: string }>('/api/auth/dev-login', { method: 'POST', body: '{}' }),
   overview: () => request<Overview>('/api/admin/overview'),

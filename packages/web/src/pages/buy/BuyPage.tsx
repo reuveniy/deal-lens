@@ -1,10 +1,12 @@
 import type { AskResponse } from '@deallens/shared';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link as RouterLink } from 'react-router-dom';
 import { api } from '../../api/client';
 import { AnswerCard } from '../../components/AnswerCard';
 import { DealsTable } from '../../components/DealsTable';
+import { StatRow, fmtPriceShort } from '../../components/StatRow';
 
 export function BuyPage() {
   const { t } = useTranslation();
@@ -13,6 +15,7 @@ export function BuyPage() {
   const ask = useMutation({
     mutationFn: (q: string) => api.ask(q),
   });
+  const nearby = useQuery({ queryKey: ['nearby'], queryFn: api.nearby, staleTime: 5 * 60_000 });
 
   const submit = (q: string) => {
     const trimmed = q.trim();
@@ -76,6 +79,38 @@ export function BuyPage() {
           <AnswerCard response={response} />
           <DealsTable deals={response.result.deals} total={response.result.totalMatches} />
         </div>
+      ) : nearby.data && nearby.data.city ? (
+        <section className="flex flex-col gap-3">
+          <div className="flex items-baseline gap-2">
+            <h2 className="font-display text-xl font-semibold">{t('buy.nearbyTitle')}</h2>
+            <span className="text-[12.5px] text-faint">
+              {nearby.data.detectedCity
+                ? t('buy.nearbyDetected', { city: nearby.data.detectedCity })
+                : t('buy.nearbyFallback', { city: nearby.data.city })}
+            </span>
+          </div>
+          <StatRow
+            stats={[
+              {
+                label: t('buy.medianPrice'),
+                value: fmtPriceShort(nearby.data.result.aggregates.medianPrice),
+              },
+              {
+                label: t('buy.medianPpsqm'),
+                value: nearby.data.result.aggregates.medianPpsqm
+                  ? `${nearby.data.result.aggregates.medianPpsqm.toLocaleString('he-IL')} ₪`
+                  : '—',
+              },
+            ]}
+          />
+          <DealsTable deals={nearby.data.result.deals} total={nearby.data.result.totalMatches} />
+          <RouterLink
+            to={`/buy/city/${encodeURIComponent(nearby.data.city)}`}
+            className="text-[14px] font-semibold text-primary hover:text-primary-strong"
+          >
+            {t('buy.viewOnePager', { city: nearby.data.city })}
+          </RouterLink>
+        </section>
       ) : null}
     </div>
   );

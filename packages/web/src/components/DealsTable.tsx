@@ -43,8 +43,8 @@ export function DealsTable({ deals, total }: DealsTableProps) {
                 <td className="px-3 py-2">{fmtNum(d.rooms)}</td>
                 <td className="px-3 py-2">{fmtNum(d.size_sqm)}</td>
                 <td className="px-3 py-2">{fmtNum(d.floor)}</td>
-                <td className="px-3 py-2" dir="ltr">
-                  {d.deal_date ?? '—'}
+                <td className="px-3 py-2 text-start">
+                  <span dir="ltr">{d.deal_date ?? '—'}</span>
                 </td>
                 <td className="px-3 py-2 font-medium">{fmtPrice(d.price_nis)}</td>
                 <td className="px-3 py-2">{fmtNum(d.price_per_sqm_calc)}</td>

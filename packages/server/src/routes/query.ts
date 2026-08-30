@@ -3,8 +3,11 @@ import { QuerySpecSchema } from '@deallens/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { poisonResult } from '../antiscrape/poison.ts';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
+import { clientIp, geolocate } from '../engine/geo.ts';
+import { buildOnePager } from '../engine/onepager.ts';
 import { executeQuery } from '../engine/query.ts';
 import type { StoreHolder } from '../engine/store.ts';
+import { AskCache } from '../llm/askCache.ts';
 import { fallbackCompile } from '../llm/fallback.ts';
 import type { LlmSpine } from '../llm/provider.ts';
 import { scraperPoisoned } from '../metrics/index.ts';
@@ -21,6 +24,7 @@ const KNOWN_CONDITIONS = ['חדש מקבלן', 'משופץ', 'שמור', 'במצ
 /** Public buyer endpoints: deterministic /api/query and the LLM spine /api/ask. */
 export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void {
   const { holder, spine, tracker } = deps;
+  const askCache = new AskCache();
 
   const guard = (request: FastifyRequest): string => {
     const clientId = trackClient(request, tracker);
@@ -48,6 +52,15 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
       return reply.code(400).send({ error: 'invalid_question' });
 
     const store = holder.get();
+    const flagged = tracker.isFlagged(clientId);
+
+    // Cache hit: identical question over the same dataset, non-scraper — skip
+    // the LLM entirely. Flagged clients bypass the cache (poison per request).
+    if (!flagged) {
+      const cached = askCache.get(question, store.builtAt);
+      if (cached) return cached;
+    }
+
     const context = {
       cities: store.cities,
       propertyTypes: KNOWN_PROPERTY_TYPES,
@@ -63,8 +76,7 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     if (spec === null) spec = fallbackCompile(question, store.cities);
 
     let result = executeQuery(store, spec);
-    const poisoned = tracker.isFlagged(clientId);
-    if (poisoned) {
+    if (flagged) {
       result = poisonResult(result, clientId);
       tracker.recordPoisoned(clientId);
       scraperPoisoned.inc();
@@ -80,7 +92,33 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
       mode,
       citedDealIds: result.deals.slice(0, 5).map((d) => d.deal_id),
     };
+    // cache only genuine (non-poisoned) answers
+    if (!flagged) askCache.set(question, store.builtAt, response);
     return response;
+  });
+
+  // Nearby deals seeded from the client IP's city (buyer landing).
+  app.get('/api/nearby', async (request) => {
+    guard(request);
+    const store = holder.get();
+    const fallbackCity = store.cities[0] ?? '';
+    const geo = await geolocate(clientIp(request), store, fallbackCity);
+    const result = executeQuery(store, geo.city ? { city: geo.city, months_back: 12 } : {});
+    return {
+      city: geo.city || null,
+      detectedCity: geo.detectedCity,
+      detectedCountry: geo.detectedCountry,
+      result,
+    };
+  });
+
+  // Neighborhood one-pager for a city (pre-generatable market brief).
+  app.get('/api/onepager/:city', async (request, reply) => {
+    guard(request);
+    const city = decodeURIComponent((request.params as { city: string }).city);
+    const onePager = buildOnePager(holder.get(), city);
+    if (!onePager) return reply.code(404).send({ error: 'unknown_city' });
+    return onePager;
   });
 }
 

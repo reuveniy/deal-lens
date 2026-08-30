@@ -1,0 +1,206 @@
+import type { AskResponse, Deal, Nearby, OnePager, Overview } from '@deallens/shared';
+
+export const sampleDeals: Deal[] = [
+  {
+    deal_id: 'N5000-0001',
+    city: 'תל אביב-יפו',
+    settlement_code: 5000,
+    neighborhood: 'המשתלה',
+    street: 'מרדכי זעירא',
+    property_type: 'דירה',
+    rooms: 3,
+    size_sqm: 72,
+    floor: 2,
+    total_floors: 4,
+    year_built: 2004,
+    condition: null,
+    has_elevator: true,
+    has_parking: false,
+    has_balcony: null,
+    has_safe_room: true,
+    deal_date: '2026-07-06',
+    price_nis: 3450000,
+    price_per_sqm: 47917,
+    source: 'רשות המסים',
+    price_per_sqm_calc: 47917,
+  },
+  {
+    deal_id: 'N5000-0005',
+    city: 'תל אביב-יפו',
+    settlement_code: 5000,
+    neighborhood: 'נופי ים',
+    street: 'שדרות נורדאו',
+    property_type: 'דירה',
+    rooms: 4,
+    size_sqm: 105,
+    floor: 5,
+    total_floors: 8,
+    year_built: 2015,
+    condition: 'משופץ',
+    has_elevator: true,
+    has_parking: true,
+    has_balcony: true,
+    has_safe_room: true,
+    deal_date: '2026-06-06',
+    price_nis: 4610000,
+    price_per_sqm: 43905,
+    source: 'רשות המסים',
+    price_per_sqm_calc: 43905,
+  },
+];
+
+export const askLlm: AskResponse = {
+  result: {
+    spec: { city: 'תל אביב-יפו', rooms_min: 3, rooms_max: 3 },
+    aggregates: {
+      count: 162,
+      medianPrice: 3744500,
+      medianPpsqm: 47900,
+      minPrice: 180000,
+      maxPrice: 9625000,
+    },
+    deals: sampleDeals,
+    totalMatches: 164,
+    enoughData: true,
+  },
+  narration:
+    'דירת 3 חדרים בתל אביב-יפו עולה בחציון 3.74 מיליון ₪ בשנה האחרונה, על סמך 162 עסקאות. הטווח נע בין 180,000 ₪ ל-9,625,000 ₪.',
+  mode: 'llm',
+  citedDealIds: ['N5000-0001', 'N5000-0005'],
+};
+
+export const askFallback: AskResponse = {
+  ...askLlm,
+  narration: null,
+  mode: 'fallback',
+};
+
+export const askNotEnough: AskResponse = {
+  result: {
+    spec: { city: 'אורנית', rooms_min: 6 },
+    aggregates: {
+      count: 3,
+      medianPrice: 4200000,
+      medianPpsqm: 21000,
+      minPrice: 3800000,
+      maxPrice: 4900000,
+    },
+    deals: sampleDeals.slice(0, 1),
+    totalMatches: 3,
+    enoughData: false,
+  },
+  narration: null,
+  mode: 'llm',
+  citedDealIds: [],
+};
+
+export const nearby: Nearby = {
+  city: 'תל אביב-יפו',
+  detectedCity: 'Tel Aviv',
+  detectedCountry: 'Israel',
+  result: askLlm.result,
+};
+
+export const onePager: OnePager = {
+  city: 'תל אביב-יפו',
+  totalDeals: 1490,
+  medianPrice: 3744500,
+  medianPpsqm: 47900,
+  byRooms: [
+    { rooms: 2, deals: 215, medianPrice: 2850000 },
+    { rooms: 3, deals: 162, medianPrice: 3744500 },
+    { rooms: 4, deals: 161, medianPrice: 4610000 },
+    { rooms: 5, deals: 90, medianPrice: 6200000 },
+  ],
+  neighborhoods: [
+    {
+      city: 'תל אביב-יפו',
+      neighborhood: 'המשתלה',
+      deals: 41,
+      medianPrice: 3620000,
+      medianPpsqm: 47900,
+    },
+    {
+      city: 'תל אביב-יפו',
+      neighborhood: 'נופי ים',
+      deals: 33,
+      medianPrice: 5100000,
+      medianPpsqm: 56000,
+    },
+    {
+      city: 'תל אביב-יפו',
+      neighborhood: 'הצפון הישן',
+      deals: 28,
+      medianPrice: 4800000,
+      medianPpsqm: 52000,
+    },
+  ],
+};
+
+export const adminOverview: Overview = {
+  store: {
+    dealsLoaded: 8717,
+    cities: ['תל אביב-יפו', 'חולון', 'אורנית'],
+    swappedAt: '2026-08-30T03:12:00Z',
+  },
+  madlanQuality: [
+    { id: 'duplicate_deal_id', label: 'שורות עם deal_id כפול', count: 10 },
+    { id: 'exact_duplicate_rows', label: 'שורות כפולות במדויק', count: 6 },
+  ],
+  recompute: {
+    state: 'ok',
+    phase: null,
+    startedAt: null,
+    finishedAt: '2026-08-30T03:12:00Z',
+    error: null,
+    trigger: 'deals',
+  },
+  sources: [
+    {
+      id: 'deals',
+      label: 'עסקאות (nadlan.gov.il)',
+      rows: 4638,
+      files: 9,
+      fetchedAt: '2026-08-30T00:22:00Z',
+      updatable: true,
+    },
+    {
+      id: 'madlan',
+      label: 'דגימת מדלן (קובץ האתגר)',
+      rows: 530,
+      files: 1,
+      fetchedAt: '2026-08-27T00:00:00Z',
+      updatable: false,
+    },
+    {
+      id: 'settlements',
+      label: 'יישובים (data.gov.il)',
+      rows: 1310,
+      files: 1,
+      fetchedAt: '2026-08-29T22:49:00Z',
+      updatable: true,
+    },
+  ],
+  requestsToday: 9412,
+  llm: {
+    provider: 'anthropic',
+    keyLast4: '8f2k',
+    validatedAt: '2026-08-30T09:14:00Z',
+    costTodayUsd: 11.2,
+  },
+  scraperFlags: 2,
+};
+
+/** Stub window.fetch for page stories, routing by URL to a fixture. */
+export function mockFetch(routes: Record<string, unknown>): () => void {
+  const original = window.fetch;
+  window.fetch = (input: RequestInfo | URL) => {
+    const url = typeof input === 'string' ? input : input.toString();
+    const match = Object.keys(routes).find((r) => url.includes(r));
+    const body = match ? routes[match] : { error: 'not_mocked' };
+    return Promise.resolve(new Response(JSON.stringify(body), { status: match ? 200 : 404 }));
+  };
+  return () => {
+    window.fetch = original;
+  };
+}

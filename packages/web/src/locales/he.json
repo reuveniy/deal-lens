@@ -114,6 +114,28 @@
       "price": "מחיר",
       "ppsqm": "₪/מ\"ר",
       "showing": "מציג {{shown}} מתוך {{total}}"
-    }
+    },
+    "nearbyTitle": "עסקאות באזור שלך",
+    "nearbyDetected": "זוהתה עיר {{city}} לפי מיקום הרשת שלך",
+    "nearbyFallback": "מציג עסקאות ב{{city}}",
+    "viewOnePager": "דף שכונה מלא ל{{city}} ←"
+  },
+  "onepager": {
+    "title": "{{city}} — סקירת שוק",
+    "totalDeals": "עסקאות (12 חודשים)",
+    "medianPrice": "מחיר חציוני",
+    "medianPpsqm": "₪ למ\"ר חציוני",
+    "byRooms": "מחיר חציוני לפי חדרים",
+    "rooms": "חדרים",
+    "deals": "עסקאות",
+    "neighborhoods": "שכונות",
+    "neighborhood": "שכונה",
+    "ppsqm": "₪/מ\"ר",
+    "generated": "הדף מחושב מעסקאות מזוהות ומתעדכן בכל רענון נתונים"
+  },
+  "lang": {
+    "label": "שפה",
+    "he": "עברית",
+    "en": "English"
   }
 }

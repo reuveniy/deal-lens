@@ -62,3 +62,10 @@ export const llmRequests = new client.Counter({
   labelNames: ['stage', 'outcome'] as const,
   registers: [registry],
 });
+
+export const llmCacheEvents = new client.Counter({
+  name: 'llm_cache_events_total',
+  help: 'Ask-response cache hits and misses',
+  labelNames: ['event'] as const,
+  registers: [registry],
+});
