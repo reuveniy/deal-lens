@@ -1,6 +1,7 @@
 import type {
   AskResponse,
   Bank,
+  BrokerCompsResult,
   ComparisonInput,
   ComparisonResult,
   DelegationStatus,
@@ -41,7 +42,7 @@ class ApiError extends Error {
 }
 
 const withLocale = (url: string): string =>
-  url + (url.includes('?') ? '&' : '?') + `locale=${i18n.language}`;
+  `${url}${url.includes('?') ? '&' : '?'}locale=${i18n.language}`;
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const isForm = typeof FormData !== 'undefined' && init?.body instanceof FormData;
@@ -194,6 +195,11 @@ export const api = {
     request<WorkbenchResult>(withLocale('/api/advisors/workbench'), {
       method: 'POST',
       body: JSON.stringify({ clients }),
+    }),
+  brokerComps: (description: string) =>
+    request<BrokerCompsResult>(withLocale('/api/brokers/comps'), {
+      method: 'POST',
+      body: JSON.stringify({ description }),
     }),
 };
 

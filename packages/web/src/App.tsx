@@ -7,6 +7,8 @@ import { PersonaNav } from './components/PersonaNav';
 import { AdminPage } from './pages/admin/AdminPage';
 import { AdvisorsPage } from './pages/advisors/AdvisorsPage';
 import { WorkbenchPage } from './pages/advisors/WorkbenchPage';
+import { BrokerCompsPage } from './pages/brokers/BrokerCompsPage';
+import { BrokersPage } from './pages/brokers/BrokersPage';
 import { BuyPage } from './pages/buy/BuyPage';
 import { ComparePage } from './pages/buy/ComparePage';
 import { FairDealPage } from './pages/buy/FairDealPage';
@@ -82,6 +84,8 @@ export default function App() {
           <Route path="/advisors/workbench" element={<WorkbenchPage />} />
           <Route path="/sell" element={<SellPage />} />
           <Route path="/sell/pricing" element={<PricingPage />} />
+          <Route path="/brokers" element={<BrokersPage />} />
+          <Route path="/brokers/comps" element={<BrokerCompsPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>
