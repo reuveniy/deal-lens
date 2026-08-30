@@ -89,7 +89,6 @@ export type MortgageApplication = z.infer<typeof MortgageApplicationSchema>;
 
 export const DelegationStatusSchema = z.object({
   platformConfigured: z.boolean(), // admin set the platform sender account
-  userGranted: z.boolean(), // this user granted send-on-behalf
   senderAddress: z.string().nullable(),
 });
 export type DelegationStatus = z.infer<typeof DelegationStatusSchema>;

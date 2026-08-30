@@ -13,10 +13,10 @@ import { config } from '../config.ts';
 import type { MailSender } from '../mail/sender.ts';
 import { JsonState } from '../state/jsonState.ts';
 
-// Per-user send-on-behalf grant + uploaded salary docs live on the volume.
+// Per-user uploaded salary docs + phone live on the volume (no delegation grant).
 const GrantSchema = z.record(
   z.string(), // email
-  z.object({ granted: z.boolean(), phone: z.string().nullable(), docs: z.array(z.string()) }),
+  z.object({ phone: z.string().nullable(), docs: z.array(z.string()) }),
 );
 
 export interface BankDeps {
@@ -37,33 +37,13 @@ export function registerBankRoutes(app: FastifyInstance, deps: BankDeps): void {
   // Static bank list (with brand info for the UI).
   app.get('/api/banks', async () => ({ banks: BANKS }));
 
-  // Delegation status for the current user + whether the platform sender is set.
-  app.get('/api/mortgage/delegation', async (request): Promise<DelegationStatus> => {
-    const email = requireUser(request);
-    const g = email ? grants.load()[email] : undefined;
+  // Whether the platform sender is configured (the only send prerequisite now —
+  // emails go from the platform with Reply-To the buyer; no delegation step).
+  app.get('/api/mortgage/delegation', async (): Promise<DelegationStatus> => {
     return {
       platformConfigured: mail.configured(),
-      userGranted: g?.granted ?? false,
       senderAddress: mail.address(),
     };
-  });
-
-  // Validate send-on-behalf — the buyer does NOT self-approve. Delegation is
-  // granted only when the system PROVES it can send on the buyer's behalf: it
-  // sends a one-time coded email from the platform (Reply-To the buyer) to the
-  // platform's own inbox and confirms via IMAP that it arrived (matching the
-  // code in the subject). Only on a confirmed round-trip is the grant recorded.
-  app.post('/api/mortgage/delegation/validate', async (request, reply) => {
-    const email = requireUser(request);
-    if (!email) return reply.code(401).send({ error: 'not_authenticated' });
-    if (!mail.configured())
-      return reply.code(503).send({ granted: false, reason: 'platform_not_configured' });
-    const verified = await mail.verifyDelegation(email);
-    if (!verified) return reply.code(422).send({ granted: false, reason: 'verification_failed' });
-    const all = grants.load();
-    all[email] = { granted: true, phone: all[email]?.phone ?? null, docs: all[email]?.docs ?? [] };
-    grants.save(all);
-    return { granted: true, validated: true };
   });
 
   // Upload one salary document (PDF/scan). Requires login + multipart.
@@ -81,7 +61,7 @@ export function registerBankRoutes(app: FastifyInstance, deps: BankDeps): void {
     const buf = await file.toBuffer();
     writeFileSync(dest, buf);
     const all = grants.load();
-    const g = all[email] ?? { granted: false, phone: null, docs: [] };
+    const g = all[email] ?? { phone: null, docs: [] };
     g.docs = [...g.docs, dest].slice(-3); // keep the last 3
     all[email] = g;
     grants.save(all);
@@ -89,7 +69,7 @@ export function registerBankRoutes(app: FastifyInstance, deps: BankDeps): void {
   });
 
   // Send the mortgage-approval requests to the selected banks (requires login,
-  // granted delegation, phone, and >=1 salary doc).
+  // a configured platform sender, phone, and >=1 salary doc — no delegation step).
   app.post('/api/mortgage/send', async (request, reply) => {
     const email = requireUser(request);
     if (!email) return reply.code(401).send({ error: 'not_authenticated' });
@@ -97,10 +77,9 @@ export function registerBankRoutes(app: FastifyInstance, deps: BankDeps): void {
     if (!parsed.success) return reply.code(400).send({ error: 'invalid_application' });
     if (!mail.configured()) return reply.code(503).send({ error: 'platform_not_configured' });
     const all = grants.load();
-    const g = all[email];
-    if (!g?.granted) return reply.code(412).send({ error: 'delegation_not_granted' });
+    const g = all[email] ?? { phone: null, docs: [] };
     if (g.docs.length === 0) return reply.code(412).send({ error: 'no_documents' });
-    // persist phone on the grant
+    // persist phone alongside the docs
     g.phone = parsed.data.phone;
     all[email] = g;
     grants.save(all);

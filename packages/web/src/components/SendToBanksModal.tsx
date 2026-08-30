@@ -34,11 +34,6 @@ export function SendToBanksModal({
     mutationFn: (f: File) => api.uploadDocument(f),
     onSuccess: (r) => setDocCount(r.uploaded),
   });
-  const validate = useMutation({
-    mutationFn: api.validateDelegation,
-    onSuccess: () => delegation.refetch(),
-    onError: () => delegation.refetch(),
-  });
   const send = useMutation({ mutationFn: api.sendToBanks });
 
   const toggle = (id: string) =>
@@ -49,7 +44,6 @@ export function SendToBanksModal({
     selected.length > 0 &&
     /^0\d{1,2}-?\d{7}$/.test(phone) &&
     docCount > 0 &&
-    d?.userGranted === true &&
     d?.platformConfigured === true;
 
   const doSend = () => {
@@ -180,39 +174,15 @@ export function SendToBanksModal({
                 </div>
               </Section>
 
-              <Section title={t('sendbank.stepDelegation')}>
-                {!d?.platformConfigured ? (
-                  <div className="rounded-lg border border-premium-line bg-premium-tint px-3 py-2 text-[13px] text-premium">
-                    {t('sendbank.notConfigured')}
-                  </div>
-                ) : d.userGranted ? (
-                  <div className="text-[14px] font-medium text-primary-strong">
-                    {t('sendbank.granted')}
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-2">
-                    <div className="text-[13px] text-muted">{t('sendbank.delegationIntro')}</div>
-                    <div className="rounded-lg bg-line-soft px-3 py-2 text-[12.5px] leading-relaxed">
-                      {t('sendbank.delegationHelp', { sender: d.senderAddress ?? '—' })}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => validate.mutate()}
-                        disabled={validate.isPending}
-                        className="rounded-lg border border-line px-3 py-1.5 text-[13px] font-medium disabled:opacity-50"
-                      >
-                        {validate.isPending ? t('sendbank.validating') : t('sendbank.validate')}
-                      </button>
-                      {validate.isError ? (
-                        <span className="text-[12px] text-danger">
-                          {t('sendbank.notConfigured')}
-                        </span>
-                      ) : null}
-                    </div>
-                  </div>
-                )}
-              </Section>
+              {!d?.platformConfigured ? (
+                <div className="rounded-lg border border-premium-line bg-premium-tint px-3 py-2 text-[13px] text-premium">
+                  {t('sendbank.notConfigured')}
+                </div>
+              ) : (
+                <div className="rounded-lg bg-line-soft px-3 py-2 text-[12.5px] leading-relaxed text-muted">
+                  {t('sendbank.sendNote', { sender: d.senderAddress ?? '—' })}
+                </div>
+              )}
 
               {error ? <div className="text-[13px] text-danger">{error}</div> : null}
               <button

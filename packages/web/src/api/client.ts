@@ -190,10 +190,6 @@ export const api = {
     }),
   banks: () => request<{ banks: Bank[] }>('/api/banks'),
   delegation: () => request<DelegationStatus>('/api/mortgage/delegation'),
-  validateDelegation: () =>
-    request<{ granted: boolean; validated?: boolean }>('/api/mortgage/delegation/validate', {
-      method: 'POST',
-    }),
   uploadDocument: (file: File) => {
     const fd = new FormData();
     fd.append('file', file);

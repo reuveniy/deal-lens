@@ -523,7 +523,8 @@
     "sentPartial": "Some requests failed — see details.",
     "close": "Close",
     "validate": "Validate",
-    "validating": "Validating…"
+    "validating": "Validating…",
+    "sendNote": "Requests are sent from the platform account ({{sender}}) with your email as Reply-To — bank replies come straight to you."
   },
   "compare": {
     "title": "Compare areas",
