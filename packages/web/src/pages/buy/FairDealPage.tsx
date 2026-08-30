@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
+import { CitySelect } from '../../components/CitySelect';
 import { DealsTable } from '../../components/DealsTable';
 import { FairDealCard } from '../../components/FairDealCard';
 
@@ -34,7 +35,7 @@ export function FairDealPage() {
 
       <div className="grid gap-3 rounded-2xl border border-line bg-surface p-4 md:grid-cols-2">
         <Field label={t('fairdeal.city')}>
-          <input value={city} onChange={(e) => setCity(e.target.value)} className="input" />
+          <CitySelect value={city} onChange={setCity} className="input" />
         </Field>
         <Field label={t('fairdeal.rooms')}>
           <input

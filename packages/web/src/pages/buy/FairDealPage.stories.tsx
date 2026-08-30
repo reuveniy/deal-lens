@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fairDeal, mockFetch } from '../../stories/fixtures';
+import { cities, fairDeal, mockFetch } from '../../stories/fixtures';
 import { FairDealPage } from './FairDealPage';
 
 const meta: Meta<typeof FairDealPage> = {
@@ -7,7 +7,7 @@ const meta: Meta<typeof FairDealPage> = {
   title: 'Buy/Pages/FairDealPage',
   decorators: [
     (Story) => {
-      mockFetch({ '/api/fairdeal': fairDeal });
+      mockFetch({ '/api/fairdeal': fairDeal, '/api/cities': cities });
       return <Story />;
     },
   ],
