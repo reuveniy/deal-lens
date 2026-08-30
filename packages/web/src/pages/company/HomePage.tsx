@@ -27,7 +27,7 @@ export function HomePage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-14 px-6 py-12">
       {/* hero */}
       <section className="flex flex-col items-center gap-5 text-center">
-        <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight text-ink">
+        <h1 className="max-w-3xl font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
           {t('company.home.heroTitle')}
         </h1>
         <p className="max-w-2xl text-[16px] leading-relaxed text-muted">

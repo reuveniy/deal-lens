@@ -15,7 +15,7 @@ export function AdvisorsPage() {
         <span className="w-fit rounded-full bg-primary-tint px-3 py-1 text-[12.5px] font-semibold text-primary-strong">
           {t('advisors.landing.eyebrow')}
         </span>
-        <h1 className="font-display text-4xl font-bold leading-tight">
+        <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
           {t('advisors.landing.title')}
         </h1>
         <p className="max-w-2xl text-[17px] text-muted">{t('advisors.landing.subtitle')}</p>

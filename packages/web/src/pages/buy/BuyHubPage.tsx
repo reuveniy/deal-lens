@@ -25,7 +25,9 @@ export function BuyHubPage() {
         <span className="w-fit rounded-full bg-primary-tint px-3 py-1 text-[12.5px] font-medium text-primary-strong">
           {t('buyhub.badge')}
         </span>
-        <h1 className="font-display text-4xl font-bold leading-tight">{t('buyhub.title')}</h1>
+        <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
+          {t('buyhub.title')}
+        </h1>
         <p className="max-w-2xl text-[17px] leading-relaxed text-muted">{t('buyhub.subtitle')}</p>
         <div className="flex flex-wrap items-center gap-3">
           <Link to="/buy/ask" className="rounded-xl bg-primary px-6 py-3 font-semibold text-white">
