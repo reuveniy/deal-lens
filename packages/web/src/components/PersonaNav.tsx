@@ -36,6 +36,8 @@ const PERSONAS: Persona[] = [
     features: [
       { key: 'sellHome', to: '/sell' },
       { key: 'pricing', to: '/sell/pricing' },
+      { key: 'retrospective', to: '/sell/retrospective' },
+      { key: 'renovation', to: '/sell/renovation' },
     ],
   },
   {
