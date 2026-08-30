@@ -642,7 +642,8 @@
     "thesisTitle": "Investment thesis",
     "thesisCited": "Every figure links to the comparable deals.",
     "thesisInsufficient": "Not enough area deals to ground a thesis ({{count}} only, need 5+).",
-    "thesisNone": "The model did not return a grounded thesis — the numbers above are computed from the deals."
+    "thesisNone": "The model did not return a grounded thesis — the numbers above are computed from the deals.",
+    "more": "Show 2 more"
   },
   "auth": {
     "signInGoogle": "Sign in with Google",

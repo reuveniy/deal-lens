@@ -102,7 +102,11 @@ export function FlipScreenerPage() {
   const [city, setCity] = useState('');
   const [budget, setBudget] = useState('');
   const [minRoi, setMinRoi] = useState('');
-  const screen = useMutation({ mutationFn: (i: FlipScreenerInput) => api.screener(i) });
+  const [visible, setVisible] = useState(2); // show 2, reveal 2 more per click
+  const screen = useMutation({
+    mutationFn: (i: FlipScreenerInput) => api.screener(i),
+    onSuccess: () => setVisible(2),
+  });
 
   const submit = () =>
     screen.mutate({
@@ -178,9 +182,18 @@ export function FlipScreenerPage() {
                 areas: fmt.num(r.areasCovered),
               })}
             </div>
-            {r.opportunities.map((opp, i) => (
+            {r.opportunities.slice(0, visible).map((opp, i) => (
               <OpportunityCard key={opp.deal.deal_id} opp={opp} rank={i + 1} />
             ))}
+            {visible < r.opportunities.length ? (
+              <button
+                type="button"
+                onClick={() => setVisible((v) => v + 2)}
+                className="mx-auto w-fit rounded-xl border border-line px-6 py-2.5 text-[14px] font-medium text-muted hover:border-primary-soft"
+              >
+                {t('invest.more')}
+              </button>
+            ) : null}
           </div>
         )
       ) : null}

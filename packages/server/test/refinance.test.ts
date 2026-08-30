@@ -67,7 +67,7 @@ describe('monthlyPayment', () => {
 });
 
 describe('refinanceRadar', () => {
-  test('flags only deals whose rate dropped > 2pp, with positive savings', () => {
+  test('flags only deals whose rate dropped past the threshold, with positive savings', () => {
     const store = new DealStore(
       [
         deal({ deal_date: '2008-06-01', price_nis: 2_000_000 }), // 4.0 -> 3.5, drop 0.5 (no)

@@ -10,7 +10,7 @@ export type RatePoint = z.infer<typeof RatePointSchema>;
 export const REFI_LTV = 0.7; // assumed loan-to-value at purchase
 export const REFI_TERM_MONTHS = 300; // assumed 25-year mortgage
 export const REFI_PRIME_MARGIN = 1.5; // mortgage rate ≈ BoI policy rate + prime margin
-export const REFI_MIN_DROP_PCT = 2; // suggest refinancing when the rate fell by > 2pp
+export const REFI_MIN_DROP_PCT = 1.5; // suggest refinancing when the rate fell by > 1.5pp
 
 /** The BoI rate in effect on `date` — the last change-point on or before it. */
 export function rateAt(points: RatePoint[], date: string): number | null {

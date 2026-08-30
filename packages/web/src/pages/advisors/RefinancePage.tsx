@@ -86,8 +86,7 @@ function OpportunityRow({ opp }: { opp: RefinanceOpportunity }) {
         </div>
       </div>
       <div className="text-[13px]">
-        <span className="text-muted">{t('refinance.rateThen')}</span> <b>{opp.rateAtDeal}%</b> →{' '}
-        <b>{opp.currentRate}%</b>{' '}
+        <span className="text-muted">{t('refinance.rateThen')}</span> <b>{opp.rateAtDeal}%</b>{' '}
         <span className="rounded-full bg-primary-tint px-2 py-0.5 text-[11.5px] font-semibold text-primary-strong">
           −{opp.rateDropPct}pp
         </span>
