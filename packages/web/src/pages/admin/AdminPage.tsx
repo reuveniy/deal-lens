@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ApiError, api } from '../../api/client';
 import { FlagsTable } from '../../components/FlagsTable';
 import { GoogleOAuthPanel } from '../../components/GoogleOAuthPanel';
+import { GoogleSignInButton } from '../../components/GoogleSignInButton';
 import { LlmKeyPanel } from '../../components/LlmKeyPanel';
 import { MailPanel } from '../../components/MailPanel';
 import { Panel } from '../../components/Panel';
@@ -39,8 +40,8 @@ export function AdminPage() {
   };
   const updateSource = useMutation({ mutationFn: api.updateSource, onSettled: invalidate });
   const unflag = useMutation({ mutationFn: api.unflag, onSettled: invalidate });
-  const devLogin = useMutation({
-    mutationFn: api.devLogin,
+  const logout = useMutation({
+    mutationFn: api.logout,
     onSettled: () => qc.invalidateQueries(),
   });
 
@@ -54,13 +55,18 @@ export function AdminPage() {
           <p className="text-[13px] text-muted">
             {me.data?.email ? t('admin.login.notAdmin') : t('admin.login.body')}
           </p>
-          <button
-            type="button"
-            onClick={() => devLogin.mutate()}
-            className="rounded-lg bg-ink px-4 py-2 text-[13px] font-semibold text-white"
-          >
-            {t('admin.login.devButton')}
-          </button>
+          {/* Admin always requires a Google sign-in with an allowlisted email —
+              even in dev. The dev-login never grants admin. */}
+          <GoogleSignInButton href={api.googleLoginUrl('/admin')} />
+          {me.data?.email ? (
+            <button
+              type="button"
+              onClick={() => logout.mutate()}
+              className="text-[12px] text-muted underline"
+            >
+              {t('auth.logout')} ({me.data.email})
+            </button>
+          ) : null}
         </div>
       </Centered>
     );

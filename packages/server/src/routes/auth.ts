@@ -100,15 +100,18 @@ export function registerAuthRoutes(app: FastifyInstance, deps: AuthDeps): void {
     return reply.redirect(returnTo);
   });
 
-  // Local development only: an explicit opt-in bypass when Google is not wired up.
+  // Local development only: a signed-in NON-admin session for premium/buyer
+  // testing. It never signs in as an allowlisted email, so /admin still requires
+  // a real Google login even in dev.
   if (config.devAdmin) {
-    app.post('/api/auth/dev-login', async (request, reply) => {
-      const body = request.body as { email?: string };
-      const email = body?.email ?? config.adminEmails[0] ?? 'dev@localhost';
+    app.post('/api/auth/dev-login', async (_request, reply) => {
+      const email = config.devLoginEmail;
       issueSession(reply, email);
       return { email };
     });
-    app.log.warn('DEV_ADMIN=1 — /api/auth/dev-login is enabled. Never use in production.');
+    app.log.warn(
+      'DEV_ADMIN=1 — /api/auth/dev-login is enabled (non-admin). Never use in production.',
+    );
   }
 }
 

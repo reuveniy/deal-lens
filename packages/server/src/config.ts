@@ -15,15 +15,21 @@ export const config = {
   // droplet this points at the persistent volume; locally it's a gitignored dir.
   stateDir: process.env.STATE_DIR ?? path.join(REPO_ROOT, '.state'),
 
-  // Comma-separated admin emails. Empty = nobody passes (except devAdmin below).
-  adminEmails: (process.env.ADMIN_EMAILS ?? '')
+  // Comma-separated admin emails (env overrides the default allowlist).
+  // Admin access ALWAYS requires a Google sign-in with one of these emails —
+  // the dev-login below never grants admin.
+  adminEmails: (process.env.ADMIN_EMAILS ?? 'yoseph.reuveni@gmail.com,yny.all@gmail.com')
     .split(',')
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean),
 
-  // Local development only: NEVER set in production. Grants an "admin" session
-  // via POST /api/auth/dev-login without Google OIDC (which needs a client id).
+  // Local development only: NEVER set in production. POST /api/auth/dev-login
+  // grants a signed-in NON-admin session (for premium/buyer testing) without
+  // Google — it deliberately does NOT open /admin, which requires Google login.
   devAdmin: process.env.DEV_ADMIN === '1',
+
+  // The email dev-login signs in as — intentionally NOT on the admin allowlist.
+  devLoginEmail: process.env.DEV_LOGIN_EMAIL ?? 'dev@localhost',
 
   sessionSecret: process.env.SESSION_SECRET ?? 'dev-only-secret-change-me',
 
