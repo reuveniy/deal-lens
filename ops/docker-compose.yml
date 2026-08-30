@@ -10,9 +10,11 @@ name: deallens
 
 services:
   app:
+    image: deallens-app
     build:
       context: ..
       dockerfile: Dockerfile
+      network: host # registry DNS fails in the default build netns on some hosts (WSL)
     restart: unless-stopped
     environment:
       # Caddy terminates TLS; the app serves plain HTTP inside the network.
