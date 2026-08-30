@@ -19,6 +19,9 @@ export type SourceInfo = z.infer<typeof SourceInfoSchema>;
 
 export const RecomputeStatusSchema = z.object({
   state: z.enum(['idle', 'running', 'ok', 'failed']),
+  // while running: first the raw download(s), then — only after they complete —
+  // the in-memory recompute (transform + atomic swap)
+  phase: z.enum(['downloading', 'recomputing']).nullable(),
   startedAt: z.string().nullable(),
   finishedAt: z.string().nullable(),
   error: z.string().nullable(),
@@ -60,6 +63,8 @@ export type ScraperFlag = z.infer<typeof ScraperFlagSchema>;
 export const LlmKeyUpdateSchema = z.object({
   provider: z.enum(['anthropic', 'openai']),
   apiKey: z.string().min(8).max(400),
+  // required by Anthropic identity-linked API keys (sent as anthropic-workspace-id)
+  workspaceId: z.string().max(100).optional(),
 });
 export type LlmKeyUpdate = z.infer<typeof LlmKeyUpdateSchema>;
 
@@ -72,5 +77,8 @@ export const LlmKeyStatusSchema = z.object({
   // or a Claude subscription OAuth token (sk-ant-oat…, e.g. `claude setup-token`
   // under a Pro/Max plan). Detected from the key shape.
   keyKind: z.enum(['api-key', 'subscription']).nullable(),
+  workspaceId: z.string().nullable(),
+  // set when validation fails for a reason the user can fix
+  failureReason: z.enum(['invalid', 'workspace_required']).nullable().optional(),
 });
 export type LlmKeyStatus = z.infer<typeof LlmKeyStatusSchema>;

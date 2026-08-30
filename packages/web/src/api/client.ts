@@ -27,10 +27,10 @@ export const api = {
   updateSource: (id: string) =>
     request<{ started: boolean }>(`/api/admin/sources/${id}/update`, { method: 'POST' }),
   llmKey: () => request<LlmKeyStatus>('/api/admin/llm-key'),
-  rotateLlmKey: (provider: string, apiKey: string) =>
+  rotateLlmKey: (provider: string, apiKey: string, workspaceId?: string) =>
     request<LlmKeyStatus>('/api/admin/llm-key', {
       method: 'POST',
-      body: JSON.stringify({ provider, apiKey }),
+      body: JSON.stringify({ provider, apiKey, workspaceId: workspaceId || undefined }),
     }),
   scraperFlags: () => request<{ flags: ScraperFlag[] }>('/api/admin/scraper-flags'),
   unflag: (clientId: string) =>

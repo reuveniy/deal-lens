@@ -9,6 +9,7 @@ import { JsonState } from '../state/jsonState.ts';
 
 const StatusSchema = z.object({
   state: z.enum(['idle', 'running', 'ok', 'failed']),
+  phase: z.enum(['downloading', 'recomputing']).nullable(),
   startedAt: z.string().nullable(),
   finishedAt: z.string().nullable(),
   error: z.string().nullable(),
@@ -57,6 +58,7 @@ export class Recomputer {
     this.log = logger ?? noopLogger;
     this.state = new JsonState(config.stateDir, 'recompute', StatusSchema, {
       state: 'idle',
+      phase: null,
       startedAt: null,
       finishedAt: null,
       error: null,
@@ -66,7 +68,7 @@ export class Recomputer {
     // A 'running' state from a previous process means we crashed mid-run.
     this.status =
       loaded.state === 'running'
-        ? { ...loaded, state: 'failed', error: 'interrupted by restart' }
+        ? { ...loaded, state: 'failed', phase: null, error: 'interrupted by restart' }
         : loaded;
   }
 
@@ -83,6 +85,7 @@ export class Recomputer {
     this.log.info({ source, steps: STEPS[source].map((s) => s[0]) }, 'recompute started');
     this.setStatus({
       state: 'running',
+      phase: STEPS[source].length > 0 ? 'downloading' : 'recomputing',
       startedAt: new Date().toISOString(),
       finishedAt: null,
       error: null,
@@ -90,7 +93,12 @@ export class Recomputer {
     });
     this.running = this.run(source)
       .then(() => {
-        this.setStatus({ ...this.status, state: 'ok', finishedAt: new Date().toISOString() });
+        this.setStatus({
+          ...this.status,
+          state: 'ok',
+          phase: null,
+          finishedAt: new Date().toISOString(),
+        });
         recomputeRuns.inc({ outcome: 'ok' });
         this.log.info({ source }, 'recompute finished ok');
       })
@@ -99,6 +107,7 @@ export class Recomputer {
         this.setStatus({
           ...this.status,
           state: 'failed',
+          phase: null,
           finishedAt: new Date().toISOString(),
           error: message,
         });
@@ -124,6 +133,8 @@ export class Recomputer {
   }
 
   private async run(source: SourceId): Promise<void> {
+    // Phase 1: raw downloads only. The recompute is NOT triggered until every
+    // download step has completed successfully.
     for (const args of STEPS[source]) {
       const started = Date.now();
       const scriptName = args[0] as string;
@@ -134,6 +145,9 @@ export class Recomputer {
         'pipeline step finished',
       );
     }
+    // Phase 2: downloads done — now trigger the in-memory recompute.
+    this.setStatus({ ...this.status, phase: 'recomputing' });
+    this.log.info({ source }, 'downloads complete — recompute triggered');
     // Build the fresh store fully BEFORE swapping — the atomic-swap guarantee.
     this.reloadStore();
   }

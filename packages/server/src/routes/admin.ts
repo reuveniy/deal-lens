@@ -70,7 +70,11 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
   app.post('/api/admin/llm-key', async (request, reply) => {
     const parsed = LlmKeyUpdateSchema.safeParse(request.body);
     if (!parsed.success) return reply.code(400).send({ error: 'invalid_request' });
-    const status = await keys.rotate(parsed.data.provider, parsed.data.apiKey);
+    const status = await keys.rotate(
+      parsed.data.provider,
+      parsed.data.apiKey,
+      parsed.data.workspaceId,
+    );
     if (!status.valid) return reply.code(422).send({ error: 'key_validation_failed', status });
     return status;
   });

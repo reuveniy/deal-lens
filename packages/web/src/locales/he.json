@@ -32,7 +32,9 @@
       "swapNote": "ההחלפה בזיכרון אטומית — בכשל ממשיכים להגיש את המאגר הקודם.",
       "dealsNote": "עדכון עסקאות מוריד מ-nadlan.gov.il את היישוב המאוכלס ביותר שטרם נאסף (עד ~1,000 עסקאות ליישוב ללא התחברות; אורך דקות אחדות).",
       "fixed": "קובץ קבוע",
-      "memoryNote": "בזיכרון נטענות יותר שורות מהמקור הגולמי: כל עסקה קודמת לנכס (prevDeals) הופכת לשורה משלה, ודגימת מדלן מצטרפת — אחרי ניקוי ואיחוד כפילויות."
+      "memoryNote": "בזיכרון נטענות יותר שורות מהמקור הגולמי: כל עסקה קודמת לנכס (prevDeals) הופכת לשורה משלה, ודגימת מדלן מצטרפת — אחרי ניקוי ואיחוד כפילויות.",
+      "phaseDownloading": "מוריד נתונים…",
+      "phaseRecomputing": "ההורדה הושלמה — מחשב ומחליף בזיכרון…"
     },
     "llm": {
       "title": "ספק LLM",
@@ -48,7 +50,9 @@
       "saved": "המפתח אומת והוחלף.",
       "kindApi": "מפתח API",
       "kindSubscription": "מנוי Claude (Max)",
-      "keyHint": "Anthropic מקבל מפתח API (sk-ant-api…) או טוקן מנוי שנוצר ב-claude setup-token (sk-ant-oat…). טוקן מנוי נספר במכסת המנוי שלכם — מתאים לפיתוח והדגמה."
+      "keyHint": "Anthropic מקבל מפתח API (sk-ant-api…) או טוקן מנוי שנוצר ב-claude setup-token (sk-ant-oat…). טוקן מנוי נספר במכסת המנוי שלכם — מתאים לפיתוח והדגמה.",
+      "workspaceId": "Workspace ID (wrkspc_…) — למפתחות מקושרי-זהות",
+      "workspaceRequired": "המפתח מקושר-זהות ו-Anthropic דורשת Workspace ID (מזהה \"default\" מילולי נדחה על ידי ה-API). העתיקו את המזהה של Workspace בשם Default מהקונסולה: console.anthropic.com ← Settings ← Workspaces ← Default ← Workspace ID (מתחיל ב-wrkspc_), הדביקו בשדה ונסו שוב."
     },
     "scraper": {
       "title": "לקוחות מסומנים — הגנת גירוד",

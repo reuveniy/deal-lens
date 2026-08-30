@@ -72,7 +72,9 @@ export function AdminPage() {
       : recompute.state === 'failed'
         ? t('admin.sources.recomputeFailed')
         : recompute.state === 'running'
-          ? t('admin.sources.recomputeRunning')
+          ? recompute.phase === 'downloading'
+            ? t('admin.sources.phaseDownloading')
+            : t('admin.sources.phaseRecomputing')
           : t('admin.sources.recomputeIdle');
 
   return (
@@ -141,15 +143,21 @@ export function AdminPage() {
               validatedAt: o.llm.validatedAt,
               valid: null,
               keyKind: null,
+              workspaceId: null,
             }
           }
-          onRotate={async (provider, apiKey) => {
+          onRotate={async (provider, apiKey, workspaceId) => {
             try {
-              await api.rotateLlmKey(provider, apiKey);
+              await api.rotateLlmKey(provider, apiKey, workspaceId);
               invalidate();
-              return true;
+              return 'ok';
             } catch (err) {
-              if (err instanceof ApiError && err.status === 422) return false;
+              if (err instanceof ApiError && err.status === 422) {
+                const body = err.body as { status?: { failureReason?: string } } | null;
+                return body?.status?.failureReason === 'workspace_required'
+                  ? 'workspace_required'
+                  : 'invalid';
+              }
               throw err;
             }
           }}

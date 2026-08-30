@@ -5,7 +5,11 @@ import { Panel } from './Panel';
 
 interface LlmKeyPanelProps {
   status: LlmKeyStatus;
-  onRotate: (provider: string, apiKey: string) => Promise<boolean>;
+  onRotate: (
+    provider: string,
+    apiKey: string,
+    workspaceId?: string,
+  ) => Promise<'ok' | 'invalid' | 'workspace_required'>;
 }
 
 export function LlmKeyPanel({ status, onRotate }: LlmKeyPanelProps) {
@@ -13,15 +17,19 @@ export function LlmKeyPanel({ status, onRotate }: LlmKeyPanelProps) {
   const [editing, setEditing] = useState(false);
   const [provider, setProvider] = useState(status.provider ?? 'anthropic');
   const [apiKey, setApiKey] = useState('');
-  const [state, setState] = useState<'idle' | 'saving' | 'invalid' | 'saved'>('idle');
+  const [workspaceId, setWorkspaceId] = useState('');
+  const [state, setState] = useState<
+    'idle' | 'saving' | 'invalid' | 'workspace_required' | 'saved'
+  >('idle');
 
   const submit = async () => {
     setState('saving');
-    const ok = await onRotate(provider, apiKey);
-    setState(ok ? 'saved' : 'invalid');
-    if (ok) {
+    const result = await onRotate(provider, apiKey, workspaceId);
+    setState(result === 'ok' ? 'saved' : result);
+    if (result === 'ok') {
       setEditing(false);
       setApiKey('');
+      setWorkspaceId('');
     }
   };
 
@@ -83,9 +91,20 @@ export function LlmKeyPanel({ status, onRotate }: LlmKeyPanelProps) {
               className="rounded-lg border border-line px-3 py-2 text-[13px]"
             />
             {provider === 'anthropic' ? (
-              <div className="text-[11.5px] leading-relaxed text-faint">
-                {t('admin.llm.keyHint')}
-              </div>
+              <>
+                <input
+                  dir="ltr"
+                  value={workspaceId}
+                  onChange={(e) => setWorkspaceId(e.target.value)}
+                  placeholder={t('admin.llm.workspaceId')}
+                  className={`rounded-lg border px-3 py-2 text-[13px] ${
+                    state === 'workspace_required' ? 'border-danger' : 'border-line'
+                  }`}
+                />
+                <div className="text-[11.5px] leading-relaxed text-faint">
+                  {t('admin.llm.keyHint')}
+                </div>
+              </>
             ) : null}
             <div className="flex items-center gap-2">
               <button
@@ -98,6 +117,9 @@ export function LlmKeyPanel({ status, onRotate }: LlmKeyPanelProps) {
               </button>
               {state === 'invalid' ? (
                 <span className="text-[12px] text-danger">{t('admin.llm.invalid')}</span>
+              ) : null}
+              {state === 'workspace_required' ? (
+                <span className="text-[12px] text-danger">{t('admin.llm.workspaceRequired')}</span>
               ) : null}
             </div>
           </div>
