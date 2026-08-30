@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { seedByLocale } from '../stories/localeData';
 import { SourcePreview, type SourcePreviewData } from './SourcePreview';
 
-const data: SourcePreviewData = {
+const dataHe: SourcePreviewData = {
   source: 'deals',
   total: 9191,
   offset: 0,
@@ -44,6 +45,20 @@ const data: SourcePreviewData = {
   ],
 };
 
+// The server localizes the cleaned rows by `?locale=`; the LTR pane sees Latin
+// place names (the `original` column keeps the raw source values in both panes).
+const dataEn: SourcePreviewData = {
+  ...dataHe,
+  rows: dataHe.rows.map((r) => ({
+    ...r,
+    clean: {
+      ...r.clean,
+      city: 'Tel Aviv-Yafo',
+      street: 'Mordechai Zeira',
+    },
+  })),
+};
+
 const meta: Meta<typeof SourcePreview> = {
   component: SourcePreview,
   title: 'Admin/SourcePreview',
@@ -51,9 +66,18 @@ const meta: Meta<typeof SourcePreview> = {
 export default meta;
 type Story = StoryObj<typeof SourcePreview>;
 
+// SourcePreview fetches via useQuery with a locale-independent key, so the two
+// panes would share one cache entry — seed a per-pane client instead (the query
+// key is ['admin','preview', sourceId, page, search]).
 export const Deals: Story = {
+  decorators: [
+    seedByLocale(
+      [[['admin', 'preview', 'deals', 0, ''], dataHe]],
+      [[['admin', 'preview', 'deals', 0, ''], dataEn]],
+    ),
+  ],
   args: {
     sourceId: 'deals',
-    fetchPreview: async (_id: string, _offset: number, _search: string) => data,
+    fetchPreview: async (_id: string, _offset: number, _search: string) => dataHe,
   },
 };
