@@ -251,6 +251,15 @@ moat — nobody else has a current, field-sourced version of this table.
 opt in to be contacted; advisors get financing-scored leads (budget, buyer type,
 target areas) — the natural monetization of the buyers' free tool.
 
+**27. Refinancing radar (מיחזור משכנתא).** Every deal carries its date; join it
+with the Bank of Israel interest-rate history to estimate the rate environment
+each buyer locked in (e.g. 2021–2022 prime ~1.6% vs. today). Code ranks deals by
+estimated refinancing benefit (rate delta × loan size proxy from price/LTV ×
+time remaining); the LLM writes the per-deal outreach brief ("bought 03/2022 at
+~X%, current ~Y%, estimated saving ₪Z/mo — clearly labeled as an estimate").
+Advisors get a prioritized call list that renews with every rate change and data
+refresh.
+
 ### D. For system administrators (platform / data ops)
 
 **5. "Explain this deal" anomaly explainer.** Code flags statistical outliers (price/sqm

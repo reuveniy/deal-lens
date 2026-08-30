@@ -130,6 +130,9 @@ renaming later is one commit (open question §9.1).
 - Bank-policy matrix, crowd-maintained (#25): the bank×area LTV dataset advisors
   consume and update — the data flywheel. (Phase 3)
 - Qualified-lead feed (#26): opt-in, financing-scored buyer leads. (Phase 3)
+- Refinancing radar (#27): deal dates × BoI rate history → ranked refinance
+  outreach list with estimated monthly savings, refreshed on every rate change.
+  Needs one new data source: BoI interest-rate series (small, public). (Phase 2)
 
 ### §4a Premium tier (Google sign-in)
 
