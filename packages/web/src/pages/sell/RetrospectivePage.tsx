@@ -101,7 +101,7 @@ export function RetrospectivePage() {
               <div className="mb-3 font-display text-[15px] font-semibold">
                 {t('sell.retro.chartTitle')}
               </div>
-              <YearBars years={r.years} />
+              <YearBars years={[...r.years].sort((a, b) => b.year - a.year)} />
             </div>
 
             {r.narrative ? (
