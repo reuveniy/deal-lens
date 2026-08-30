@@ -541,7 +541,7 @@ Re-audit this table whenever a constraint's implementation changes.
 
 | # | Constraint | Verdict | Proof |
 |---|---|---|---|
-| 1 | Live and public URL | **GAP** | No `ops/` (Dockerfile/compose/Caddyfile) exists; `config.publicUrl` defaults to `https://localhost:3000` (`packages/server/src/config.ts:39`). Self-signed TLS is dev-only. Nothing is deployed. |
+| 1 | Live and public URL | **GAP** (deploy-ready) | The full stack exists and is one command from public: `Dockerfile`, `ops/docker-compose.yml` (app + Caddy + Prometheus + Grafana), `ops/Caddyfile` (auto Let's Encrypt via `SITE_ADDRESS`), documented in `README.md` (`docker compose -f ops/docker-compose.yml --env-file ops/.env up -d --build`). What's missing is only the *act* of deploying to a droplet + a real domain (open question §9.1); `config.publicUrl` still defaults to `https://localhost:3000` (`config.ts:39`). Nothing is live yet. |
 | 2 | Hebrew, RTL | **MET** | `i18n.lng` defaults to `he`, `fallbackLng: he` (`packages/web/src/i18n.ts:19-20`); `<html dir>` set to `rtl` for he (`i18n.ts:28,39`); Tailwind logical properties (`ms-*/me-*`) throughout; deal data is Hebrew at source. |
 | 3 | LLM does real work | **MET** | The spine: `LlmSpine.compile()` turns free text (any language) into a zod-validated `QuerySpec` (`packages/server/src/llm/provider.ts:52-80`); the deterministic engine computes every number; `narrate()`/`generateBrief()`/`generatePricingMemo()`/`generateThesis()`/`generateCompsMemo()` only phrase engine output. The model computes nothing. |
 | 4 | 10k/day on budget, know the cost | **PARTIAL** | *Known & designed:* live cost meter `llmCostUsd` + per-model `PRICING` + `meter()` (`provider.ts:28-31,373-376`); per-process response cache auto-invalidated by data change (`provider.ts:285-315`); templated (LLM-free) narration for high-volume features (`engine/investThesis.ts`); cost-model table (§6). *Missing vs §6:* no per-IP token-bucket rate limit and no daily-spend circuit breaker yet. |
@@ -550,7 +550,8 @@ Re-audit this table whenever a constraint's implementation changes.
 | 7 | Built with AI, short work log incl. one caught bad answer | **MET** | `docs/ai-work-log.md` — how the build was run with AI, plus two caught bad answers (the equity-radar ₪170M-on-a-₪900K-deal anomaly, and the "missing schools = backfill bug" misdiagnosis). |
 
 **Blocking gaps for submission** (in order): (1) **deploy to a real public URL** —
-the single most important constraint; needs a droplet + domain + the `ops/`
-compose/Caddy scaffold (open question §9.1). Everything else runs today. Secondary:
+the single most important constraint; the `ops/` compose/Caddy stack is built and
+deploy-ready, so this is now just provisioning a droplet + domain and running the
+one compose command (open question §9.1). Everything else runs today. Secondary:
 (4/6) the abuse/budget rate-limiter + spend breaker and the tiered timeouts, both
 described in §6 but not yet coded.
