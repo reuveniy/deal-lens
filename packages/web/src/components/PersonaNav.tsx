@@ -61,13 +61,14 @@ const PERSONAS: Persona[] = [
 ];
 
 export function PersonaNav() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const dir = i18n.dir();
   return (
     <nav className="flex items-center gap-1">
       {PERSONAS.map((p) => {
         const enabled = p.features.length > 0;
         return (
-          <DropdownMenu.Root key={p.key}>
+          <DropdownMenu.Root key={p.key} dir={dir}>
             <DropdownMenu.Trigger asChild disabled={!enabled}>
               <button
                 type="button"

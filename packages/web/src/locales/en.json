@@ -309,7 +309,8 @@
       "showDeals": "Show matching deals",
       "hideDeals": "Hide deals",
       "notEnough": "Not enough deals in this budget to show responsibly (need 5+). That's not a failure — it's how we avoid guessing.",
-      "note": "Estimate under Bank of Israel LTV (75/70/50), a 40% payment-to-income cap and ~3.5% purchase costs. Not financial advice."
+      "note": "Estimate under Bank of Israel LTV (75/70/50), a 40% payment-to-income cap and ~3.5% purchase costs. Not financial advice.",
+      "loginRequired": "The workbench is private to each advisor — sign in with Google to load and save your own client list."
     }
   },
   "sell": {

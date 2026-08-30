@@ -1,50 +1,59 @@
 import type { BuyerType, WorkbenchClientInput, WorkbenchClientResult } from '@deallens/shared';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import { CitySelect } from '../../components/CitySelect';
 import { DealsTable } from '../../components/DealsTable';
+import { GoogleSignInButton } from '../../components/GoogleSignInButton';
 import { StatRow, fmtPriceShort } from '../../components/StatRow';
 
 const BUYER_TYPES: BuyerType[] = ['single', 'upgrader', 'investor'];
 
-// Two demo clients so an advisor (and Storybook) sees a populated board on load.
-const SEED_CLIENTS: WorkbenchClientInput[] = [
-  {
-    id: 'seed-1',
-    label: 'משפחת כהן',
-    netMonthlyIncome: 22000,
-    cashOnHand: 700000,
-    buyerType: 'single',
-    city: 'חולון',
-    annualRatePct: 5,
-    termYears: 25,
-  },
-  {
-    id: 'seed-2',
-    label: 'דנה — משקיעה',
-    netMonthlyIncome: 30000,
-    cashOnHand: 1200000,
-    buyerType: 'investor',
-    annualRatePct: 5,
-    termYears: 25,
-  },
-];
-
 export function WorkbenchPage() {
   const { t } = useTranslation();
-  const [clients, setClients] = useState<WorkbenchClientInput[]>(SEED_CLIENTS);
+  const me = useQuery({ queryKey: ['me'], queryFn: api.me });
+  // This advisor's saved roster — private to their account (loaded once signed in).
+  const saved = useQuery({
+    queryKey: ['advisor-clients'],
+    queryFn: api.advisorClients,
+    enabled: me.data?.email != null,
+  });
+  const [clients, setClients] = useState<WorkbenchClientInput[] | null>(null);
   const idCounter = useRef(0);
 
   const compute = useMutation({ mutationFn: (cs: WorkbenchClientInput[]) => api.workbench(cs) });
   const runCompute = compute.mutate;
 
-  // Deterministic-first: recompute the whole roster on the engine whenever it
+  // Hydrate the local roster from the account's saved clients exactly once.
+  useEffect(() => {
+    if (saved.data && clients === null) setClients(saved.data.clients);
+  }, [saved.data, clients]);
+
+  // Deterministic-first: recompute (and persist) the whole roster whenever it
   // changes. No LLM — the numbers are pure engine output.
   useEffect(() => {
-    if (clients.length > 0) runCompute(clients);
+    if (clients && clients.length > 0) runCompute(clients);
   }, [clients, runCompute]);
+
+  if (me.isLoading) {
+    return <div className="mx-auto max-w-5xl px-6 py-12 text-muted">{t('common.loading')}</div>;
+  }
+
+  // Login is required — records are kept per advisor account and never shared.
+  if (!me.data?.email) {
+    return (
+      <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-16 text-center">
+        <h1 className="font-display text-2xl font-bold">{t('advisors.workbench.title')}</h1>
+        <p className="text-[14px] leading-relaxed text-muted">
+          {t('advisors.workbench.loginRequired')}
+        </p>
+        <GoogleSignInButton href={api.googleLoginUrl('/advisors/workbench')} />
+      </div>
+    );
+  }
+
+  const roster = clients ?? [];
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-8">
@@ -56,7 +65,7 @@ export function WorkbenchPage() {
       <AddClientForm
         onAdd={(draft) => {
           idCounter.current += 1;
-          setClients((cs) => [...cs, { ...draft, id: `c-${idCounter.current}` }]);
+          setClients((cs) => [...(cs ?? []), { ...draft, id: `c-${idCounter.current}` }]);
         }}
       />
 
@@ -86,12 +95,12 @@ export function WorkbenchPage() {
           <ClientCard
             key={c.id}
             client={c}
-            onRemove={() => setClients((cs) => cs.filter((x) => x.id !== c.id))}
+            onRemove={() => setClients((cs) => (cs ?? []).filter((x) => x.id !== c.id))}
           />
         ))}
       </div>
 
-      {clients.length === 0 ? (
+      {roster.length === 0 ? (
         <div className="rounded-xl border border-line bg-surface p-6 text-center text-[14px] text-muted">
           {t('advisors.workbench.empty')}
         </div>

@@ -201,6 +201,7 @@ export const api = {
     }),
   sendToBanks: (app: MortgageApplication) =>
     request<SendResult>('/api/mortgage/send', { method: 'POST', body: JSON.stringify(app) }),
+  advisorClients: () => request<{ clients: WorkbenchClientInput[] }>('/api/advisors/clients'),
   workbench: (clients: WorkbenchClientInput[]) =>
     request<WorkbenchResult>(withLocale('/api/advisors/workbench'), {
       method: 'POST',
