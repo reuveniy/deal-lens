@@ -253,7 +253,12 @@ these bodies.
 - No third-party trackers, no ad pixels, no analytics scripts. Traffic
   measurement is aggregate and self-hosted.
 - Contact-form details are used only to reply.
-- A session cookie exists for language preference and abuse protection; that's it.
+- Sign-in is optional and via Google only. If you sign in we store your email,
+  name and Google identifier — nothing else from your account — to keep your
+  saved searches, alerts and reports. Delete your account from your profile page
+  and it's all gone.
+- A session cookie exists for language preference, sign-in, and abuse
+  protection; that's it.
 
 ### Accessibility statement (הצהרת נגישות)
 - Target: WCAG 2.1 AA (Israeli תקן ישראלי 5568). Automated checks run on every

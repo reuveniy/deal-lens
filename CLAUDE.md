@@ -32,8 +32,12 @@ Time budget for Phase 1: ~5 focused hours.
 - **Scope**: full 4-section vision specced; Phase 1 is the challenge deliverable.
 - **Data**: madlan challenge CSV (520 clean deals) + our nadlan.gov.il captures
   (~2,500 real deals incl. prior-sale histories) + data.gov.il settlements/population.
-- **Access**: public site, persona switcher in the header, no auth. `/admin` is an
-  unlisted route (same build, just not linked from the main nav).
+- **Access**: public site, persona switcher in the header — the core product is
+  usable with no account. **Google sign-in (OAuth/OIDC) is the only login**, and
+  unlocks the free "premium" tier (§4a): saved state, exports, alerts, higher
+  quotas. No passwords, no other providers. `/admin` is an unlisted route gated by
+  Google login + an email allowlist (env-configured; replaces the shared-secret
+  plan). Paid billing: out of scope until Phase 3 — premium = signed-in, for now.
 - **Deploy**: docker-compose stack on a DigitalOcean droplet ($6–12/mo): the Node
   app container (one process serves everything user-facing), Caddy for TLS, and a
   Prometheus scraper container (§6 Observability).
@@ -111,6 +115,30 @@ renaming later is one commit (open question §9.1).
 - Truth-constrained listing writer (#10), standing deal alerts (#18),
   copilot API endpoint (#20, JSON in/out — the B2B surface).
 
+### §4a Premium tier (Google sign-in)
+
+Principle: **the grounded answer is always free** — signing in never changes what
+the data says, only what you can keep, export, and how much. Anonymous users get
+daily quotas on LLM routes (generous; ties into §6 budget protection); signed-in
+users get higher quotas plus:
+
+- **Buyers premium**: saved searches + email deal alerts when matching deals
+  arrive; neighborhood watchlist with a monthly digest; full mortgage-advisor
+  report (bank×area matrix + PDF export; free tier shows the budget number);
+  negotiation-brief PDF export; saved budget-simulator scenarios.
+- **Sellers premium**: full pricing-memo PDF with the comparables annex (free
+  tier shows estimate + confidence band on screen); re-valuation tracking — an
+  alert when a data refresh moves your estimate beyond a threshold; renovation-ROI
+  deep report.
+- **Brokers premium**: comps-report PDF export with the broker's own
+  name/logo; standing client-requirement alerts (#18); 10× report quota; API key
+  self-service (trial tier of #20, Phase 3).
+- Email delivery (alerts/digests) via a transactional provider (Resend or plain
+  SMTP), Phase 2 — the contact-form "no email backend" note stands for Phase 1.
+- A minimal **profile page**: shows stored data, manages saved items and alert
+  subscriptions, and offers one-click account deletion (the privacy policy
+  promises it, so it ships with login, not later).
+
 ### /admin — system admin (unlisted)
 - **P1 · Data-quality auditor (#12)**: rule-engine flags (dup IDs, ₪0 prices,
   floor>total_floors, ppsqm contradictions) → LLM classifies each as
@@ -161,6 +189,14 @@ renaming later is one commit (open question §9.1).
   keys): small JSON files on the droplet's persistent volume, written atomically
   (temp file + rename), loaded at boot — consistent with the no-database rule, and
   auto-deploys/restarts don't wipe flags or credentials.
+- **Auth (Google OIDC)**: standard authorization-code flow; we store only the
+  Google `sub`, email, display name, and locale — no tokens kept after the
+  exchange, no other profile data. Session = signed HTTP-only SameSite cookie.
+  User records + premium state (saved searches, watchlists, scenarios, alert
+  definitions) live in the same JSON-on-volume store, one file per user. Admin =
+  allowlisted emails (env). Sign-in is never required to read data or ask
+  questions — quotas, not walls (challenge evaluators must see everything
+  anonymous). Privacy copy in `content/site-copy.md` reflects this.
 - **Caddy** sidecar (or host process) for TLS + gzip. DNS/domain: TBD (open question).
 
 ### LLM adapter
