@@ -36,8 +36,17 @@ export const StoreInfoSchema = z.object({
 });
 export type StoreInfo = z.infer<typeof StoreInfoSchema>;
 
+export const DataQualityItemSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  count: z.number().int().positive(), // only non-zero anomalies are reported
+});
+export type DataQualityItem = z.infer<typeof DataQualityItemSchema>;
+
 export const OverviewSchema = z.object({
   store: StoreInfoSchema,
+  /** anomalies found in the raw madlan sample (pre-cleaning); non-zero only */
+  madlanQuality: z.array(DataQualityItemSchema),
   recompute: RecomputeStatusSchema,
   sources: z.array(SourceInfoSchema),
   requestsToday: z.number().int().nonnegative(),

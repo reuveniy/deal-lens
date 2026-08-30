@@ -55,3 +55,10 @@ export const scraperPoisoned = new client.Counter({
   help: 'Responses served with fake data to flagged clients',
   registers: [registry],
 });
+
+export const llmRequests = new client.Counter({
+  name: 'llm_requests_total',
+  help: 'LLM calls by pipeline stage and outcome',
+  labelNames: ['stage', 'outcome'] as const,
+  registers: [registry],
+});

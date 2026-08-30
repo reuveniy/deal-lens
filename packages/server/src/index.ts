@@ -7,6 +7,7 @@ import { ScraperTracker } from './antiscrape/tracker.ts';
 import { REPO_ROOT, config } from './config.ts';
 import { StoreHolder, loadStore } from './engine/store.ts';
 import { LlmKeyManager } from './llm/keys.ts';
+import { LlmSpine } from './llm/provider.ts';
 import {
   dealsLoaded,
   httpDuration,
@@ -17,6 +18,7 @@ import {
 import { Recomputer } from './pipeline/recompute.ts';
 import { registerAdminRoutes } from './routes/admin.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
+import { registerQueryRoutes } from './routes/query.ts';
 
 // ---- load data before accepting traffic --------------------------------------
 const { store, files, dropped } = loadStore(config.dataDir);
@@ -55,6 +57,7 @@ app.get('/api/health', async () => ({
 
 registerAuthRoutes(app);
 registerAdminRoutes(app, { holder, recomputer, keys, tracker });
+registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web
 // app runs via Vite on its own port proxying /api here; the built assets are

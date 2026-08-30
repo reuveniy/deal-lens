@@ -96,8 +96,8 @@ export function listSources(): SourceInfo[] {
 
 // ---- source preview (admin): cleaned rows + their pre-transformation records --
 
-import type { SourceId } from '@deallens/shared';
-import { type YeshuvimRow, normalizeCity, settlementLookups } from '@deallens/shared';
+import type { DataQualityItem, SourceId } from '@deallens/shared';
+import { type YeshuvimRow, cleanDate, cleanPrice, normalizeCity } from '@deallens/shared';
 import Papa from 'papaparse';
 import type { DealStore } from '../engine/store.ts';
 
@@ -256,4 +256,65 @@ export function buildSourcePreview(
       };
     }),
   };
+}
+
+// ---- madlan raw-file data quality (admin dashboard) ---------------------------
+
+const BOOL_VOCAB = new Set(['true', 'false', 'yes', 'no', '1', '0', 'כן', 'לא', '', 'nan']);
+const BOOL_COLUMNS = ['has_elevator', 'has_parking', 'has_balcony', 'has_safe_room'] as const;
+
+/** Anomaly counts in the raw madlan sample. Only non-zero items are returned. */
+export function madlanQuality(): DataQualityItem[] {
+  let rows: Record<string, string>[] = [];
+  try {
+    rows = parseCsv(path.join(config.dataDir, 'raw', 'madlan', 'madlan_deals_sample.csv'));
+  } catch {
+    return [];
+  }
+
+  let emptyDealId = 0;
+  let emptyCity = 0;
+  let nonBoolean = 0;
+  let badDates = 0;
+  let badPrices = 0;
+  const idCounts = new Map<string, number>();
+  const exactRows = new Map<string, number>();
+
+  for (const r of rows) {
+    const id = (r.deal_id ?? '').trim();
+    if (!id) emptyDealId++;
+    else idCounts.set(id, (idCounts.get(id) ?? 0) + 1);
+
+    const rowKey = JSON.stringify(r);
+    exactRows.set(rowKey, (exactRows.get(rowKey) ?? 0) + 1);
+
+    if (!(r.city ?? '').trim()) emptyCity++;
+
+    for (const col of BOOL_COLUMNS) {
+      const v = (r[col] ?? '').trim().toLowerCase();
+      if (!BOOL_VOCAB.has(v)) nonBoolean++;
+    }
+
+    const date = (r.deal_date ?? '').trim();
+    if (date && cleanDate(date) === null) badDates++;
+
+    const price = (r.price_nis ?? '').trim();
+    if (price && cleanPrice(price) === null) badPrices++;
+  }
+
+  const duplicateIds = [...idCounts.values()].reduce((a, n) => a + Math.max(0, n - 1), 0);
+  const exactDuplicates = [...exactRows.values()].reduce((a, n) => a + Math.max(0, n - 1), 0);
+
+  const items: DataQualityItem[] = [];
+  const add = (id: string, label: string, count: number): void => {
+    if (count > 0) items.push({ id, label, count });
+  };
+  add('empty_deal_id', 'שורות ללא deal_id', emptyDealId);
+  add('duplicate_deal_id', 'שורות עם deal_id כפול', duplicateIds);
+  add('exact_duplicate_rows', 'שורות כפולות במדויק', exactDuplicates);
+  add('empty_city', 'שורות ללא עיר', emptyCity);
+  add('non_boolean_flags', 'ערכים לא-בוליאניים בעמודות has_*', nonBoolean);
+  add('unparseable_dates', 'תאריכים שלא ניתן לפענח', badDates);
+  add('unparseable_prices', 'מחירים שלא ניתן לפענח', badPrices);
+  return items;
 }

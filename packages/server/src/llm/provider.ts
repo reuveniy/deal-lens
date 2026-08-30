@@ -1,0 +1,241 @@
+import Anthropic from '@anthropic-ai/sdk';
+import { type QueryResult, type QuerySpec, QuerySpecSchema } from '@deallens/shared';
+import { llmCostUsd, llmRequests } from '../metrics/index.ts';
+import type { LlmKeyManager } from './keys.ts';
+
+/**
+ * The spine's LLM side. Two calls only:
+ *  - compile: free text (any language) -> QuerySpec (strict JSON, zod-validated,
+ *    one retry carrying the validation error)
+ *  - narrate: QueryResult -> short Hebrew narration, post-checked so every
+ *    number it states exists in the result (grounding, spec §3/§6)
+ * Provider + credential come from the admin-managed key store; models are
+ * env-overridable (spec fast tier: Haiku-class).
+ */
+
+const FAST_MODEL = {
+  anthropic: process.env.LLM_FAST_MODEL_ANTHROPIC ?? 'claude-haiku-4-5',
+  openai: process.env.LLM_FAST_MODEL_OPENAI ?? 'gpt-5-mini',
+} as const;
+
+// USD per MTok (input, output) — cost meter for the admin dashboard.
+const PRICING: Record<string, [number, number]> = {
+  'claude-haiku-4-5': [1, 5],
+  'gpt-5-mini': [0.25, 2],
+};
+
+export interface CompileContext {
+  cities: string[];
+  propertyTypes: string[];
+  conditions: string[];
+}
+
+interface LlmTurn {
+  system: string;
+  user: string;
+  maxTokens: number;
+}
+
+export class LlmSpine {
+  constructor(private readonly keys: LlmKeyManager) {}
+
+  available(): boolean {
+    return this.keys.hasKey();
+  }
+
+  async compile(question: string, context: CompileContext): Promise<QuerySpec | null> {
+    const system = [
+      'You compile a real-estate question (any language) into a JSON filter for closed-deal data in Israel.',
+      'Respond with ONLY a JSON object — no prose, no markdown fences.',
+      'Allowed keys (all optional): city, neighborhood, property_type, rooms_min, rooms_max, price_min, price_max, sqm_min, sqm_max, year_built_min, condition, has_safe_room, has_elevator, has_parking, has_balcony, months_back.',
+      "city MUST be one of (translate/normalize the user's wording to the exact string): " +
+        context.cities.join(' | '),
+      `property_type must be one of: ${context.propertyTypes.join(' | ')}.`,
+      `condition must be one of: ${context.conditions.join(' | ')}.`,
+      'Prices are NIS. "X מיליון" = X*1000000. ממ"ד = has_safe_room. Time phrases like "בשנה האחרונה" -> months_back: 12.',
+      'Omit anything the question does not constrain. If a city is mentioned but not in the list, omit city.',
+    ].join('\n');
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const user =
+        attempt === 0
+          ? question
+          : `${question}\n\nYour previous answer was invalid JSON for the schema. Reply again with ONLY a valid JSON object.`;
+      const text = await this.call({ system, user, maxTokens: 300 }, 'compile');
+      if (text === null) return null;
+      const parsed = safeJson(text);
+      const spec = QuerySpecSchema.safeParse(parsed);
+      if (spec.success) {
+        llmRequests.inc({ stage: 'compile', outcome: 'ok' });
+        return spec.data;
+      }
+      llmRequests.inc({ stage: 'compile', outcome: 'invalid-json' });
+    }
+    return null;
+  }
+
+  async narrate(question: string, result: QueryResult): Promise<string | null> {
+    const pack = contextPack(result);
+    const system = [
+      'You are the answer layer of an Israeli closed-deals site. Answer in Hebrew, 1-3 sentences.',
+      'You may state ONLY numbers that literally appear in the DATA block. Never invent, derive, average or extrapolate numbers.',
+      'If enoughData is false, say explicitly there is not enough data (fewer than 5 relevant deals) and state only the count.',
+      'No advice, no speculation. Format big prices in millions when natural (e.g. 3,450,000 -> 3.45 מיליון ₪).',
+    ].join('\n');
+    const user = `שאלה: ${question}\n\nDATA:\n${JSON.stringify(pack, null, 1)}`;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const text = await this.call({ system, user, maxTokens: 400 }, 'narrate');
+      if (text === null) return null;
+      if (isGrounded(text, pack)) {
+        llmRequests.inc({ stage: 'narrate', outcome: 'ok' });
+        return text.trim();
+      }
+      llmRequests.inc({ stage: 'narrate', outcome: 'grounding-reject' });
+    }
+    return null; // degraded: UI falls back to the deterministic tables
+  }
+
+  private async call(turn: LlmTurn, stage: string): Promise<string | null> {
+    const key = this.keys.getKey();
+    if (!key) return null;
+    try {
+      if (key.provider === 'anthropic') return await this.callAnthropic(key, turn);
+      return await this.callOpenAi(key, turn);
+    } catch {
+      llmRequests.inc({ stage, outcome: 'provider-error' });
+      return null;
+    }
+  }
+
+  private async callAnthropic(
+    key: { apiKey: string; headers: Record<string, string> },
+    turn: LlmTurn,
+  ): Promise<string | null> {
+    const oauth = 'Authorization' in key.headers;
+    const client = new Anthropic({
+      ...(oauth ? { authToken: key.apiKey } : { apiKey: key.apiKey }),
+      defaultHeaders: stripAuth(key.headers),
+      timeout: 20_000,
+      maxRetries: 1,
+    });
+    const model = FAST_MODEL.anthropic;
+    const response = await client.messages.create({
+      model,
+      max_tokens: turn.maxTokens,
+      system: turn.system,
+      messages: [{ role: 'user', content: turn.user }],
+    });
+    meter(model, response.usage.input_tokens, response.usage.output_tokens, 'anthropic');
+    const block = response.content.find((b) => b.type === 'text');
+    return block && block.type === 'text' ? block.text : null;
+  }
+
+  private async callOpenAi(
+    key: { apiKey: string; headers: Record<string, string> },
+    turn: LlmTurn,
+  ): Promise<string | null> {
+    const model = FAST_MODEL.openai;
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { ...key.headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        max_completion_tokens: turn.maxTokens,
+        messages: [
+          { role: 'system', content: turn.system },
+          { role: 'user', content: turn.user },
+        ],
+      }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) throw new Error(`openai ${res.status}`);
+    const body = (await res.json()) as {
+      choices?: { message?: { content?: string } }[];
+      usage?: { prompt_tokens?: number; completion_tokens?: number };
+    };
+    meter(model, body.usage?.prompt_tokens ?? 0, body.usage?.completion_tokens ?? 0, 'openai');
+    return body.choices?.[0]?.message?.content ?? null;
+  }
+}
+
+function stripAuth(headers: Record<string, string>): Record<string, string> {
+  const { Authorization: _a, 'x-api-key': _k, ...rest } = headers;
+  return rest;
+}
+
+function meter(model: string, inTok: number, outTok: number, provider: string): void {
+  const [inPrice, outPrice] = PRICING[model] ?? [0, 0];
+  llmCostUsd.inc({ provider }, (inTok * inPrice + outTok * outPrice) / 1_000_000);
+}
+
+function safeJson(text: string): unknown {
+  const trimmed = text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/```\s*$/, '');
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    return null;
+  }
+}
+
+/** What the narrator is allowed to talk about — nothing else exists for it. */
+export function contextPack(result: QueryResult): Record<string, unknown> {
+  return {
+    enoughData: result.enoughData,
+    count: result.aggregates.count,
+    totalMatches: result.totalMatches,
+    medianPrice: result.aggregates.medianPrice,
+    medianPpsqm: result.aggregates.medianPpsqm,
+    minPrice: result.aggregates.minPrice,
+    maxPrice: result.aggregates.maxPrice,
+    filters: result.spec,
+    sampleDeals: result.deals.slice(0, 5).map((d) => ({
+      deal_id: d.deal_id,
+      city: d.city,
+      neighborhood: d.neighborhood,
+      rooms: d.rooms,
+      size_sqm: d.size_sqm,
+      deal_date: d.deal_date,
+      price_nis: d.price_nis,
+    })),
+  };
+}
+
+/**
+ * Grounding post-check: every number in the narration must appear in the
+ * context pack (allowing thousand separators and million-shorthand).
+ */
+export function isGrounded(narration: string, pack: Record<string, unknown>): boolean {
+  const allowed = new Set<string>();
+  const addNumber = (n: number): void => {
+    if (!Number.isFinite(n)) return;
+    allowed.add(String(n));
+    allowed.add(String(Math.round(n)));
+    // million shorthand with up to 2 decimals, trailing zeros trimmed
+    for (const digits of [0, 1, 2]) {
+      const m = (n / 1_000_000).toFixed(digits);
+      allowed.add(m.replace(/\.0+$/, ''));
+      allowed.add(m);
+    }
+    // thousands shorthand (47,900 -> 47.9)
+    for (const digits of [0, 1]) {
+      const k = (n / 1000).toFixed(digits);
+      allowed.add(k.replace(/\.0+$/, ''));
+      allowed.add(k);
+    }
+  };
+  const walk = (v: unknown): void => {
+    if (typeof v === 'number') addNumber(v);
+    else if (typeof v === 'string') {
+      for (const m of v.match(/\d+(?:\.\d+)?/g) ?? []) allowed.add(m);
+    } else if (Array.isArray(v)) for (const x of v) walk(x);
+    else if (v && typeof v === 'object') for (const x of Object.values(v)) walk(x);
+  };
+  walk(pack);
+
+  const stated = narration.replace(/[‎‏,]/g, '').match(/\d+(?:\.\d+)?/g) ?? [];
+  return stated.every((n) => allowed.has(n) || allowed.has(String(Number(n))));
+}

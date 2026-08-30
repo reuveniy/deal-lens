@@ -310,6 +310,14 @@ async function main(): Promise<void> {
 
   const browser = await pptr.launch(launchOpts);
   const page = await browser.newPage();
+  // tsx/esbuild's keepNames wraps named functions with __name(fn, 'name'). When
+  // we hand a callback to page.evaluate it is serialized to source and run in
+  // the browser, where __name does not exist — shim it in every document so the
+  // in-page reCAPTCHA-signing code doesn't throw "__name is not defined".
+  // Passed as a string so esbuild can't wrap the shim itself (chicken-and-egg).
+  await page.evaluateOnNewDocument(
+    'globalThis.__name = globalThis.__name || ((fn) => fn);',
+  );
   if (usePageAuth && proxy) {
     await page.authenticate({ username: proxy.username, password: proxy.password });
   }

@@ -6,7 +6,7 @@ import type { StoreHolder } from '../engine/store.ts';
 import type { LlmKeyManager } from '../llm/keys.ts';
 import { registry } from '../metrics/index.ts';
 import type { Recomputer } from '../pipeline/recompute.ts';
-import { buildSourcePreview, listSources } from '../pipeline/sources.ts';
+import { buildSourcePreview, listSources, madlanQuality } from '../pipeline/sources.ts';
 
 export interface AdminDeps {
   holder: StoreHolder;
@@ -39,6 +39,7 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
         cities: store.cities,
         swappedAt: holder.swappedAt,
       },
+      madlanQuality: madlanQuality(),
       recompute: recomputer.getStatus(),
       sources: listSources(),
       requestsToday: counterTotal('http_requests_total'),

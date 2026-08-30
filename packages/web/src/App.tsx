@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { AdminPage } from './pages/admin/AdminPage';
+import { BuyPage } from './pages/buy/BuyPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -22,6 +23,11 @@ function Header() {
         </svg>
         <span className="font-display text-lg font-bold">{t('brand')}</span>
       </Link>
+      <nav className="flex gap-4 text-[15px]">
+        <Link to="/buy" className="font-medium text-ink hover:text-primary-strong">
+          {t('buy.nav')}
+        </Link>
+      </nav>
     </header>
   );
 }
@@ -44,6 +50,7 @@ export default function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/buy" element={<BuyPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>
