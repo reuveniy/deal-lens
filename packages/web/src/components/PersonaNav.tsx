@@ -30,7 +30,13 @@ const PERSONAS: Persona[] = [
     ],
   },
   { key: 'sellers', features: [] },
-  { key: 'brokers', features: [] },
+  {
+    key: 'brokers',
+    features: [
+      { key: 'brokersHome', to: '/brokers' },
+      { key: 'comps', to: '/brokers/comps' },
+    ],
+  },
   { key: 'yazamim', features: [] },
   { key: 'advisors', features: [] },
 ];

@@ -4,6 +4,8 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { PersonaNav } from './components/PersonaNav';
 import { AdminPage } from './pages/admin/AdminPage';
+import { BrokerCompsPage } from './pages/brokers/BrokerCompsPage';
+import { BrokersPage } from './pages/brokers/BrokersPage';
 import { BuyPage } from './pages/buy/BuyPage';
 import { ComparePage } from './pages/buy/ComparePage';
 import { FairDealPage } from './pages/buy/FairDealPage';
@@ -72,6 +74,8 @@ export default function App() {
           <Route path="/buy/requirements" element={<RequirementsPage />} />
           <Route path="/buy/safe-room" element={<SafeRoomPage />} />
           <Route path="/buy/search" element={<SearchPage />} />
+          <Route path="/brokers" element={<BrokersPage />} />
+          <Route path="/brokers/comps" element={<BrokerCompsPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>

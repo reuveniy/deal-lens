@@ -233,7 +233,9 @@
       "compare": "Compare areas",
       "reality": "What your budget buys",
       "tutor": "Learn the market",
-      "requirements": "Requirement translator"
+      "requirements": "Requirement translator",
+      "brokersHome": "Brokers — home",
+      "comps": "Comps report"
     },
     "comingSoon": "Coming soon"
   },
@@ -389,6 +391,51 @@
       "city": "City",
       "neighborhood": "Neighborhood",
       "months_back": "Months back"
+    }
+  },
+  "brokers": {
+    "landing": {
+      "title": "The broker's toolkit — grounded in closed deals",
+      "subtitle": "Describe a property in plain words and get an appraiser-grade comps report: the truly comparable closed deals, a value estimate, and a reasoned memo — every claim linked to a deal ID.",
+      "cta": "Build a comps report",
+      "compsCardTitle": "Comps report",
+      "feature1": "Free-text description in any language — city, rooms, size and features are extracted",
+      "feature2": "The nearest closed deals to the property, ranked by real similarity",
+      "feature3": "An appraiser-style memo that cites every comparable deal by ID",
+      "grounded": "The engine computes the numbers from real deals — the model only writes, never invents."
+    },
+    "comps": {
+      "title": "Comps report",
+      "subtitle": "Describe the property and get the comparable closed deals, a value estimate and a citing memo",
+      "descLabel": "Property description",
+      "placeholder": "e.g. 3-room, 72 sqm in Hamishtala Tel Aviv, with a safe room and elevator, 2nd floor",
+      "generate": "Build report",
+      "generating": "Computing comps…",
+      "tryExample": "Try an example",
+      "example": "3-room, 72 sqm in Hamishtala Tel Aviv-Yafo, with a safe room and elevator, 2nd floor",
+      "understood": "The property we understood:",
+      "noAttrs": "No attributes detected — try adding city, rooms and size.",
+      "estimate": "Value estimate",
+      "medianPpsqm": "Comparable median ₪/sqm",
+      "compsUsed": "Comps used",
+      "memoTitle": "Appraiser memo",
+      "cited": "Every claim links to a deal ID.",
+      "noMemo": "The model did not return a grounded memo — the comps table is below.",
+      "insufficient": "Not enough comparable deals to value responsibly — only {{count}} found (need 5+). That's not a failure; it's how we avoid guessing.",
+      "fallbackBanner": "Limited mode — attributes were extracted without the language model (keyword search). The comps and figures in the table are complete and accurate."
+    },
+    "fields": {
+      "city": "City",
+      "neighborhood": "Neighborhood",
+      "property_type": "Property type",
+      "rooms": "Rooms",
+      "size_sqm": "Size (sqm)",
+      "year_built": "Year built",
+      "condition": "Condition",
+      "has_safe_room": "Safe room",
+      "has_elevator": "Elevator",
+      "has_parking": "Parking",
+      "has_balcony": "Balcony"
     }
   },
   "auth": {

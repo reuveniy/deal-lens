@@ -1,5 +1,6 @@
 import type {
   AskResponse,
+  BrokerCompsResult,
   Deal,
   FairDealResult,
   MortgageResult,
@@ -397,6 +398,45 @@ export const requirements = {
   ],
   explanation:
     'הדרישה היקרה ביותר היא הממ"ד — ויתור עליה לבדה פותח 244 עסקאות. תקציב של 2.5 מיליון ₪ הוא המגבלה הבאה. פשרה סבירה: לוותר על הממ"ד או להעלות מעט את התקציב.',
+};
+
+export const brokerComps: BrokerCompsResult = {
+  spec: {
+    city: 'תל אביב-יפו',
+    neighborhood: 'המשתלה',
+    property_type: 'דירה',
+    rooms: 3,
+    size_sqm: 72,
+    has_safe_room: true,
+    has_elevator: true,
+  },
+  comps: sampleDeals,
+  compCount: 34,
+  medianPpsqm: 47900,
+  medianPrice: 3450000,
+  estimatedValue: 3448800,
+  memo: 'הנכס — דירת 3 חדרים, 72 מ"ר בהמשתלה — מוערך סביב 3.45 מיליון ₪ לפי חציון של 47,900 ₪/מ"ר מהשוואות.\n• עסקה N5000-0001 (72 מ"ר, המשתלה) נסגרה ב-3,450,000 ₪ — התאמה כמעט מדויקת.\n• עסקה N5000-0005 (105 מ"ר, נופי ים) נסגרה ב-4,610,000 ₪ ותומכת בטווח ₪/מ"ר.\n• עם ממ"ד ומעלית, ההערכה בקצה העליון של הטווח.',
+  mode: 'llm',
+  enoughData: true,
+};
+
+export const brokerCompsFallback: BrokerCompsResult = {
+  ...brokerComps,
+  spec: { city: 'תל אביב-יפו', rooms: 3, size_sqm: 72, has_safe_room: true },
+  memo: null,
+  mode: 'fallback',
+};
+
+export const brokerCompsThin: BrokerCompsResult = {
+  spec: { city: 'אורנית', rooms: 6, size_sqm: 220 },
+  comps: sampleDeals.slice(0, 1),
+  compCount: 3,
+  medianPpsqm: null,
+  medianPrice: null,
+  estimatedValue: null,
+  memo: null,
+  mode: 'llm',
+  enoughData: false,
 };
 
 export const reality = {
