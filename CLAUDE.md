@@ -278,8 +278,21 @@ in Phase 1):
   - **Data stays Hebrew**: deal records (cities, streets, types) are Hebrew at the
     source. Non-Hebrew UIs show Hebrew place names with transliterated/English
     settlement names alongside where we have them (`name_en` in settlements data).
+  - **Language switcher**: in the header on every page; choice persisted
+    (localStorage + `?lang=` for shareable links) and applied instantly — no
+    reload, `dir` flips with it.
+  - **Any-language input**: free-text features (ask-the-deals, requirement
+    translator, broker property description, search) accept input in *any*
+    language, independent of the UI locale — the compile step is language-agnostic
+    by design (the LLM normalizes the question; no per-language parsing code).
+    Entity resolution maps place/property terms in any script to the canonical
+    Hebrew data values ("Tel Aviv" / "تل أبيب" / "特拉维夫" → תל אביב) via the
+    settlements `name`/`name_en` table plus an alias list the compile prompt
+    carries; unresolved names come back as a "did you mean" clarification, never
+    a silent guess.
   - **LLM output language** follows the UI locale (a locale parameter in narrate/
-    generate prompts). Hebrew remains the product's native, challenge-graded path.
+    generate prompts) regardless of input language. Hebrew remains the product's
+    native, challenge-graded path.
   - **SSG × locales**: content pages are pre-generated in `he` only; other locales
     render on demand and cache forever until the next data swap (avoids ×7-ing the
     quality-tier generation cost — see cost model).
