@@ -18,8 +18,8 @@
  *   node fetch_nadlan_deals.js 3760
  *   node fetch_nadlan_deals.js --name אורנית        # look id up by name
  *   node fetch_nadlan_deals.js 3760 --all           # fetch every chunk, no cap
- *   node fetch_nadlan_deals.js                      # random settlement with no
- *                                                   # deals file in this folder yet
+ *   node fetch_nadlan_deals.js                      # most populous settlement with
+ *                                                   # no deals file in this folder yet
  *
  * settlementId is the `id` in the URL ?view=settlement&id=<ID>&page=deals
  * (e.g. 3760 = Oranit / אורנית). With --name, the id is resolved from the
@@ -92,8 +92,8 @@ function parseProxy(p) {
 }
 const proxy = parseProxy(valOf('--proxy') || process.env.NADLAN_PROXY);
 
-// With no settlement id and no --name, a random not-yet-downloaded settlement
-// is picked from the official list (see below).
+// With no settlement id and no --name, the most populous not-yet-downloaded
+// settlement is picked from the official list (see below).
 
 // ---- load a puppeteer flavour --------------------------------------------
 function loadPuppeteer() {
@@ -166,10 +166,16 @@ function toCsv(items) {
     settlementId = String(match.code);
     console.error(`Resolved "${nameArg}" -> ${match.name} (${settlementId})`);
   } else if (!settlementId) {
-    // No id and no --name: pick a random settlement that has no deals file here
-    // yet (any nadlan_*_<id>_deals.json in this folder counts as downloaded).
+    // No id and no --name: pick the most populous settlement that has no deals
+    // file here yet (any nadlan_*_<id>_deals.json in this folder counts as
+    // downloaded). Population comes from the CBS residents list merged into
+    // settlements.json; an old cache without it is refreshed once.
     const { loadSettlements } = require(path.join(__dirname, 'nadlan_settlements.js'));
-    const settlements = await loadSettlements();
+    let settlements = await loadSettlements();
+    if (!settlements.some(s => s.population)) {
+      console.error('cached settlements.json has no population data — refreshing from data.gov.il...');
+      settlements = await loadSettlements({ forceRefresh: true });
+    }
     const downloaded = new Set();
     for (const f of fs.readdirSync(__dirname)) {
       const m = f.match(/^nadlan_.*?(\d+)_deals\.json$/);
@@ -180,9 +186,11 @@ function toCsv(items) {
       console.error('All settlements in settlements.json already have a deals file here — nothing left to fetch.');
       process.exit(0);
     }
-    const pick = remaining[Math.floor(Math.random() * remaining.length)];
+    remaining.sort((a, b) => (b.population || 0) - (a.population || 0));
+    const pick = remaining[0];
     settlementId = String(pick.code);
-    console.error(`No settlement given — picked random undownloaded settlement: ${pick.name} (${settlementId}); ${remaining.length - 1} others remain.`);
+    console.error(`No settlement given — picked largest undownloaded settlement: ${pick.name} (${settlementId}), `
+      + `population ${pick.population ? pick.population.toLocaleString('en-US') : 'unknown'}; ${remaining.length - 1} others remain.`);
   }
   const URL = `https://www.nadlan.gov.il/?view=settlement&id=${settlementId}&page=deals`;
   const OUT = outBase || `nadlan_settlement_${settlementId}_deals`;
