@@ -34,8 +34,9 @@ Time budget for Phase 1: ~5 focused hours.
   (~2,500 real deals incl. prior-sale histories) + data.gov.il settlements/population.
 - **Access**: public site, persona switcher in the header, no auth. `/admin` is an
   unlisted route (same build, just not linked from the main nav).
-- **Deploy**: single Docker container on a DigitalOcean droplet ($6–12/mo),
-  Caddy for TLS. One Node process serves everything.
+- **Deploy**: docker-compose stack on a DigitalOcean droplet ($6–12/mo): the Node
+  app container (one process serves everything user-facing), Caddy for TLS, and a
+  Prometheus scraper container (§6 Observability).
 - **LLM**: provider-agnostic adapter; two logical tiers ("fast" for high-volume
   compile/verdict calls, "quality" for long-form generation). Cost model carries
   Anthropic and OpenAI side by side; the provider is chosen at deploy time by env var.
@@ -114,8 +115,9 @@ IDs (#n) reference `PRODUCT_IDEAS.md` §4; "P1" marks Phase 1 flagships.
 ## 6. Architecture
 
 ### Runtime
-- **One Node/TypeScript server** (Fastify or Express) in one Docker container:
-  serves the built React SPA, `/storybook`, `/api/*`, and static pre-generated pages.
+- **One Node/TypeScript server** (Fastify or Express) as the `app` container:
+  serves the built React SPA, `/storybook`, `/api/*`, and static pre-generated
+  pages; exposes `/metrics` on an internal-only port (§ Observability).
 - **In-memory data store — no database, external or embedded.** On startup (and on
   data update) the server parses `data/clean/**` into plain typed structures inside
   the Node process: a deals array plus precomputed indexes (by city/neighborhood,
@@ -171,10 +173,47 @@ At 10×: raise cache hit rate (normalize+cache NL questions, ~30% dedupe), move
 one-pager regeneration to batch API (50% off), and demote narrate to templates for
 the top-20 question shapes. Droplet cost is noise (~$12/mo).
 
-### Observability
-Per-request log line: route, persona, cache hit, provider, tokens in/out, latency,
-validation result. Rolled up in the /admin cost meter. This is also the
-architecture-session evidence (constraint: "know what it costs").
+### Observability — Prometheus metrics, scraper container, SLA alerts
+
+The deploy is a small **docker-compose stack** on the droplet: `app` (Node server),
+`caddy` (TLS), `prometheus` (scraper + rule evaluation). Prometheus scrapes
+`app:9464/metrics` over the internal compose network only — the metrics port is
+never published; its own UI is reachable only via SSH tunnel or the Caddy-gated
+`/admin` proxy.
+
+**Metrics** (prom-client):
+- *System*: default Node metrics — process CPU/RSS, heap, event-loop lag, GC,
+  open handles — plus `deals_loaded` gauge and `store_swap_timestamp`.
+- *Site usage*: `http_requests_total{route,method,status,persona}`,
+  `http_request_duration_seconds` histogram (per route class: static / engine /
+  llm-fast / llm-quality), `cache_hits_total{layer}`,
+  `llm_requests_total{provider,tier,feature,outcome}` (outcome: ok / invalid-json /
+  timeout / provider-error / grounding-reject), `llm_tokens_total{provider,tier,direction}`,
+  `llm_cost_usd_total{provider}`, `llm_circuit_state`, `fallback_responses_total`.
+- The /admin cost meter and the per-request log line (route, persona, cache hit,
+  provider, tokens in/out, latency, validation result) read from the same counters —
+  one instrumentation layer, two consumers. This is also the architecture-session
+  evidence (constraint: "know what it costs").
+
+**SLOs** (what the alerts measure against):
+| SLO | Target |
+|---|---|
+| Availability (non-5xx of all requests) | 99.5% over 30d |
+| Static/engine routes p95 latency | < 300ms |
+| LLM fast-tier routes p95 latency | < 4s |
+| Grounded answer rate (non-fallback of LLM requests) | > 95% over 1h |
+| Daily LLM spend | < 1.5× cost-model budget |
+
+**Alert rules** (`ops/prometheus/alerts.yml`, evaluated by Prometheus; delivery via
+a free webhook receiver — ntfy/Telegram — chosen at deploy, no Alertmanager container
+in Phase 1):
+- `SiteDown`: `up{job="app"} == 0` or probe of `/` failing — for 2m. Page.
+- `ErrorRateHigh`: 5xx ratio > 1% over 5m. Page.
+- `LatencySLABreach`: static/engine p95 > 300ms or llm-fast p95 > 4s, for 10m. Warn.
+- `LlmDegraded`: circuit open, or fallback ratio > 5% over 1h. Warn.
+- `BudgetBurn`: `increase(llm_cost_usd_total[1d])` > 1.5× daily budget. Warn.
+- `MemoryPressure`: RSS > 80% of droplet RAM, or event-loop lag p99 > 200ms, 10m. Warn.
+- `DataStale`: `time() - store_swap_timestamp` > 45d (deals feed stopped). Info.
 
 ## 7. Data layer (already built — reuse, don't rewrite)
 
