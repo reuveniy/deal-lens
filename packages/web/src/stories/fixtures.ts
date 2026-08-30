@@ -12,6 +12,7 @@ import type {
   Overview,
   PricingResult,
   Pulse,
+  QueryResult,
   RefinanceRadarResult,
   RenovationResult,
   RetrospectiveResult,
@@ -237,14 +238,53 @@ export const pulse: Pulse = {
   lastRefresh: '2026-08-30T03:12:00Z',
 };
 
+/**
+ * A mocked route value. Either a single fixture used for both languages, a
+ * `{ he, en }` pair chosen by the request's `?locale=` query param, or a
+ * function that derives the response from the request (URL + init) — the latter
+ * is how a POST route can answer per-pane by inspecting its request body (the
+ * dual-pane panes each render in their own i18n instance, but the app's data
+ * client keys the URL off a single shared instance, so `?locale=` alone cannot
+ * tell the panes apart — see `stories/localeData.tsx` for the query-cache seeding
+ * used by GET-driven stories).
+ */
+export type MockRoute =
+  | unknown
+  | { he: unknown; en: unknown }
+  | ((url: string, init?: RequestInit) => unknown);
+
+function isLocalePair(v: unknown): v is { he: unknown; en: unknown } {
+  return (
+    typeof v === 'object' &&
+    v !== null &&
+    !Array.isArray(v) &&
+    Object.keys(v).length === 2 &&
+    'he' in v &&
+    'en' in v
+  );
+}
+
 /** Stub window.fetch for page stories, routing by URL to a fixture. */
-export function mockFetch(routes: Record<string, unknown>): () => void {
+export function mockFetch(routes: Record<string, MockRoute>): () => void {
   const original = window.fetch;
-  window.fetch = (input: RequestInfo | URL) => {
+  window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input.toString();
+    const locale: 'he' | 'en' = /[?&]locale=en(&|$)/.test(url) ? 'en' : 'he';
     const match = Object.keys(routes).find((r) => url.includes(r));
-    const body = match ? routes[match] : { error: 'not_mocked' };
-    return Promise.resolve(new Response(JSON.stringify(body), { status: match ? 200 : 404 }));
+    let body: unknown = { error: 'not_mocked' };
+    if (match !== undefined) {
+      const route = routes[match];
+      if (typeof route === 'function') {
+        body = (route as (u: string, i?: RequestInit) => unknown)(url, init);
+      } else if (isLocalePair(route)) {
+        body = route[locale];
+      } else {
+        body = route;
+      }
+    }
+    return Promise.resolve(
+      new Response(JSON.stringify(body), { status: match !== undefined ? 200 : 404 }),
+    );
   };
   return () => {
     window.fetch = original;
@@ -468,6 +508,14 @@ export const cities = {
     { value: 'חולון', label: 'Holon' },
   ],
 };
+// The server localizes /api/cities labels by `?locale=`; `cities` carries the
+// English labels (LTR pane), `citiesHe` the Hebrew labels (RTL pane).
+export const citiesHe = {
+  cities: [
+    { value: 'תל אביב-יפו', label: 'תל אביב-יפו' },
+    { value: 'חולון', label: 'חולון' },
+  ],
+};
 export const safeRoom = {
   city: 'תל אביב-יפו',
   withCount: 41,
@@ -485,20 +533,158 @@ export const negotiation = {
   mode: 'llm' as const,
 };
 
-export const askLlmEn: AskResponse = {
-  ...askLlm,
-  narration:
-    'A 3-room apartment in Tel Aviv-Yafo has a median price of 3.74 million ₪ over the last year, based on 162 deals. Prices range from 180,000 ₪ to 9,625,000 ₪.',
+// --- English fixture mirrors -------------------------------------------------
+// Deal records are Hebrew at the source; the real server localizes place names
+// and enums by `?locale=` (spec §8). Storybook has no server, so these maps let
+// each story hand the English/LTR pane Latin place names + English enums that
+// mirror the Hebrew/RTL pane, keeping the two panes language-consistent.
+const CITY_EN: Record<string, string> = {
+  'תל אביב-יפו': 'Tel Aviv-Yafo',
+  חולון: 'Holon',
+  אורנית: 'Oranit',
+};
+const NBHD_EN: Record<string, string> = {
+  המשתלה: 'Hamishtala',
+  'נופי ים': 'Nofei Yam',
+  'הצפון הישן': 'Old North',
+  הר: 'Har',
+};
+const STREET_EN: Record<string, string> = {
+  'מרדכי זעירא': 'Mordechai Zeira',
+  'שדרות נורדאו': 'Sderot Nordau',
+  הרצל: 'Herzl',
+  הזית: 'Hazayit',
+  דיזנגוף: 'Dizengoff',
+};
+const PROP_EN: Record<string, string> = {
+  דירה: 'Apartment',
+  'בית פרטי': 'House',
+  'דירת גן': 'Garden apartment',
+  פנטהאוז: 'Penthouse',
+  'דו משפחתי': 'Two-family house',
+};
+const COND_EN: Record<string, string> = {
+  משופץ: 'Renovated',
+  'חדש מקבלן': 'New from developer',
+  'דורש שיפוץ': 'Needs renovation',
+  שמור: 'Well-kept',
+};
+const mapEn = (map: Record<string, string>, v: string | null): string | null =>
+  v === null ? null : (map[v] ?? v);
+
+/** Map one Hebrew deal to its English counterpart (city, neighborhood, street,
+ * property type, condition, source) — the same fields the server translates. */
+export function dealToEn(d: Deal): Deal {
+  return {
+    ...d,
+    city: mapEn(CITY_EN, d.city) ?? d.city,
+    neighborhood: mapEn(NBHD_EN, d.neighborhood),
+    street: mapEn(STREET_EN, d.street),
+    property_type: mapEn(PROP_EN, d.property_type) ?? d.property_type,
+    condition: mapEn(COND_EN, d.condition),
+    source: d.source === 'רשות המסים' ? 'Tax Authority' : d.source,
+  };
+}
+
+export const sampleDealsEn: Deal[] = sampleDeals.map(dealToEn);
+
+export const askResultEn: QueryResult = {
+  ...askLlm.result,
+  spec: { city: 'Tel Aviv-Yafo', rooms_min: 3, rooms_max: 3 },
+  deals: sampleDealsEn,
 };
 
-export const sampleDealsEn: Deal[] = sampleDeals.map((d, i) => ({
-  ...d,
+export const askLlmEn: AskResponse = {
+  ...askLlm,
+  result: askResultEn,
+  narration:
+    'A 3-room apartment in Tel Aviv-Yafo has a median price of 3.74 million ₪ over the last year, based on 162 deals. Prices range from 180,000 ₪ to 9,625,000 ₪.',
+  citedDealIds: ['N5000-0001', 'N5000-0005'],
+};
+
+export const nearbyEn: Nearby = {
   city: 'Tel Aviv-Yafo',
-  neighborhood: i === 0 ? 'Hamishtala' : 'Nofei Yam',
-  street: i === 0 ? 'Mordechai Zeira' : 'Sderot Nordau',
-  property_type: 'Apartment',
-  source: 'Tax Authority',
-}));
+  detectedCity: 'Tel Aviv',
+  detectedCountry: 'Israel',
+  result: askResultEn,
+};
+
+export const onePagerEn: OnePager = {
+  ...onePager,
+  city: 'Tel Aviv-Yafo',
+  neighborhoods: onePager.neighborhoods.map((n) => ({
+    ...n,
+    city: 'Tel Aviv-Yafo',
+    neighborhood: n.neighborhood === null ? null : (NBHD_EN[n.neighborhood] ?? n.neighborhood),
+  })),
+};
+
+export const tutorQuestionEn = {
+  question: {
+    city: 'Tel Aviv-Yafo',
+    rooms: 3,
+    actualMedianPpsqm: 47900,
+    deals: 162,
+    prompt: 'What does a square metre of a 3-room apartment in Tel Aviv-Yafo cost? (median)',
+  },
+};
+
+export const dealSchoolsEn = {
+  located: true,
+  city: 'Tel Aviv-Yafo',
+  street: 'Dizengoff',
+  nearest: {
+    origin: { lat: 32.0744, lon: 34.7779 },
+    daycare: {
+      school: {
+        semel: '1',
+        name: 'Dolphin Daycare',
+        settlement: 'Tel Aviv-Yafo',
+        stages: ['daycare'],
+        lat: 32.076,
+        lon: 34.778,
+        accuracy: 'high',
+      },
+      distanceKm: 0.29,
+    },
+    elementary: {
+      school: {
+        semel: '2',
+        name: 'Gavrieli-HaCarmel',
+        settlement: 'Tel Aviv-Yafo',
+        stages: ['elementary'],
+        lat: 32.075,
+        lon: 34.777,
+        accuracy: 'high',
+      },
+      distanceKm: 0.11,
+    },
+    middle: {
+      school: {
+        semel: '3',
+        name: 'Ironi Alef High',
+        settlement: 'Tel Aviv-Yafo',
+        stages: ['middle', 'high'],
+        lat: 32.079,
+        lon: 34.78,
+        accuracy: 'medium',
+      },
+      distanceKm: 0.55,
+    },
+    high: {
+      school: {
+        semel: '3',
+        name: 'Ironi Alef High',
+        settlement: 'Tel Aviv-Yafo',
+        stages: ['middle', 'high'],
+        lat: 32.079,
+        lon: 34.78,
+        accuracy: 'medium',
+      },
+      distanceKm: 0.55,
+    },
+  },
+};
 
 export const comparison = {
   a: {
@@ -857,4 +1043,44 @@ export const equityRadar: EquityRadarResult = {
   scanned: 96,
   areasCovered: 34,
   totalLeads: 22,
+};
+
+// --- English mirrors that depend on the fixtures above ----------------------
+
+export const flipScreenerEn: FlipScreenerResult = {
+  ...flipScreener,
+  input: { city: 'Tel Aviv-Yafo', maxBudget: 4000000 },
+  opportunities: flipScreener.opportunities.map((o) => ({
+    ...o,
+    deal: dealToEn(o.deal),
+    comps: o.comps.map(dealToEn),
+    thesis:
+      o.thesis === null
+        ? null
+        : "The property on Herzl (N5000-0042) is priced at 36,000 ₪/sqm — 24.8% below the neighborhood median (47,900 ₪/sqm).\n• A renovation lifts it to the area's renovated level, 54,200 ₪/sqm (deal N5000-0005 closed at 4,610,000 ₪).\n• Estimated gross profit ~945,600 ₪ on total outlay, ROI ~27.6%.\n• Main risk: actual renovation scope and investor purchase tax.",
+  })),
+};
+
+export const equityRadarEn: EquityRadarResult = {
+  ...equityRadar,
+  input: { city: 'Tel Aviv-Yafo', minYearsHeld: 8 },
+  leads: equityRadar.leads.map((l) => ({
+    ...l,
+    asset: dealToEn(l.asset),
+    originalDeal: l.originalDeal ? dealToEn(l.originalDeal) : l.originalDeal,
+    thesis:
+      l.thesis === null
+        ? null
+        : 'Tel Aviv-Yafo, Hamishtala · 4 rooms, 95 sqm — held a very long time: bought in 2006 for 980,000 ₪ (deal N5000-0100-P1), about 20.4 years ago.\n• Estimated current value 4,550,500 ₪ — 95 sqm × area median 47,900 ₪/sqm (41 area deals).\n• Large equity: ~3,570,500 ₪ above purchase price (364.3%) — a target for a proactive acquisition approach.\n• Main risk: current value is an estimate from the area median, not an appraisal.',
+  })),
+};
+
+export const workbenchEn: WorkbenchResult = {
+  ...workbench,
+  clients: workbench.clients.map((c, i) => ({
+    ...c,
+    label: ['The Cohen family', 'Dana — investor', 'Young family'][i] ?? c.label,
+    city: c.city === null ? null : (CITY_EN[c.city] ?? c.city),
+    mortgage: { ...c.mortgage, sampleDeals: c.mortgage.sampleDeals.map(dealToEn) },
+  })),
 };
