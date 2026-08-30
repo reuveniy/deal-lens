@@ -104,6 +104,8 @@ import type { DealStore } from '../engine/store.ts';
 export interface SourcePreview {
   source: SourceId;
   total: number;
+  offset: number;
+  limit: number;
   columns: string[];
   rows: { clean: Record<string, unknown>; raw: unknown }[];
 }
@@ -132,7 +134,12 @@ function parseCsv(file: string): Record<string, string>[] {
   return Papa.parse<Record<string, string>>(stripped, { header: true, skipEmptyLines: true }).data;
 }
 
-export function buildSourcePreview(id: SourceId, store: DealStore, limit: number): SourcePreview {
+export function buildSourcePreview(
+  id: SourceId,
+  store: DealStore,
+  limit: number,
+  offset: number,
+): SourcePreview {
   const rawDir = path.join(config.dataDir, 'raw');
 
   if (id === 'deals' || id === 'madlan') {
@@ -142,8 +149,10 @@ export function buildSourcePreview(id: SourceId, store: DealStore, limit: number
     return {
       source: id,
       total: wanted.length,
+      offset,
+      limit,
       columns: DEAL_COLUMNS,
-      rows: wanted.slice(0, limit).map((d) => ({
+      rows: wanted.slice(offset, offset + limit).map((d) => ({
         clean: Object.fromEntries(DEAL_COLUMNS.map((c) => [c, (d as Record<string, unknown>)[c]])),
         raw: store.rawById.get(d.deal_id) ?? null,
       })),
@@ -162,8 +171,10 @@ export function buildSourcePreview(id: SourceId, store: DealStore, limit: number
     return {
       source: id,
       total: entries.length,
+      offset,
+      limit,
       columns: ['code', 'name', 'normalized_city', 'district', 'population'],
-      rows: entries.slice(0, limit).map((e) => ({
+      rows: entries.slice(offset, offset + limit).map((e) => ({
         clean: {
           code: e.code,
           name: String(e.name ?? '').trim(),
@@ -186,8 +197,10 @@ export function buildSourcePreview(id: SourceId, store: DealStore, limit: number
   return {
     source: id,
     total: rows.length,
+    offset,
+    limit,
     columns: ['settlement_code', 'name', 'normalized_city', 'population'],
-    rows: rows.slice(0, limit).map((r) => {
+    rows: rows.slice(offset, offset + limit).map((r) => {
       const name = (r['שם_ישוב'] ?? '').trim();
       const normalized = normalizeCity(name);
       return {

@@ -22,12 +22,34 @@ export function SourceRow({ source, busy, open = false, onUpdate, onToggle }: So
         open ? 'border-primary bg-primary-tint/30' : 'border-line-soft'
       }`}
     >
-      <button type="button" onClick={() => onToggle?.(source.id)} className="grow text-start">
-        <div className="text-[13px] font-semibold">{source.label}</div>
-        <div className="text-[11px] text-faint">
-          {source.rows.toLocaleString('he-IL')} {t('admin.sources.rows')} · {source.files}{' '}
-          {t('admin.sources.files')} · {fetched}
-        </div>
+      <button
+        type="button"
+        onClick={() => onToggle?.(source.id)}
+        className="group flex grow items-center gap-2 text-start"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+          className={`shrink-0 text-faint transition-transform group-hover:text-primary ${open ? '-rotate-90' : ''} rtl:rotate-180 ${open ? 'rtl:rotate-90' : ''}`}
+        >
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+        <span>
+          <span className="block text-[13px] font-semibold group-hover:text-primary-strong">
+            {source.label}
+          </span>
+          <span className="block text-[11px] text-faint">
+            {source.rows.toLocaleString('he-IL')} {t('admin.sources.rows')} · {source.files}{' '}
+            {t('admin.sources.files')} · {fetched}
+          </span>
+        </span>
       </button>
       {source.updatable ? (
         <button

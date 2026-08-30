@@ -5,6 +5,8 @@ import { SourcePreview, type SourcePreviewData } from './SourcePreview';
 const data: SourcePreviewData = {
   source: 'deals',
   total: 9191,
+  offset: 0,
+  limit: 100,
   columns: ['deal_id', 'city', 'street', 'rooms', 'size_sqm', 'floor', 'deal_date', 'price_nis'],
   rows: [
     {

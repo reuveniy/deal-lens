@@ -5,7 +5,7 @@ import { ApiError, api } from '../../api/client';
 import { FlagsTable } from '../../components/FlagsTable';
 import { LlmKeyPanel } from '../../components/LlmKeyPanel';
 import { Panel } from '../../components/Panel';
-import { SourcePreview } from '../../components/SourcePreview';
+import { SourcePreviewDialog } from '../../components/SourcePreviewDialog';
 import { SourceRow } from '../../components/SourceRow';
 import { StatTile } from '../../components/StatTile';
 
@@ -111,18 +111,14 @@ export function AdminPage() {
         <Panel title={t('admin.sources.title')} hint={t('admin.sources.hint')}>
           <div className="flex flex-col gap-2">
             {o.sources.map((s) => (
-              <div key={s.id} className="flex flex-col gap-2">
-                <SourceRow
-                  source={s}
-                  busy={recompute.state === 'running'}
-                  open={openSource === s.id}
-                  onUpdate={(id) => updateSource.mutate(id)}
-                  onToggle={(id) => setOpenSource(openSource === id ? null : id)}
-                />
-                {openSource === s.id ? (
-                  <SourcePreview sourceId={s.id} fetchPreview={api.sourcePreview} />
-                ) : null}
-              </div>
+              <SourceRow
+                key={s.id}
+                source={s}
+                busy={recompute.state === 'running'}
+                open={openSource === s.id}
+                onUpdate={(id) => updateSource.mutate(id)}
+                onToggle={(id) => setOpenSource(openSource === id ? null : id)}
+              />
             ))}
             <div
               className={`text-[11.5px] ${recompute.state === 'failed' ? 'text-danger' : 'text-primary-strong'}`}
@@ -176,6 +172,13 @@ export function AdminPage() {
       <Panel title={t('admin.scraper.title')}>
         <FlagsTable flags={flags.data?.flags ?? []} onUnflag={(id) => unflag.mutate(id)} />
       </Panel>
+
+      <SourcePreviewDialog
+        sourceId={openSource}
+        sourceLabel={o.sources.find((s) => s.id === openSource)?.label ?? null}
+        onClose={() => setOpenSource(null)}
+        fetchPreview={api.sourcePreview}
+      />
     </div>
   );
 }

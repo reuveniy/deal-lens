@@ -68,9 +68,14 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
   app.get('/api/admin/sources/:id/preview', async (request, reply) => {
     const parsed = SourceIdSchema.safeParse((request.params as { id: string }).id);
     if (!parsed.success) return reply.code(400).send({ error: 'unknown_source' });
-    const limitRaw = Number((request.query as { limit?: string }).limit ?? 50);
-    const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 200) : 50;
-    return buildSourcePreview(parsed.data, holder.get(), limit);
+    const q = request.query as { limit?: string; offset?: string };
+    const limitRaw = Number(q.limit ?? 100);
+    const limit = Number.isFinite(limitRaw)
+      ? Math.min(Math.max(Math.trunc(limitRaw), 1), 500)
+      : 100;
+    const offsetRaw = Number(q.offset ?? 0);
+    const offset = Number.isFinite(offsetRaw) ? Math.max(Math.trunc(offsetRaw), 0) : 0;
+    return buildSourcePreview(parsed.data, holder.get(), limit, offset);
   });
 
   app.get('/api/admin/llm-key', async () => keys.status());
