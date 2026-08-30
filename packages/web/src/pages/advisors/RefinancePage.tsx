@@ -92,13 +92,13 @@ function OpportunityRow({ opp }: { opp: RefinanceOpportunity }) {
         </span>
       </div>
       <div className="text-end">
-        <div className="font-display text-lg font-bold text-primary-strong">
-          {opp.monthlySaving.toLocaleString('he-IL')} ₪
-          <span className="text-[12px] font-normal text-muted">{t('refinance.perMonth')}</span>
+        <div className="font-display text-xl font-bold text-primary-strong">
+          {fmtPriceShort(opp.totalSaving)}
+          <span className="text-[12px] font-normal text-muted"> {t('refinance.totalSaving')}</span>
         </div>
         <div className="text-[12px] text-faint">
-          {t('refinance.overTerm', {
-            total: fmtPriceShort(opp.totalSaving),
+          {t('refinance.monthlyOver', {
+            monthly: opp.monthlySaving.toLocaleString('he-IL'),
             months: opp.remainingMonths,
           })}
         </div>

@@ -1072,7 +1072,9 @@
     "overTerm": "≈ {{total}} over {{months}} remaining months",
     "none": "No deals with a rate drop above 2 percentage points.",
     "unavailable": "Bank of Israel rate data is unavailable right now.",
-    "note": "Estimate only: assumes a 70%-of-price loan, a 25-year term, and a mortgage rate ≈ BoI rate + 1.5%. Actual figures depend on the loan, its track and any early-repayment fees."
+    "note": "Estimate only: assumes a 70%-of-price loan, a 25-year term, and a mortgage rate ≈ BoI rate + 1.5%. Actual figures depend on the loan, its track and any early-repayment fees.",
+    "totalSaving": "total saved",
+    "monthlyOver": "{{monthly}} ₪/mo · {{months}} remaining months"
   },
   "duel": {
     "title": "Deal duel",
