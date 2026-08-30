@@ -24,7 +24,7 @@ export const FlipScreenerInputSchema = z
 export type FlipScreenerInput = z.infer<typeof FlipScreenerInputSchema>;
 
 /** How the per-opportunity thesis was produced. */
-export const FlipThesisModeSchema = z.enum(['llm', 'insufficient', 'none']);
+export const FlipThesisModeSchema = z.enum(['llm', 'template', 'insufficient', 'none']);
 export type FlipThesisMode = z.infer<typeof FlipThesisModeSchema>;
 
 export const FlipOpportunitySchema = z.object({

@@ -87,7 +87,7 @@ registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerAdvisorsRoutes(app, { holder, tracker });
 registerSellerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBrokerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
-registerInvestRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
+registerInvestRoutes(app, { holder, tracker });
 registerBankRoutes(app, { mail });
 registerCompanyRoutes(app, { holder });
 

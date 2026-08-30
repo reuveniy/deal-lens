@@ -2,28 +2,24 @@ import { FlipScreenerInputSchema, type FlipScreenerResult } from '@deallens/shar
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
 import { screenFlips } from '../engine/invest.ts';
+import { flipThesis } from '../engine/investThesis.ts';
 import { localeOf, localizeDeal } from '../engine/localize.ts';
 import type { StoreHolder } from '../engine/store.ts';
-import type { LlmSpine } from '../llm/provider.ts';
 
 export interface InvestDeps {
   holder: StoreHolder;
-  spine: LlmSpine;
   tracker: ScraperTracker;
 }
 
-/** How many top opportunities get an LLM thesis (budget guard — spec §6). */
-const THESIS_LIMIT = 3;
-
 /**
  * Yazamim (entrepreneur) endpoints. Phase-1 flagship: the flip screener (#21) —
- * a deterministic scan for undervalued deals with an LLM investment thesis on
- * the top opportunities that cites the numbers and refuses when the area is thin.
+ * a deterministic scan for undervalued deals with a TEMPLATED investment thesis
+ * on well-sampled opportunities (no LLM, no tokens) that cites the numbers and
+ * refuses when the area is thin.
  */
 export function registerInvestRoutes(app: FastifyInstance, deps: InvestDeps): void {
-  const { holder, spine, tracker } = deps;
-  // cache the fully-localized result per (input, store version, locale) so
-  // identical screens don't re-spend on the model (up to THESIS_LIMIT calls each).
+  const { holder, tracker } = deps;
+  // cache the fully-localized result per (input, store version, locale).
   const cache = new Map<string, FlipScreenerResult>();
 
   const localeFrom = (request: FastifyRequest) =>
@@ -42,49 +38,15 @@ export function registerInvestRoutes(app: FastifyInstance, deps: InvestDeps): vo
 
     const result = screenFlips(store, parsed.data);
 
-    // LLM investment thesis on the top opportunities (canonical Hebrew numbers /
-    // deal_ids — the figures are locale-independent, only the prose language
-    // follows the locale). Thin areas refuse; a degraded model leaves numbers only.
-    let generated = 0;
+    // Templated thesis on well-sampled opportunities (deterministic — figures
+    // come straight from the engine; thin areas refuse honestly). No tokens.
     for (const o of result.opportunities) {
-      if (generated >= THESIS_LIMIT) break;
       if (!o.enoughData) {
         o.thesisMode = 'insufficient';
         continue;
       }
-      if (!spine.available()) {
-        o.thesisMode = 'none';
-        continue;
-      }
-      const context = {
-        deal_id: o.deal.deal_id,
-        city: o.deal.city,
-        neighborhood: o.deal.neighborhood,
-        rooms: o.deal.rooms,
-        size_sqm: o.deal.size_sqm,
-        purchasePrice: o.deal.price_nis,
-        dealPpsqm: o.dealPpsqm,
-        areaMedianPpsqm: o.areaMedianPpsqm,
-        targetPpsqm: o.targetPpsqm,
-        discountPct: o.discountPct,
-        estResaleValue: o.estResaleValue,
-        renovationCost: o.renovationCost,
-        transactionCosts: o.transactionCosts,
-        estProfit: o.estProfit,
-        roiPct: o.roiPct,
-        comps: o.comps.map((c) => ({
-          deal_id: c.deal_id,
-          neighborhood: c.neighborhood,
-          rooms: c.rooms,
-          size_sqm: c.size_sqm,
-          price_nis: c.price_nis,
-          deal_date: c.deal_date,
-        })),
-      };
-      const thesis = await spine.generateThesis(context, locale);
-      o.thesis = thesis;
-      o.thesisMode = thesis ? 'llm' : 'none';
-      generated++;
+      o.thesis = flipThesis(o, locale);
+      o.thesisMode = 'template';
     }
 
     const localized: FlipScreenerResult = {
