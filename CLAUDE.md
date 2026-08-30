@@ -522,7 +522,7 @@ in Phase 1):
 
 ## 9. Open questions
 
-1. Site name + domain (needed before deploy; droplet IP works for dev).
+1. Site name (TBD). Domain decided: **deal-lens.yosephreuveni.com**.
 2. Which provider's key is seeded at deploy time (cost table above) — rotatable
    later from the admin credentials screen either way.
 
