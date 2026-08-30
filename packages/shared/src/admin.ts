@@ -3,7 +3,7 @@ import { z } from 'zod';
 // Contracts for the /api/admin/* endpoints. The server validates responses it
 // builds and requests it receives against these; the web client reuses the types.
 
-export const SourceIdSchema = z.enum(['deals', 'settlements', 'population']);
+export const SourceIdSchema = z.enum(['deals', 'settlements', 'population', 'madlan']);
 export type SourceId = z.infer<typeof SourceIdSchema>;
 
 export const SourceInfoSchema = z.object({
@@ -12,6 +12,8 @@ export const SourceInfoSchema = z.object({
   rows: z.number().int().nonnegative(),
   files: z.number().int().nonnegative(),
   fetchedAt: z.string().nullable(), // ISO time of newest underlying file
+  // false = a fixed input (e.g. the challenge sample) with nothing to fetch
+  updatable: z.boolean(),
 });
 export type SourceInfo = z.infer<typeof SourceInfoSchema>;
 
@@ -66,5 +68,9 @@ export const LlmKeyStatusSchema = z.object({
   keyLast4: z.string().nullable(),
   validatedAt: z.string().nullable(),
   valid: z.boolean().nullable(),
+  // anthropic credentials come in two kinds: a platform API key (sk-ant-api…)
+  // or a Claude subscription OAuth token (sk-ant-oat…, e.g. `claude setup-token`
+  // under a Pro/Max plan). Detected from the key shape.
+  keyKind: z.enum(['api-key', 'subscription']).nullable(),
 });
 export type LlmKeyStatus = z.infer<typeof LlmKeyStatusSchema>;

@@ -23,6 +23,11 @@ export function AdminPage() {
     queryFn: api.scraperFlags,
     enabled: me.data?.isAdmin === true,
   });
+  const llmKey = useQuery({
+    queryKey: ['admin', 'llmKey'],
+    queryFn: api.llmKey,
+    enabled: me.data?.isAdmin === true,
+  });
 
   const invalidate = () => {
     qc.invalidateQueries({ queryKey: ['admin'] });
@@ -122,17 +127,22 @@ export function AdminPage() {
                 : ''}
               {recompute.error ? ` · ${recompute.error}` : ''}
             </div>
+            <div className="text-[11.5px] text-faint">{t('admin.sources.memoryNote')}</div>
+            <div className="text-[11.5px] text-faint">{t('admin.sources.dealsNote')}</div>
             <div className="text-[11.5px] text-faint">{t('admin.sources.swapNote')}</div>
           </div>
         </Panel>
 
         <LlmKeyPanel
-          status={{
-            provider: o.llm.provider,
-            keyLast4: o.llm.keyLast4,
-            validatedAt: o.llm.validatedAt,
-            valid: null,
-          }}
+          status={
+            llmKey.data ?? {
+              provider: o.llm.provider,
+              keyLast4: o.llm.keyLast4,
+              validatedAt: o.llm.validatedAt,
+              valid: null,
+              keyKind: null,
+            }
+          }
           onRotate={async (provider, apiKey) => {
             try {
               await api.rotateLlmKey(provider, apiKey);

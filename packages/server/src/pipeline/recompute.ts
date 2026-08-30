@@ -18,12 +18,18 @@ const StatusSchema = z.object({
 // Which pipeline steps a source update requires, in order. These only refresh
 // RAW files on disk — every cleanup/transform happens in memory when the store
 // reloads at the end of the run (spec: raw on the filesystem, transforms in
-// memory only). A 'deals' update just re-reads the raw captures already there.
+// memory only). A 'deals' update runs the headless-Chrome fetcher, which with
+// no arguments captures the most-populous settlement that has no deals file
+// yet (anonymous limit ~1000 deals per settlement).
 const STEPS: Record<SourceId, string[][]> = {
-  deals: [],
+  deals: [['fetch-deals']],
+  madlan: [], // fixed challenge input — an "update" is just an in-memory reload
   settlements: [['settlements', '--refresh']],
   population: [['download-yeshuvim'], ['settlements', '--refresh']],
 };
+
+// The browser fetch legitimately takes minutes; anything past this is a hang.
+const STEP_TIMEOUT_MS = 10 * 60 * 1000;
 
 /**
  * Source update → full pipeline recompute → atomic in-memory swap.
@@ -154,9 +160,18 @@ function runPipelineScript(args: string[]): Promise<string> {
     child.stderr?.on('data', (d: Buffer) => {
       output += d.toString();
     });
-    child.on('error', reject);
-    child.on('exit', (code) => {
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+    }, STEP_TIMEOUT_MS);
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      reject(err);
+    });
+    child.on('exit', (code, signal) => {
+      clearTimeout(timer);
       if (code === 0) resolve(output);
+      else if (signal === 'SIGKILL')
+        reject(new Error(`pipeline step "${script}" timed out after ${STEP_TIMEOUT_MS / 60000}m`));
       else reject(new Error(`pipeline step "${script}" exited ${code}: ${output.slice(-500)}`));
     });
   });

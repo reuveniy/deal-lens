@@ -56,6 +56,8 @@ export function listSources(): SourceInfo[] {
   const settlementsFile = path.join(datagovDir, 'settlements.json');
   const yeshuvimFile = path.join(datagovDir, 'yeshuvim.csv');
 
+  const madlanFile = path.join(raw, 'madlan', 'madlan_deals_sample.csv');
+
   return [
     {
       id: 'deals',
@@ -63,6 +65,15 @@ export function listSources(): SourceInfo[] {
       rows: dealRows,
       files: dealFiles.length,
       fetchedAt: newestMtime(dealFiles),
+      updatable: true,
+    },
+    {
+      id: 'madlan',
+      label: 'דגימת מדלן (קובץ האתגר)',
+      rows: countCsvRows(madlanFile),
+      files: 1,
+      fetchedAt: newestMtime([madlanFile]),
+      updatable: false,
     },
     {
       id: 'settlements',
@@ -70,6 +81,7 @@ export function listSources(): SourceInfo[] {
       rows: countJsonArray(settlementsFile),
       files: 1,
       fetchedAt: newestMtime([settlementsFile]),
+      updatable: true,
     },
     {
       id: 'population',
@@ -77,6 +89,7 @@ export function listSources(): SourceInfo[] {
       rows: countCsvRows(yeshuvimFile),
       files: 1,
       fetchedAt: newestMtime([yeshuvimFile]),
+      updatable: true,
     },
   ];
 }

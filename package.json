@@ -2,9 +2,7 @@
   "name": "deallens",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "packages/*"
-  ],
+  "workspaces": ["packages/*"],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "biome check .",

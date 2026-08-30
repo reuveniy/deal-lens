@@ -33,6 +33,13 @@ export function LlmKeyPanel({ status, onRotate }: LlmKeyPanelProps) {
             <span className="rounded-full bg-primary-tint px-2.5 py-1 font-semibold text-primary-strong">
               {status.provider}
             </span>
+            {status.keyKind ? (
+              <span className="rounded-full bg-secondary-tint px-2.5 py-1 font-medium text-secondary">
+                {status.keyKind === 'subscription'
+                  ? t('admin.llm.kindSubscription')
+                  : t('admin.llm.kindApi')}
+              </span>
+            ) : null}
             <span className="text-muted" dir="ltr">
               •••• {status.keyLast4}
             </span>
@@ -75,6 +82,11 @@ export function LlmKeyPanel({ status, onRotate }: LlmKeyPanelProps) {
               placeholder={t('admin.llm.apiKey')}
               className="rounded-lg border border-line px-3 py-2 text-[13px]"
             />
+            {provider === 'anthropic' ? (
+              <div className="text-[11.5px] leading-relaxed text-faint">
+                {t('admin.llm.keyHint')}
+              </div>
+            ) : null}
             <div className="flex items-center gap-2">
               <button
                 type="button"

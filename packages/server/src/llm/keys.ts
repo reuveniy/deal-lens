@@ -48,6 +48,7 @@ export class LlmKeyManager {
       keyLast4: this.current.apiKey ? this.current.apiKey.slice(-4) : null,
       validatedAt: this.current.validatedAt,
       valid: this.current.valid,
+      keyKind: this.current.apiKey ? keyKind(this.current.provider, this.current.apiKey) : null,
     };
   }
 
@@ -64,29 +65,62 @@ export class LlmKeyManager {
     }
     return valid
       ? this.status()
-      : { provider, keyLast4: apiKey.slice(-4), validatedAt: null, valid: false };
+      : {
+          provider,
+          keyLast4: apiKey.slice(-4),
+          validatedAt: null,
+          valid: false,
+          keyKind: keyKind(provider, apiKey),
+        };
   }
 
-  /** For the provider adapter — never expose via HTTP. */
-  getKey(): { provider: string; apiKey: string } | null {
-    return this.current.provider && this.current.apiKey
-      ? { provider: this.current.provider, apiKey: this.current.apiKey }
-      : null;
+  /**
+   * For the provider adapter — never expose via HTTP. `headers` carries the
+   * correct auth scheme for the stored credential kind.
+   */
+  getKey(): { provider: string; apiKey: string; headers: Record<string, string> } | null {
+    if (!this.current.provider || !this.current.apiKey) return null;
+    return {
+      provider: this.current.provider,
+      apiKey: this.current.apiKey,
+      headers: anthropicOrOpenAiHeaders(this.current.provider, this.current.apiKey),
+    };
   }
+}
+
+/**
+ * Anthropic accepts two credential kinds:
+ *  - platform API keys (sk-ant-api…) via the x-api-key header
+ *  - Claude subscription OAuth tokens (sk-ant-oat…, e.g. from `claude setup-token`
+ *    on a Pro/Max plan) via Authorization: Bearer + the oauth beta header.
+ * Subscription tokens bill against the user's own plan limits — suitable for
+ * development/demo use by the account owner, not for scaled production traffic.
+ */
+function keyKind(provider: string | null, apiKey: string): 'api-key' | 'subscription' {
+  return provider === 'anthropic' && apiKey.startsWith('sk-ant-oat') ? 'subscription' : 'api-key';
+}
+
+function anthropicOrOpenAiHeaders(provider: string, apiKey: string): Record<string, string> {
+  if (provider !== 'anthropic') return { Authorization: `Bearer ${apiKey}` };
+  if (keyKind(provider, apiKey) === 'subscription') {
+    return {
+      Authorization: `Bearer ${apiKey}`,
+      'anthropic-beta': 'oauth-2025-04-20',
+      'anthropic-version': '2023-06-01',
+    };
+  }
+  return { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' };
 }
 
 /** Cheapest possible live validation call per provider (a model-list GET). */
 async function validateKey(provider: 'anthropic' | 'openai', apiKey: string): Promise<boolean> {
+  const url =
+    provider === 'anthropic'
+      ? 'https://api.anthropic.com/v1/models?limit=1'
+      : 'https://api.openai.com/v1/models';
   try {
-    if (provider === 'anthropic') {
-      const res = await fetch('https://api.anthropic.com/v1/models?limit=1', {
-        headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-        signal: AbortSignal.timeout(8000),
-      });
-      return res.ok;
-    }
-    const res = await fetch('https://api.openai.com/v1/models', {
-      headers: { Authorization: `Bearer ${apiKey}` },
+    const res = await fetch(url, {
+      headers: anthropicOrOpenAiHeaders(provider, apiKey),
       signal: AbortSignal.timeout(8000),
     });
     return res.ok;
