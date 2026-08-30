@@ -144,11 +144,23 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     };
   });
 
-  // Neighborhood one-pager for a city (pre-generatable market brief).
+  // Neighborhood one-pager for a city (pre-generatable market brief). Accepts
+  // either the Hebrew city or its Latin name (the English UI links by the
+  // localized name), resolving to the canonical Hebrew city before lookup.
   app.get('/api/onepager/:city', async (request, reply) => {
     guard(request);
-    const city = decodeURIComponent((request.params as { city: string }).city);
-    const onePager = buildOnePager(holder.get(), city, localeFrom(request));
+    const store = holder.get();
+    const raw = decodeURIComponent((request.params as { city: string }).city);
+    let city = raw;
+    if (!store.byCity.has(city)) {
+      for (const [he, en] of store.cityEn) {
+        if (en === raw) {
+          city = he;
+          break;
+        }
+      }
+    }
+    const onePager = buildOnePager(store, city, localeFrom(request));
     if (!onePager) return reply.code(404).send({ error: 'unknown_city' });
     return onePager;
   });

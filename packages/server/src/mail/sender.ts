@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto';
+import { ImapFlow } from 'imapflow';
 import nodemailer from 'nodemailer';
 import { z } from 'zod';
 import { JsonState } from '../state/jsonState.ts';
@@ -60,6 +62,59 @@ export class MailSender {
       text: opts.text,
       attachments: opts.attachments,
     });
+  }
+
+  /**
+   * Prove send-on-behalf works end to end: send a one-time coded email FROM the
+   * platform (Reply-To the user, i.e. on their behalf) TO the platform's own
+   * inbox, then confirm via IMAP that it actually arrived by matching the code
+   * in the subject. The random code makes the match unambiguous — no false
+   * positives from unrelated mail, and concurrent checks never collide.
+   */
+  async verifyDelegation(userEmail: string): Promise<boolean> {
+    const address = this.current.address;
+    const appPassword = this.current.appPassword;
+    if (!address || !appPassword) return false;
+    const code = `DL-${randomBytes(8).toString('hex')}`;
+    const subject = `DealLens delegation verification [${code}]`;
+
+    try {
+      await this.send({
+        to: address, // the platform's own inbox
+        replyTo: userEmail, // on the buyer's behalf
+        subject,
+        text: `Verifying that DealLens may email banks on behalf of ${userEmail}. Code: ${code}`,
+      });
+    } catch {
+      return false;
+    }
+
+    const client = new ImapFlow({
+      host: 'imap.gmail.com',
+      port: 993,
+      secure: true,
+      auth: { user: address, pass: appPassword },
+      logger: false,
+    });
+    try {
+      await client.connect();
+      const lock = await client.getMailboxLock('INBOX');
+      try {
+        // Poll a few times so the just-sent message has time to be delivered.
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const uids = await client.search({ header: { subject: code } }, { uid: true });
+          if (Array.isArray(uids) && uids.length > 0) return true;
+          await new Promise((r) => setTimeout(r, 2000));
+        }
+        return false;
+      } finally {
+        lock.release();
+      }
+    } catch {
+      return false;
+    } finally {
+      await client.logout().catch(() => {});
+    }
   }
 }
 
