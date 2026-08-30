@@ -95,6 +95,12 @@ IDs (#n) reference `PRODUCT_IDEAS.md` §4; "P1" marks Phase 1 flagships.
 - Anomaly explainer (#5), dataset ops: coverage dashboard (settlements fetched
   vs. population ranking), run/monitor the fetch→convert pipeline, LLM usage &
   cost meter (tokens/day per feature vs. budget).
+- **LLM credentials management**: admin can set/rotate the LLM provider token
+  (Claude API key, or the active provider's) from the admin UI at runtime — paste a
+  new key, the server validates it with a one-token test call, hot-swaps the adapter
+  without restart, and persists it outside the image (see §6 Runtime config). The UI
+  shows only key status (provider, last-4, last validated, quota errors), never the
+  key itself. With no/invalid key, the site runs in deterministic mode (§6 ladder).
 
 ## 5. Phasing
 
@@ -124,6 +130,12 @@ interface LlmProvider {
 ```
 - Implementations: `anthropic.ts`, `openai.ts` (+ `mock.ts` for tests/Storybook).
   Chosen by `LLM_PROVIDER` env. Tier→model mapping in config, not code.
+- **Runtime config**: the provider token is read from a config file on the droplet's
+  persistent volume (mode 600, gitignored, survives image rebuilds), seeded from env
+  on first boot and updatable via the admin credentials screen (validate → persist →
+  hot-swap adapter). Keys never appear in logs, error messages, or client responses.
+  Because /admin can now write a secret, it gets the shared-secret gate (was open
+  question 3 — now decided: required before deploy, not optional).
 - Reference models (Aug 2026): fast = Claude Haiku 4.5 ($1/$5 per MTok) or
   GPT-5-mini ($0.25/$2.00); quality = Claude Sonnet 5 ($2/$10) or GPT-5 ($1.25/$10).
 - Prompt caching on the stable system prompt + schema (Anthropic: ~0.1× cached reads;
@@ -182,9 +194,8 @@ architecture-session evidence (constraint: "know what it costs").
 ## 9. Open questions
 
 1. Site name + domain (needed before deploy; droplet IP works for dev).
-2. Which provider actually gets the API key at deploy time (cost table above).
-3. Whether /admin gets a shared-secret gate before the challenge demo (5-min task,
-   decide at deploy).
+2. Which provider's key is seeded at deploy time (cost table above) — rotatable
+   later from the admin credentials screen either way.
 
 ## 10. Next step
 
