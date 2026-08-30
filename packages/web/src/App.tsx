@@ -11,8 +11,10 @@ import { MortgagePage } from './pages/buy/MortgagePage';
 import { NegotiationPage } from './pages/buy/NegotiationPage';
 import { OnePagerPage } from './pages/buy/OnePagerPage';
 import { RealityPage } from './pages/buy/RealityPage';
+import { RequirementsPage } from './pages/buy/RequirementsPage';
 import { SafeRoomPage } from './pages/buy/SafeRoomPage';
 import { SearchPage } from './pages/buy/SearchPage';
+import { TutorPage } from './pages/buy/TutorPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -66,6 +68,8 @@ export default function App() {
           <Route path="/buy/negotiation" element={<NegotiationPage />} />
           <Route path="/buy/compare" element={<ComparePage />} />
           <Route path="/buy/reality" element={<RealityPage />} />
+          <Route path="/buy/tutor" element={<TutorPage />} />
+          <Route path="/buy/requirements" element={<RequirementsPage />} />
           <Route path="/buy/safe-room" element={<SafeRoomPage />} />
           <Route path="/buy/search" element={<SearchPage />} />
           <Route path="/admin" element={<AdminPage />} />

@@ -9,6 +9,7 @@ import {
   type MortgageResult,
   PTI_CEILING,
   type SafeRoomPremium,
+  type TutorQuestion,
   isPriceable,
 } from '@deallens/shared';
 import { executeQuery } from './query.ts';
@@ -225,5 +226,30 @@ export function computeReality(store: DealStore, input: RealityInput): RealityRe
     medianSize: median(pool.filter((d) => d.size_sqm !== null).map((d) => d.size_sqm as number)),
     medianPpsqm: median(pool.map(ppsqmOf)),
     enoughData: pool.length >= MIN_SAMPLE,
+  };
+}
+
+// ---- Market tutor (#19) -------------------------------------------------------
+
+/** Pick a well-sampled (city, rooms) cohort and its true median ₪/sqm. */
+export function buildTutorQuestion(store: DealStore, seed = Math.random()): TutorQuestion | null {
+  const cohorts = new Map<string, { city: string; rooms: number; ppsqm: number[] }>();
+  for (const d of store.deals) {
+    if (d.city === null || d.rooms === null || !isPriceable(d)) continue;
+    const key = `${d.city}|${d.rooms}`;
+    const c = cohorts.get(key) ?? { city: d.city, rooms: d.rooms, ppsqm: [] };
+    c.ppsqm.push(ppsqmOf(d));
+    cohorts.set(key, c);
+  }
+  const eligible = [...cohorts.values()].filter((c) => c.ppsqm.length >= 15);
+  const pick = eligible[Math.floor(seed * eligible.length) % eligible.length];
+  if (!pick) return null;
+  const med = median(pick.ppsqm) as number;
+  return {
+    city: pick.city,
+    rooms: pick.rooms,
+    actualMedianPpsqm: Math.round(med),
+    deals: pick.ppsqm.length,
+    prompt: `כמה עולה מ"ר של דירת ${pick.rooms} חדרים ב${pick.city}? (חציון)`,
   };
 }

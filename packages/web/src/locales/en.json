@@ -229,7 +229,9 @@
       "search": "Browse deals",
       "negotiation": "Negotiation brief",
       "compare": "Compare areas",
-      "reality": "What your budget buys"
+      "reality": "What your budget buys",
+      "tutor": "Learn the market",
+      "requirements": "Requirement translator"
     },
     "comingSoon": "Coming soon"
   },
@@ -338,5 +340,27 @@
     "deals": "Deals",
     "size": "Median size",
     "notEnough": "Not enough deals in this budget to answer responsibly."
+  },
+  "tutor": {
+    "title": "Learn the market",
+    "subtitle": "Guess the real price and learn from the data",
+    "yourGuess": "Your guess (₪/sqm)",
+    "submit": "Check",
+    "next": "Next question",
+    "actual": "Actual price",
+    "deals": "based on {{count}} deals",
+    "error": "{{pct}}% off",
+    "spot_on": "Spot on!",
+    "close": "Close!",
+    "off": "Off",
+    "none": "Not enough data for a question right now."
+  },
+  "requirements": {
+    "title": "Requirement translator",
+    "subtitle": "Describe what you want in your own words",
+    "placeholder": "e.g. 4 rooms with a safe room in Holon up to 2.5M, elevator matters",
+    "translate": "Translate to a search",
+    "understood": "Understood:",
+    "explanation": "What this buys"
   }
 }

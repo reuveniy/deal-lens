@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DealSchema } from './deal.ts';
+import { QueryResultSchema, QuerySpecSchema } from './query.ts';
 
 // ---- Mortgage advisor (§5) ----------------------------------------------------
 
@@ -141,3 +142,29 @@ export const RealityResultSchema = z.object({
   enoughData: z.boolean(),
 });
 export type RealityResult = z.infer<typeof RealityResultSchema>;
+
+// ---- Market tutor (#19) & requirement translator (#3) ------------------------
+
+export const TutorQuestionSchema = z.object({
+  city: z.string(),
+  rooms: z.number(),
+  actualMedianPpsqm: z.number(),
+  deals: z.number().int(),
+  prompt: z.string(), // Hebrew/English question text
+});
+export type TutorQuestion = z.infer<typeof TutorQuestionSchema>;
+
+export const TutorAnswerSchema = z.object({
+  guess: z.number(),
+  actual: z.number(),
+  errorPct: z.number(),
+  verdict: z.enum(['spot_on', 'close', 'off']),
+});
+export type TutorAnswer = z.infer<typeof TutorAnswerSchema>;
+
+export const RequirementResultSchema = z.object({
+  spec: QuerySpecSchema,
+  result: QueryResultSchema,
+  explanation: z.string().nullable(),
+});
+export type RequirementResult = z.infer<typeof RequirementResultSchema>;

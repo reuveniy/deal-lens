@@ -294,6 +294,29 @@ export const comparison = {
   },
   verdict: 'חולון זולה משמעותית: **30,900 ₪/מ"ר** מול **47,900 ₪/מ"ר** בתל אביב — פער של כ-35%.',
 };
+export const tutorQuestion = {
+  question: {
+    city: 'תל אביב-יפו',
+    rooms: 3,
+    actualMedianPpsqm: 47900,
+    deals: 162,
+    prompt: 'כמה עולה מ"ר של דירת 3 חדרים בתל אביב-יפו? (חציון)',
+  },
+};
+export const tutorGrade = {
+  guess: 42000,
+  actual: 47900,
+  errorPct: 12.3,
+  verdict: 'close' as const,
+};
+
+export const requirements = {
+  spec: { city: 'תל אביב-יפו', rooms_min: 3, rooms_max: 3, has_safe_room: true },
+  result: askLlm.result,
+  explanation:
+    'לפי 162 עסקאות, דירת 3 חדרים עם ממ"ד בתל אביב-יפו נסגרה בחציון של 3.74 מיליון ₪. הטווח נע בין 180,000 ₪ ל-9,625,000 ₪.',
+};
+
 export const reality = {
   budget: 2000000,
   affordable: 210,

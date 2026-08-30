@@ -1,4 +1,10 @@
-import type { AskResponse, ComparisonResult, NegotiationResult } from '@deallens/shared';
+import type {
+  AskResponse,
+  ComparisonResult,
+  NegotiationResult,
+  RequirementResult,
+  TutorAnswer,
+} from '@deallens/shared';
 import {
   ComparisonInputSchema,
   FairDealInputSchema,
@@ -11,6 +17,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { poisonResult } from '../antiscrape/poison.ts';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
 import {
+  buildTutorQuestion,
   computeComparison,
   computeFairDeal,
   computeMortgage,
@@ -164,6 +171,75 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     const locale = localeFrom(request);
     const result = computeFairDeal(store, parsed.data);
     return { ...result, compSample: result.compSample.map((d) => localizeDeal(d, locale, store)) };
+  });
+
+  // Market tutor (#19): a data-grounded quiz question.
+  app.get('/api/tutor/question', async (request) => {
+    guard(request);
+    const q = buildTutorQuestion(holder.get());
+    if (!q) return { question: null };
+    const locale = localeFrom(request);
+    const store = holder.get();
+    const cityLabel = locale === 'en' ? (latinCity(q.city, store.cityEn) ?? q.city) : q.city;
+    return {
+      question: {
+        ...q,
+        city: cityLabel,
+        prompt:
+          locale === 'en'
+            ? `What is the median ₪/sqm for a ${q.rooms}-room apartment in ${cityLabel}?`
+            : q.prompt,
+      },
+    };
+  });
+
+  app.post('/api/tutor/grade', async (request, reply) => {
+    guard(request);
+    const body = request.body as { guess?: number; actual?: number };
+    const guess = Number(body?.guess);
+    const actual = Number(body?.actual);
+    if (!Number.isFinite(guess) || !Number.isFinite(actual) || actual <= 0)
+      return reply.code(400).send({ error: 'invalid_input' });
+    const errorPct = Math.round((Math.abs(guess - actual) / actual) * 1000) / 10;
+    const verdict: TutorAnswer['verdict'] =
+      errorPct <= 5 ? 'spot_on' : errorPct <= 20 ? 'close' : 'off';
+    const response: TutorAnswer = { guess, actual, errorPct, verdict };
+    return response;
+  });
+
+  // Requirement translator (#3): a free paragraph -> QuerySpec -> scored deals
+  // + an LLM trade-off explanation.
+  app.post('/api/requirements', async (request, reply) => {
+    guard(request);
+    const body = request.body as { text?: string };
+    const text = (body?.text ?? '').trim();
+    if (!text || text.length > 800) return reply.code(400).send({ error: 'invalid_input' });
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const ctx = {
+      cities: store.cities,
+      propertyTypes: KNOWN_PROPERTY_TYPES,
+      conditions: KNOWN_CONDITIONS,
+    };
+    const spec = spine.available()
+      ? await spine.compile(text, ctx)
+      : fallbackCompile(text, store.cities);
+    const effective = spec ?? fallbackCompile(text, store.cities);
+    const result = executeQuery(store, effective);
+    let explanation: string | null = null;
+    if (spine.available() && result.enoughData) {
+      const q =
+        locale === 'en'
+          ? `A buyer described their needs as: "${text}". Given the matching closed deals, explain what these criteria actually buy.`
+          : `קונה תיאר את הצרכים שלו כך: "${text}". לפי העסקאות שנמצאו, הסבירו מה הקריטריונים האלה קונים בפועל.`;
+      explanation = await spine.narrate(q, result, locale);
+    }
+    const response: RequirementResult = {
+      spec: effective,
+      result: localizeResult(result, locale, store),
+      explanation,
+    };
+    return response;
   });
 
   // Comparison duel (#16): two areas side by side + an LLM verdict.

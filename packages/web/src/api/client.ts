@@ -18,9 +18,12 @@ import type {
   QuerySpec,
   RealityInput,
   RealityResult,
+  RequirementResult,
   SafeRoomPremium,
   ScraperFlag,
   SendResult,
+  TutorAnswer,
+  TutorQuestion,
 } from '@deallens/shared';
 import i18n from '../i18n';
 
@@ -124,6 +127,18 @@ export const api = {
     request<ComparisonResult>(withLocale('/api/compare'), {
       method: 'POST',
       body: JSON.stringify(input),
+    }),
+  tutorQuestion: () =>
+    request<{ question: TutorQuestion | null }>(withLocale('/api/tutor/question')),
+  tutorGrade: (guess: number, actual: number) =>
+    request<TutorAnswer>('/api/tutor/grade', {
+      method: 'POST',
+      body: JSON.stringify({ guess, actual }),
+    }),
+  requirements: (text: string) =>
+    request<RequirementResult>(withLocale('/api/requirements'), {
+      method: 'POST',
+      body: JSON.stringify({ text }),
     }),
   reality: (input: RealityInput) =>
     request<RealityResult>(withLocale('/api/reality'), {
