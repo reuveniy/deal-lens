@@ -530,3 +530,27 @@ in Phase 1):
 
 UX design pass: wireframes per section, RTL layout system, component inventory,
 Hebrew microcopy tone. Then Phase 1 build.
+
+## 11. Constraint compliance & proof (audit)
+
+Each of the seven non-negotiable constraints from `madlan_tech_lead_challenge.md`,
+qualified against the **actual code in this repo** (not the spec's aspirations),
+with a file-level proof pointer and an honest verdict. Verdicts: **MET** /
+**PARTIAL** (works, deviates from the spec detail) / **GAP** (not yet built).
+Re-audit this table whenever a constraint's implementation changes.
+
+| # | Constraint | Verdict | Proof |
+|---|---|---|---|
+| 1 | Live and public URL | **GAP** | No `ops/` (Dockerfile/compose/Caddyfile) exists; `config.publicUrl` defaults to `https://localhost:3000` (`packages/server/src/config.ts:39`). Self-signed TLS is dev-only. Nothing is deployed. |
+| 2 | Hebrew, RTL | **MET** | `i18n.lng` defaults to `he`, `fallbackLng: he` (`packages/web/src/i18n.ts:19-20`); `<html dir>` set to `rtl` for he (`i18n.ts:28,39`); Tailwind logical properties (`ms-*/me-*`) throughout; deal data is Hebrew at source. |
+| 3 | LLM does real work | **MET** | The spine: `LlmSpine.compile()` turns free text (any language) into a zod-validated `QuerySpec` (`packages/server/src/llm/provider.ts:52-80`); the deterministic engine computes every number; `narrate()`/`generateBrief()`/`generatePricingMemo()`/`generateThesis()`/`generateCompsMemo()` only phrase engine output. The model computes nothing. |
+| 4 | 10k/day on budget, know the cost | **PARTIAL** | *Known & designed:* live cost meter `llmCostUsd` + per-model `PRICING` + `meter()` (`provider.ts:28-31,373-376`); per-process response cache auto-invalidated by data change (`provider.ts:285-315`); templated (LLM-free) narration for high-volume features (`engine/investThesis.ts`); cost-model table (§6). *Missing vs §6:* no per-IP token-bucket rate limit and no daily-spend circuit breaker yet. |
+| 5 | Never state what the data doesn't support | **MET** | Grounding post-check: every number in a narration must appear in the context pack, else regenerate once then return `null` — `isGrounded`/`isGroundedPrices` (`provider.ts:430-485`); the narrator only ever sees `contextPack()` (`provider.ts:391-411`); `enoughData` (n<5) is a first-class visible response; the data table is always rendered as ground truth. Also enforced in the equity-radar anomaly guards (`engine/investEquity.ts:16-27`). |
+| 6 | Survive the model slow/wrong/unavailable | **PARTIAL** | `spine.available()` gates every LLM path; provider errors are caught → `null` (`provider.ts:311-314`); 20s timeout + `maxRetries:1` on both providers (`provider.ts:326,356`); deterministic `fallbackCompile`/`fallbackCompileComps` run when the model is down or returns junk (`llm/fallback.ts`), surfaced to the UI as `mode:'fallback'` → "מצב מוגבל" banner (`web/src/components/AnswerCard.tsx`). *Deviates from §6:* one 20s timeout, not the 8s/30s tiers; no explicit circuit breaker (the null-fallback covers it functionally). |
+| 7 | Built with AI, short work log incl. one caught bad answer | **MET** | `docs/ai-work-log.md` — how the build was run with AI, plus two caught bad answers (the equity-radar ₪170M-on-a-₪900K-deal anomaly, and the "missing schools = backfill bug" misdiagnosis). |
+
+**Blocking gaps for submission** (in order): (1) **deploy to a real public URL** —
+the single most important constraint; needs a droplet + domain + the `ops/`
+compose/Caddy scaffold (open question §9.1). Everything else runs today. Secondary:
+(4/6) the abuse/budget rate-limiter + spend breaker and the tiered timeouts, both
+described in §6 but not yet coded.

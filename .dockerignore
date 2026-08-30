@@ -1,0 +1,22 @@
+Dockerfile
+node_modules
+packages/*/node_modules
+packages/web/dist
+packages/web/storybook-static
+
+# Data & runtime state are NEVER baked into the image — they are mounted
+# volumes (see ops/docker-compose.yml). Raw datasets stay on the host/droplet.
+data
+.state
+
+# repo noise / non-runtime trees
+.git
+.github
+.claude
+.serena
+design
+docs
+e2e
+ops
+*.md
+run.sh
