@@ -177,6 +177,40 @@ export class LlmSpine {
   }
 
   /**
+   * Flip-screener investment thesis (#21): a grounded, cited buy-renovate-sell
+   * thesis. Every price/₪-per-sqm it names must come from the provided context
+   * (the undervalued deal, area medians, the ROI numbers, and comp deals);
+   * grounding-post-checked, one retry, else null. Refusal on thin data is the
+   * caller's job — this only runs for well-sampled opportunities.
+   */
+  async generateThesis(
+    context: Record<string, unknown>,
+    locale: 'he' | 'en' = 'he',
+  ): Promise<string | null> {
+    const lang = locale === 'en' ? 'English' : 'Hebrew';
+    const system = [
+      `Write ONLY in ${lang}. You are a real-estate investment analyst for Israeli property flips (buy-renovate-sell).`,
+      'From the DATA (an undervalued closed deal, its area median ₪/sqm, an estimated post-renovation resale value, renovation and transaction costs, an estimated profit and ROI, and comparable area deals), write a short investment thesis:',
+      'the opportunity in one line, then 2-4 bullet talking points — why it looks undervalued, the renovate-to-resale logic, and the main risk.',
+      'Do NOT add a title or heading (no "# ..." line) — start directly with the opportunity line; the UI supplies the title.',
+      'For prices/₪-per-sqm use ONLY figures present in DATA (the purchase price, ₪/sqm figures, resale/cost/profit values, or a comp deal). Cite comparable deals by deal_id in parentheses.',
+      'You may freely use percentages, counts and years. Never invent a price. This is not financial advice. Be concise.',
+    ].join('\n');
+    const user = `DATA:\n${JSON.stringify(context, null, 1)}`;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const text = await this.call({ system, user, maxTokens: 600 }, 'thesis');
+      if (text === null) return null;
+      if (isGroundedPrices(text, context)) {
+        llmRequests.inc({ stage: 'thesis', outcome: 'ok' });
+        return stripLeadingHeading(text.trim());
+      }
+      llmRequests.inc({ stage: 'thesis', outcome: 'grounding-reject' });
+    }
+    return null;
+  }
+
+  /**
    * Broker comps compile (#2): a free-text property description (any language)
    * -> subject attributes (strict JSON, zod-validated, one retry). Point values
    * (a single rooms / size), not the QuerySpec ranges — comps are ranked by

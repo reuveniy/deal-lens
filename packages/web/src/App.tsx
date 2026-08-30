@@ -20,6 +20,8 @@ import { RequirementsPage } from './pages/buy/RequirementsPage';
 import { SafeRoomPage } from './pages/buy/SafeRoomPage';
 import { SearchPage } from './pages/buy/SearchPage';
 import { TutorPage } from './pages/buy/TutorPage';
+import { FlipScreenerPage } from './pages/invest/FlipScreenerPage';
+import { InvestPage } from './pages/invest/InvestPage';
 import { PricingPage } from './pages/sell/PricingPage';
 import { SellPage } from './pages/sell/SellPage';
 
@@ -86,6 +88,8 @@ export default function App() {
           <Route path="/sell/pricing" element={<PricingPage />} />
           <Route path="/brokers" element={<BrokersPage />} />
           <Route path="/brokers/comps" element={<BrokerCompsPage />} />
+          <Route path="/invest" element={<InvestPage />} />
+          <Route path="/invest/screener" element={<FlipScreenerPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>

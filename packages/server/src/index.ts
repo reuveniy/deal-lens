@@ -24,6 +24,7 @@ import { registerAdvisorsRoutes } from './routes/advisors.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerBankRoutes } from './routes/banks.ts';
 import { registerBrokerRoutes } from './routes/broker.ts';
+import { registerInvestRoutes } from './routes/invest.ts';
 import { registerQueryRoutes } from './routes/query.ts';
 import { registerSellerRoutes } from './routes/seller.ts';
 import { ensureSelfSignedCert } from './tls.ts';
@@ -85,6 +86,7 @@ registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerAdvisorsRoutes(app, { holder, tracker });
 registerSellerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBrokerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
+registerInvestRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBankRoutes(app, { mail });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web

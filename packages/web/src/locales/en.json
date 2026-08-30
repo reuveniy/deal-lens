@@ -262,7 +262,9 @@
       "sellHome": "Sellers — overview",
       "pricing": "Value & pricing memo",
       "brokersHome": "Brokers — home",
-      "comps": "Comps report"
+      "comps": "Comps report",
+      "invest": "Entrepreneurs — overview",
+      "flipScreener": "Flip screener"
     },
     "comingSoon": "Coming soon"
   },
@@ -581,6 +583,60 @@
       "has_parking": "Parking",
       "has_balcony": "Balcony"
     }
+  },
+  "invest": {
+    "hero": {
+      "badge": "For entrepreneurs — buy, renovate, sell",
+      "title": "Find your next deal, grounded in data",
+      "subtitle": "The flip screener scans the closed-deal store, finds properties that sold below their area's median ₪/sqm, estimates a post-renovation resale value from the area's own medians, and ranks by ROI. An investment thesis is written for each opportunity — citing the numbers, and refusing when the data is thin.",
+      "cta": "Open the screener ←",
+      "disclaimer": "A prototype over closed deals (no live inventory yet). Not investment advice."
+    },
+    "features": {
+      "open": "Open",
+      "flipScreener": {
+        "title": "Flip screener",
+        "body": "Properties below the area median, with a renovate-to-resale estimate, ROI and a grounded thesis for each."
+      },
+      "equityRadar": {
+        "title": "Equity radar",
+        "body": "Acquisition leads from prior-sale histories — long-held owners with high equity."
+      },
+      "portfolio": {
+        "title": "Portfolio & exit timing",
+        "body": "Held assets re-valued on every data refresh, with a hold/sell memo."
+      }
+    },
+    "comingSoon": "Coming soon",
+    "screener": {
+      "title": "Flip screener",
+      "subtitle": "Properties that sold below their area median — with a renovate-to-resale estimate, ROI and a grounded thesis"
+    },
+    "city": "City (or nationwide)",
+    "anyCity": "Nationwide",
+    "maxBudget": "Max purchase budget (₪)",
+    "anyBudget": "Any budget",
+    "minRoi": "Min ROI (%)",
+    "anyRoi": "Any ROI",
+    "scan": "Scan opportunities",
+    "scanning": "Scanning…",
+    "method": "Every number is computed from the deals (price, median ₪/sqm, costs, ROI); the model only writes the thesis and cites them.",
+    "none": "No flip opportunities under these filters.",
+    "summary": "{{found}} opportunities from {{scanned}} candidates across {{areas}} areas.",
+    "roi": "ROI",
+    "roomsN": "{{n}} rooms",
+    "sqm": "sqm",
+    "purchasePrice": "Purchase price",
+    "discount": "Discount",
+    "belowMedian": "below median",
+    "estResale": "Est. resale value",
+    "estProfit": "Est. gross profit",
+    "ppsqmLine": "Deal {{deal}} ₪/sqm · area median {{area}} · resale target {{target}} ₪/sqm",
+    "costsLine": "Renovation {{reno}} · transaction {{tx}}",
+    "thesisTitle": "Investment thesis",
+    "thesisCited": "Every figure links to the comparable deals.",
+    "thesisInsufficient": "Not enough area deals to ground a thesis ({{count}} only, need 5+).",
+    "thesisNone": "The model did not return a grounded thesis — the numbers above are computed from the deals."
   },
   "auth": {
     "signInGoogle": "Sign in with Google",
