@@ -30,12 +30,25 @@ const STEPS: Record<SourceId, string[][]> = {
  * Single-flight: one recompute at a time. On any failure the previous store
  * keeps serving and the error is surfaced to /admin.
  */
+/** Minimal logger surface (matches Fastify's app.log / pino). */
+export interface RecomputeLogger {
+  info(obj: object, msg: string): void;
+  error(obj: object, msg: string): void;
+}
+
+const noopLogger: RecomputeLogger = { info: () => {}, error: () => {} };
+
 export class Recomputer {
   private readonly state: JsonState<typeof StatusSchema>;
   private status: RecomputeStatus;
   private running: Promise<void> | null = null;
+  private readonly log: RecomputeLogger;
 
-  constructor(private readonly holder: StoreHolder) {
+  constructor(
+    private readonly holder: StoreHolder,
+    logger?: RecomputeLogger,
+  ) {
+    this.log = logger ?? noopLogger;
     this.state = new JsonState(config.stateDir, 'recompute', StatusSchema, {
       state: 'idle',
       startedAt: null,
@@ -57,7 +70,11 @@ export class Recomputer {
 
   /** Kick off a recompute for one source; rejects if one is already running. */
   trigger(source: SourceId): { started: boolean } {
-    if (this.running) return { started: false };
+    if (this.running) {
+      this.log.info({ source }, 'recompute rejected — another run is in progress');
+      return { started: false };
+    }
+    this.log.info({ source, steps: STEPS[source].map((s) => s[0]) }, 'recompute started');
     this.setStatus({
       state: 'running',
       startedAt: new Date().toISOString(),
@@ -69,15 +86,18 @@ export class Recomputer {
       .then(() => {
         this.setStatus({ ...this.status, state: 'ok', finishedAt: new Date().toISOString() });
         recomputeRuns.inc({ outcome: 'ok' });
+        this.log.info({ source }, 'recompute finished ok');
       })
       .catch((err: unknown) => {
+        const message = err instanceof Error ? err.message : String(err);
         this.setStatus({
           ...this.status,
           state: 'failed',
           finishedAt: new Date().toISOString(),
-          error: err instanceof Error ? err.message : String(err),
+          error: message,
         });
         recomputeRuns.inc({ outcome: 'failed' });
+        this.log.error({ source, err: message }, 'recompute FAILED — previous store keeps serving');
       })
       .finally(() => {
         this.running = null;
@@ -86,15 +106,27 @@ export class Recomputer {
   }
 
   reloadStore(): void {
-    const { store } = loadStore(config.dataDir);
+    const before = this.holder.get().deals.length;
+    const { store, files, dropped } = loadStore(config.dataDir);
     this.holder.swap(store);
     dealsLoaded.set(store.deals.length);
     storeSwapTimestamp.set(Date.now() / 1000);
+    this.log.info(
+      { dealsBefore: before, dealsAfter: store.deals.length, files: files.length, dropped },
+      'store swapped',
+    );
   }
 
   private async run(source: SourceId): Promise<void> {
     for (const args of STEPS[source]) {
-      await runPipelineScript(args);
+      const started = Date.now();
+      const scriptName = args[0] as string;
+      this.log.info({ step: scriptName }, 'pipeline step started');
+      const output = await runPipelineScript(args);
+      this.log.info(
+        { step: scriptName, ms: Date.now() - started, output: output.slice(-800) },
+        'pipeline step finished',
+      );
     }
     // Build the fresh store fully BEFORE swapping — the atomic-swap guarantee.
     this.reloadStore();
@@ -106,7 +138,8 @@ export class Recomputer {
   }
 }
 
-function runPipelineScript(args: string[]): Promise<void> {
+/** Run one pipeline script; resolves with its combined stdout+stderr output. */
+function runPipelineScript(args: string[]): Promise<string> {
   return new Promise((resolve, reject) => {
     const [script, ...rest] = args as [string, ...string[]];
     const child = spawn('npm', ['run', script, '-w', '@deallens/pipeline', '--', ...rest], {
@@ -114,14 +147,17 @@ function runPipelineScript(args: string[]): Promise<void> {
       stdio: ['ignore', 'pipe', 'pipe'],
       env: process.env,
     });
-    let stderr = '';
+    let output = '';
+    child.stdout?.on('data', (d: Buffer) => {
+      output += d.toString();
+    });
     child.stderr?.on('data', (d: Buffer) => {
-      stderr += d.toString();
+      output += d.toString();
     });
     child.on('error', reject);
     child.on('exit', (code) => {
-      if (code === 0) resolve();
-      else reject(new Error(`pipeline step "${script}" exited ${code}: ${stderr.slice(-500)}`));
+      if (code === 0) resolve(output);
+      else reject(new Error(`pipeline step "${script}" exited ${code}: ${output.slice(-500)}`));
     });
   });
 }

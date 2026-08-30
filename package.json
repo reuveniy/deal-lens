@@ -2,19 +2,24 @@
   "name": "deallens",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "test": "npm run test --workspaces --if-present",
-    "dev": "npm run dev -w @deallens/server",
+    "dev": "concurrently -k -n server,web -c green,blue \"npm run dev -w @deallens/server\" \"npm run dev -w @deallens/web\"",
     "build": "npm run build -w @deallens/shared && npm run build -w @deallens/web && npm run build -w @deallens/server",
     "fetch-deals": "npm run fetch-deals -w @deallens/pipeline",
-    "analyze": "npm run analyze -w @deallens/pipeline"
+    "analyze": "npm run analyze -w @deallens/pipeline",
+    "dev:server": "npm run dev -w @deallens/server",
+    "dev:web": "npm run dev -w @deallens/web"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
+    "concurrently": "^10.0.5",
     "typescript": "^5.7.0"
   }
 }

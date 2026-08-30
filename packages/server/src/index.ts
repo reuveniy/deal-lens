@@ -29,11 +29,12 @@ const keys = new LlmKeyManager(config.stateDir, {
   apiKey: config.llmKeySeed,
 });
 const tracker = new ScraperTracker(config.stateDir);
-const recomputer = new Recomputer(holder);
 
 // ---- app server ---------------------------------------------------------------
 const app = Fastify({ logger: true });
 await app.register(fastifyCookie);
+
+const recomputer = new Recomputer(holder, app.log);
 
 // route-class instrumentation
 app.addHook('onResponse', async (request, reply) => {
