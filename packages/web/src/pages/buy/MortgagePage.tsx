@@ -123,8 +123,11 @@ export function MortgagePage() {
                 value: `${r.maxMonthlyPayment.toLocaleString('he-IL')} ₪`,
               },
               { label: t('mortgage.maxLoan'), value: fmtPriceShort(r.maxLoanByIncome) },
-              { label: t('mortgage.matching', { count: r.matchingDeals }), value: '' },
-            ].filter((s) => s.label)}
+              {
+                label: t('mortgage.matchingLabel'),
+                value: r.matchingDeals.toLocaleString('he-IL'),
+              },
+            ]}
           />
           <DealsTable deals={r.sampleDeals} total={r.matchingDeals} />
           <div className="text-[12px] text-faint">{t('mortgage.note')}</div>

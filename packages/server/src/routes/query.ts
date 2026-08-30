@@ -185,12 +185,20 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
 
     let brief: string | null = null;
     if (enough && spine.available()) {
+      const fairValue =
+        fairDeal.compMedianPpsqm !== null
+          ? Math.round(fairDeal.compMedianPpsqm * parsed.data.size_sqm)
+          : null;
       const context = {
         input: parsed.data,
+        askingPrice: parsed.data.askingPrice,
         verdict: fairDeal.verdict,
         askingPpsqm: fairDeal.askingPpsqm,
         compMedianPpsqm: fairDeal.compMedianPpsqm,
         deltaPct: fairDeal.deltaPct,
+        fairValue,
+        suggestedOfferLow: fairValue !== null ? Math.round(fairValue * 0.97) : null,
+        suggestedOfferHigh: fairValue,
         comps: fairDeal.comps,
         compDeals: fairDeal.compSample.slice(0, 6).map((d) => ({
           deal_id: d.deal_id,

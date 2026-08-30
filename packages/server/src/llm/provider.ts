@@ -116,17 +116,19 @@ export class LlmSpine {
     const lang = locale === 'en' ? 'English' : 'Hebrew';
     const system = [
       `Write ONLY in ${lang}. You are a buyer's negotiation coach for Israeli real estate.`,
-      'From the DATA (a fairness verdict and comparable closed deals), write a short negotiation brief:',
+      'From the DATA (a fairness verdict, a suggested offer, and comparable closed deals), write a short negotiation brief:',
       'the situation in one line, then 2-4 bullet talking points a buyer can use.',
-      'You may state ONLY numbers that literally appear in DATA. Cite comp deals by their deal_id in parentheses.',
-      'Never invent numbers or claims. No legal/financial advice. Be concise.',
+      'For prices/₪-per-sqm use ONLY figures present in DATA (the asking price, comp median, suggested-offer range, or a comp deal). Cite comp deals by deal_id in parentheses.',
+      'You may freely use percentages, counts and years. Never invent a price. No legal/financial advice. Be concise.',
     ].join('\n');
     const user = `DATA:\n${JSON.stringify(context, null, 1)}`;
 
     for (let attempt = 0; attempt < 2; attempt++) {
       const text = await this.call({ system, user, maxTokens: 600 }, 'brief');
       if (text === null) return null;
-      if (isGrounded(text, context)) {
+      // Brief grounding: only large numbers (prices, ≥ 1000) must exist in the
+      // context — percentages, counts, bullet indices and years are free.
+      if (isGroundedPrices(text, context)) {
         llmRequests.inc({ stage: 'brief', outcome: 'ok' });
         return text.trim();
       }
@@ -247,6 +249,36 @@ export function contextPack(result: QueryResult): Record<string, unknown> {
  * Grounding post-check: every number in the narration must appear in the
  * context pack (allowing thousand separators and million-shorthand).
  */
+/**
+ * Looser grounding for free-form text (e.g. the negotiation brief): only large
+ * numbers (>= 1000 — i.e. prices / ₪-per-sqm) must appear in the context.
+ * Percentages, counts, years and bullet indices are allowed freely.
+ */
+export function isGroundedPrices(text: string, pack: Record<string, unknown>): boolean {
+  const allowed = new Set<string>();
+  const walk = (v: unknown): void => {
+    if (typeof v === 'number') {
+      allowed.add(String(Math.round(v)));
+      allowed.add(String(v));
+    } else if (typeof v === 'string') {
+      for (const m of v.match(/\d+(?:\.\d+)?/g) ?? []) allowed.add(m);
+    } else if (Array.isArray(v)) for (const x of v) walk(x);
+    else if (v && typeof v === 'object') for (const x of Object.values(v)) walk(x);
+  };
+  walk(pack);
+  const stated = text.replace(/[\u200e\u200f,]/g, '').match(/\d+(?:\.\d+)?/g) ?? [];
+  for (const n of stated) {
+    const num = Number(n);
+    if (num < 1000) continue; // small numbers are free
+    // allow the raw token, the rounded value, and million shorthand (3.45 -> 3450000)
+    if (allowed.has(n) || allowed.has(String(Math.round(num)))) continue;
+    const asMillions = String(Math.round(num * 1_000_000));
+    if (num < 100 && allowed.has(asMillions)) continue;
+    return false;
+  }
+  return true;
+}
+
 export function isGrounded(narration: string, pack: Record<string, unknown>): boolean {
   const allowed = new Set<string>();
   const addNumber = (n: number): void => {

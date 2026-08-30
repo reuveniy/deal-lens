@@ -176,7 +176,8 @@
     "maxPayment": "Max monthly payment (40%)",
     "maxLoan": "Max loan by income",
     "matching": "{{count}} deals within budget",
-    "note": "Estimate under Bank of Israel LTV (75/70/50), a 40% payment-to-income cap and ~3.5% purchase costs. Not financial advice."
+    "note": "Estimate under Bank of Israel LTV (75/70/50), a 40% payment-to-income cap and ~3.5% purchase costs. Not financial advice.",
+    "matchingLabel": "Deals within budget"
   },
   "fairdeal": {
     "title": "Fair-deal check",
