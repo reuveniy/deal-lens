@@ -84,8 +84,18 @@ export const api = {
     request<SafeRoomPremium>(
       withLocale(`/api/safe-room-premium${city ? `?city=${encodeURIComponent(city)}` : ''}`),
     ),
-  me: () => request<{ email: string | null; isAdmin: boolean }>('/api/auth/me'),
+  me: () =>
+    request<{
+      email: string | null;
+      isAdmin: boolean;
+      googleEnabled: boolean;
+      devLoginEnabled: boolean;
+    }>('/api/auth/me'),
   devLogin: () => request<{ email: string }>('/api/auth/dev-login', { method: 'POST', body: '{}' }),
+  logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST', body: '{}' }),
+  /** Full-page redirect target that starts the Google OAuth flow. */
+  googleLoginUrl: (returnTo: string) =>
+    `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`,
   overview: () => request<Overview>('/api/admin/overview'),
   updateSource: (id: string) =>
     request<{ started: boolean }>(`/api/admin/sources/${id}/update`, { method: 'POST' }),

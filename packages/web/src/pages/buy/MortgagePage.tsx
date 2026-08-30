@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import { CitySelect } from '../../components/CitySelect';
 import { DealsTable } from '../../components/DealsTable';
+import { LoginGate } from '../../components/LoginGate';
 import { SendToBanksModal } from '../../components/SendToBanksModal';
 import { StatRow, fmtPriceShort } from '../../components/StatRow';
 
@@ -19,8 +20,25 @@ export function MortgagePage() {
 
   const mortgage = useMutation({ mutationFn: (input: MortgageInput) => api.mortgage(input) });
   const me = useQuery({ queryKey: ['me'], queryFn: api.me });
-  const devLogin = useMutation({ mutationFn: api.devLogin, onSuccess: () => me.refetch() });
   const [sendOpen, setSendOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const devLogin = useMutation({
+    mutationFn: api.devLogin,
+    onSuccess: async () => {
+      await me.refetch();
+      setLoginOpen(false);
+      setSendOpen(true);
+    },
+  });
+
+  // The Google callback returns to this page with ?login=failed on error.
+  const loginFailed = new URLSearchParams(window.location.search).get('login') === 'failed';
+
+  // "Send to bank" requires a signed-in user: gate the click behind Google login.
+  const clickSend = () => {
+    if (me.data?.email) setSendOpen(true);
+    else setLoginOpen(true);
+  };
 
   const submit = () => {
     mortgage.mutate({
@@ -123,28 +141,26 @@ export function MortgagePage() {
           />
           <DealsTable deals={r.sampleDeals} total={r.matchingDeals} />
           <div className="flex flex-col gap-2">
-            {me.data?.email ? (
-              <button
-                type="button"
-                onClick={() => setSendOpen(true)}
-                className="w-fit rounded-xl bg-ink px-6 py-3 font-semibold text-white"
-              >
-                {t('sendbank.button')}
-              </button>
-            ) : (
-              <div className="flex flex-col gap-2">
-                <button
-                  type="button"
-                  onClick={() => devLogin.mutate()}
-                  className="w-fit rounded-xl bg-line-soft px-6 py-3 font-semibold text-muted"
-                  title={t('sendbank.premium')}
-                >
-                  {t('sendbank.button')} · {t('sendbank.premium')}
-                </button>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={clickSend}
+              className="w-fit rounded-xl bg-ink px-6 py-3 font-semibold text-white"
+              title={me.data?.email ? undefined : t('sendbank.premium')}
+            >
+              {t('sendbank.button')}
+              {me.data?.email ? '' : ` · ${t('sendbank.premium')}`}
+            </button>
           </div>
           <div className="text-[12px] text-faint">{t('mortgage.note')}</div>
+          <LoginGate
+            open={loginOpen}
+            onClose={() => setLoginOpen(false)}
+            returnTo="/buy/mortgage"
+            googleEnabled={me.data?.googleEnabled ?? false}
+            devLoginEnabled={me.data?.devLoginEnabled ?? false}
+            onDevLogin={() => devLogin.mutate()}
+            failed={loginFailed}
+          />
           <SendToBanksModal open={sendOpen} budget={r.budget} onClose={() => setSendOpen(false)} />
         </div>
       ) : null}

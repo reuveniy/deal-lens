@@ -213,6 +213,19 @@ export function mockFetch(routes: Record<string, unknown>): () => void {
   };
 }
 
+export const meLoggedOut = {
+  email: null,
+  isAdmin: false,
+  googleEnabled: true,
+  devLoginEnabled: false,
+};
+export const meLoggedIn = {
+  email: 'buyer@gmail.com',
+  isAdmin: false,
+  googleEnabled: true,
+  devLoginEnabled: false,
+};
+
 export const mortgage: MortgageResult = {
   maxMonthlyPayment: 8000,
   maxLoanByIncome: 1368000,

@@ -362,5 +362,14 @@
     "translate": "Translate to a search",
     "understood": "Understood:",
     "explanation": "What this buys"
+  },
+  "auth": {
+    "signInGoogle": "Sign in with Google",
+    "loginRequired": "Sign-in required",
+    "loginToSend": "To send your application to the banks, sign in with your Google account first.",
+    "devLogin": "Local dev sign-in",
+    "notConfigured": "Sign-in is not configured in this environment.",
+    "cancel": "Cancel",
+    "loginFailed": "Sign-in failed, please try again."
   }
 }

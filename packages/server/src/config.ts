@@ -27,6 +27,14 @@ export const config = {
 
   sessionSecret: process.env.SESSION_SECRET ?? 'dev-only-secret-change-me',
 
+  // Google OIDC (Sign in with Google). All three must be set to enable the
+  // authorization-code flow; otherwise the UI falls back to dev-login locally.
+  googleClientId: process.env.GOOGLE_CLIENT_ID ?? null,
+  googleClientSecret: process.env.GOOGLE_CLIENT_SECRET ?? null,
+  // Public origin of this server, used to build the OAuth redirect URI
+  // (must match an authorized redirect URI in the Google console).
+  publicUrl: process.env.PUBLIC_URL ?? 'http://localhost:3000',
+
   // Seed LLM key from env on first boot (spec §6 Runtime config).
   llmProviderSeed: process.env.LLM_PROVIDER ?? null,
   llmKeySeed: process.env.LLM_API_KEY ?? null,

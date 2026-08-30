@@ -362,5 +362,14 @@
     "translate": "תרגמו לחיפוש",
     "understood": "הבנו:",
     "explanation": "מה זה קונה"
+  },
+  "auth": {
+    "signInGoogle": "התחברות עם Google",
+    "loginRequired": "נדרשת התחברות",
+    "loginToSend": "כדי לשלוח את הבקשה לבנקים, התחברו תחילה עם חשבון Google שלכם.",
+    "devLogin": "התחברות מקומית (פיתוח)",
+    "notConfigured": "התחברות אינה מוגדרת בסביבה זו.",
+    "cancel": "ביטול",
+    "loginFailed": "ההתחברות נכשלה, נסו שוב."
   }
 }
