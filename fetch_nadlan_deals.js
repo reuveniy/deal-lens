@@ -316,7 +316,8 @@ function toCsv(items) {
     }, id, n);
 
     console.error(`fetching chunks 2..${MAX} (minting a fresh token per chunk)...`);
-    for (let n = 2; n <= MAX; n++) {
+    let limitReached = false;
+    for (let n = 2; n <= MAX && !limitReached; n++) {
       let done = false, lastErr = '';
       for (let attempt = 0; attempt < 4 && !done; attempt++) {
         let r;
@@ -324,30 +325,37 @@ function toCsv(items) {
         if (r.err) lastErr = r.err;
         const obj = decode(r.text);
         const data = obj && (obj.data || obj);
-        const blocked = obj && (obj.statusCode === 405 || obj.statusCode === 403);
-        if (r.status === 200 && data && Array.isArray(data.items) && data.items.length && !blocked) {
+        // 403 = the site's anonymous viewing limit (~1000 deals for logged-out
+        // users). It is not recoverable by retrying, so stop cleanly.
+        if (obj && obj.statusCode === 403) { limitReached = true; break; }
+        if (r.status === 200 && data && Array.isArray(data.items) && data.items.length && obj.statusCode !== 405) {
           const added = addChunk(data);
           done = true;
           process.stderr.write(`chunk ${n}/${MAX} (+${added}, ${byId.size}/${totalRows})  `);
           if (added === 0) { console.error('\nno new rows — dataset exhausted.'); n = MAX; }
-        } else if (blocked) {
-          lastErr = `deal-data statusCode ${obj.statusCode} (reCAPTCHA rejected)`;
+        } else if (obj && obj.statusCode === 405) {
+          lastErr = 'reCAPTCHA token rejected (405)';
           await sleep(1500 + attempt * 1000); // back off, then mint a fresh token
         } else {
           await sleep(1200 + attempt * 800);
         }
       }
+      if (limitReached) break;
       if (!done) {
         console.error(`\nchunk ${n} failed after retries (${lastErr || 'unknown'}); stopping at ${byId.size}/${totalRows}.`);
-        if (/reCAPTCHA rejected|no server token/.test(lastErr)) {
-          console.error('reCAPTCHA is refusing tokens for this session/IP (bot score). Try again later,');
-          console.error('space out runs, or run --headful so challenges can be solved interactively.');
+        if (/reCAPTCHA|no server token/.test(lastErr)) {
+          console.error('reCAPTCHA is refusing tokens for this session/IP (bot score). Try again later or space out runs.');
         }
         break;
       }
       await sleep(400); // be polite between chunks
     }
     console.error('');
+    if (limitReached) {
+      console.error(`Anonymous viewing limit reached: nadlan.gov.il caps logged-out users at ~${byId.size} deals`);
+      console.error(`per settlement (server returns 403 beyond that). ${byId.size} of ${totalRows} saved.`);
+      console.error('The rest requires a logged-in, verified account on the site.');
+    }
   }
 
   const items = [...byId.values()].sort((a, b) => (a.row_id || 0) - (b.row_id || 0));
