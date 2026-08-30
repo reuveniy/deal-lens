@@ -62,8 +62,30 @@ is a first-class, visible response, not a failure.
 
 ## 4. Site map
 
-Header: logo · persona nav (קונים | מוכרים | מתווכים) · persona-aware search box.
+Header: logo · persona nav (קונים | מוכרים | מתווכים) · company nav (מוצרים |
+מי אנחנו | צור קשר) · language switcher · persona-aware search box.
 IDs (#n) reference `PRODUCT_IDEAS.md` §4; "P1" marks Phase 1 flagships.
+
+### Company shell (SSG, all 7 locales)
+A legit-company web presence around the product sections. All copy lives in
+`content/site-copy.md` (the authored master, Hebrew + English; other locales
+translated at build) — components render content, never hardcode it.
+- **/ (home)**: hero + value proposition, one card per persona funneling to
+  /buy · /sell · /brokers, live "market pulse" strip (deals indexed, cities
+  covered, last data refresh — real numbers from the store), trust section
+  (grounded-answers promise: every number links to real deals).
+- **/products**: the product catalog — one section per persona product suite +
+  the broker API; each with a short pitch, feature list, and CTA into the app.
+- **/about (מי אנחנו)**: mission, the story, how the data works (sources,
+  tax-authority grounding, what we will/won't claim), team.
+- **/contact (צור קשר)**: contact form (writes to a JSON inbox on the volume +
+  admin view; no email backend in Phase 1), email placeholder, Tel Aviv, Israel.
+- **Footer/legal**: terms of use, privacy policy (no third-party trackers — easy
+  to write honestly), **accessibility statement (הצהרת נגישות — required for
+  Israeli sites, and we actually meet it: axe-gated CI)**, data-sources credit
+  (רשות המסים via nadlan.gov.il, data.gov.il), © year.
+Brand: working title **DealLens / דיל־לנס** everywhere via a single brand token —
+renaming later is one commit (open question §9.1).
 
 ### /buy — קונים
 - **P1 · Ask-the-deals (#1)**: free-Hebrew questions over the deal DB via the spine.
