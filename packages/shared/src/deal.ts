@@ -41,6 +41,12 @@ export const DealSchema = z.object({
   price_per_sqm: numeric,
   source: text,
   price_per_sqm_calc: numeric,
+  // Presentation-only enrichment (never persisted, never parsed from raw): set
+  // by the server's localizeDeal when the deal's (city, street) resolves in the
+  // geocode cache, so a nearest-schools lookup will actually return records. The
+  // UI shows the "מוסדות חינוך" affordance only when this is true — no dead
+  // "not located" panels for the ~36% of deals we can't place on the map.
+  hasSchools: z.boolean().optional(),
 });
 
 export type Deal = z.infer<typeof DealSchema>;

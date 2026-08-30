@@ -41,6 +41,7 @@ export const sampleDeals: Deal[] = [
     price_per_sqm: 47917,
     source: 'רשות המסים',
     price_per_sqm_calc: 47917,
+    hasSchools: true,
   },
   {
     deal_id: 'N5000-0005',

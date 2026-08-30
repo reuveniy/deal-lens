@@ -56,16 +56,18 @@ export function DealsTable({ deals, total }: DealsTableProps) {
                   <td className="px-3 py-2 font-medium">{fmtPrice(d.price_nis)}</td>
                   <td className="px-3 py-2">{fmtNum(d.price_per_sqm_calc)}</td>
                   <td className="px-3 py-2 text-end">
-                    <button
-                      type="button"
-                      onClick={() => setOpen(open === d.deal_id ? null : d.deal_id)}
-                      className="rounded-md border border-line px-2 py-1 text-[11.5px] font-medium text-muted hover:border-primary-soft"
-                    >
-                      {t('schools.show')}
-                    </button>
+                    {d.hasSchools ? (
+                      <button
+                        type="button"
+                        onClick={() => setOpen(open === d.deal_id ? null : d.deal_id)}
+                        className="rounded-md border border-line px-2 py-1 text-[11.5px] font-medium text-muted hover:border-primary-soft"
+                      >
+                        {t('schools.show')}
+                      </button>
+                    ) : null}
                   </td>
                 </tr>
-                {open === d.deal_id ? (
+                {open === d.deal_id && d.hasSchools ? (
                   <tr className="border-b border-line-soft bg-line-soft/40">
                     <td colSpan={9} className="px-2 py-2">
                       <NearestSchoolsPanel dealId={d.deal_id} />
