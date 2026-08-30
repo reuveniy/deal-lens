@@ -14,8 +14,17 @@ import type { DealStore } from './store.ts';
 const DEFAULT_MIN_YEARS_HELD = 8;
 /** a lead must show at least this much estimated appreciation to be meaningful */
 const MIN_GAIN_PCT = 20;
+// Above this, the "gain" is almost certainly a pricing anomaly — the original
+// sale was a partial/related-party/nominal transfer, not an arm's-length
+// purchase — so the equity estimate is meaningless. Real long-hold appreciation
+// in Israel is high but not this high; drop these outright.
+const MAX_GAIN_PCT = 500;
 /** how many ranked leads the radar returns (the UI pages through them) */
 const DISPLAY_LIMIT = 12;
+// A residential unit is not thousands of sqm. Above this, the "asset" is a
+// whole building / land parcel whose area-median × size estimate is meaningless
+// (e.g. a 3,400 sqm record giving a 170M "value"); exclude it from the radar.
+const MAX_ASSET_SQM = 1000;
 const MS_PER_YEAR = 365.25 * 24 * 60 * 60 * 1000;
 
 /**
@@ -89,12 +98,16 @@ export function screenEquity(
     const asset = sales.find((s) => s.deal_id === assetKey) ?? latestByDate(sales);
     if (input.city !== undefined && asset.city !== input.city) continue;
     const size = asset.size_sqm;
-    if (asset.city === null || size === null || size <= 0) continue;
+    if (asset.city === null || size === null || size <= 0 || size > MAX_ASSET_SQM) continue;
 
-    // the earliest priceable sale = the "original" purchase.
+    // The CURRENT owner acquired at the MOST RECENT sale — that is the purchase
+    // whose equity they hold. A lead is an owner who has held a long time (their
+    // purchase is old) and built equity since; an asset that traded recently is
+    // therefore not long-held and its recent price is its real value, so it is
+    // filtered out by the years-held check below.
     const priceableSales = sales.filter(isPriceable);
     if (priceableSales.length === 0) continue;
-    const original = earliestByDate(priceableSales);
+    const original = latestByDate(priceableSales);
     const originalPrice = original.price_nis as number;
     const originalDate = original.deal_date as string;
 
@@ -113,9 +126,9 @@ export function screenEquity(
     scanned++;
     areasTouched.add(areaKey);
 
-    // long hold + a meaningful, positive appreciation.
+    // long hold + a meaningful, positive appreciation; drop anomalous gains.
     if (yearsHeld < minYearsHeld) continue;
-    if (equityGain <= 0 || gainPct < MIN_GAIN_PCT) continue;
+    if (equityGain <= 0 || gainPct < MIN_GAIN_PCT || gainPct > MAX_GAIN_PCT) continue;
 
     leads.push({
       asset,
@@ -150,10 +163,6 @@ export function screenEquity(
     areasCovered: areasTouched.size,
     totalLeads: leads.length,
   };
-}
-
-function earliestByDate(deals: Deal[]): Deal {
-  return deals.reduce((a, b) => ((a.deal_date as string) <= (b.deal_date as string) ? a : b));
 }
 
 function latestByDate(deals: Deal[]): Deal {

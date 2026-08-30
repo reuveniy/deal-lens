@@ -57,26 +57,27 @@ describe('baseAssetId', () => {
 });
 
 describe('screenEquity worked examples', () => {
-  test('groups an asset by base id, takes the earliest sale as the original', () => {
+  test('groups an asset by base id; the most-recent sale is the owner acquisition', () => {
     const store = new DealStore([
       ...comps('חולון', 'מרכז'),
-      // one asset, three recorded sales sharing the base id N1-0001
-      deal({ deal_id: 'N1-0001', deal_date: '2024-02-01', price_nis: 4_800_000 }), // latest
-      deal({ deal_id: 'N1-0001-P1', deal_date: '2012-05-01', price_nis: 2_100_000 }),
+      // one asset, three recorded sales sharing the base id N1-0001. The current
+      // owner acquired at the LATEST sale (2012, 2.1M) and has held ~14 years.
+      deal({ deal_id: 'N1-0001', deal_date: '2012-02-01', price_nis: 2_100_000 }), // latest
+      deal({ deal_id: 'N1-0001-P1', deal_date: '2008-05-01', price_nis: 1_400_000 }),
       deal({ deal_id: 'N1-0001-P2', deal_date: '2004-03-01', price_nis: 900_000 }), // earliest
     ]);
     const r = screenEquity(store, {}, NOW);
     const lead = r.leads.find((l) => l.asset.deal_id === 'N1-0001');
     expect(lead).toBeDefined();
-    // earliest sale (2004, 900k) is the original purchase
-    expect(lead?.originalDeal.deal_id).toBe('N1-0001-P2');
-    expect(lead?.originalPrice).toBe(900_000);
-    expect(lead?.originalYear).toBe(2004);
+    // the latest sale (2012, 2.1M) is the current owner's purchase
+    expect(lead?.originalDeal.deal_id).toBe('N1-0001');
+    expect(lead?.originalPrice).toBe(2_100_000);
+    expect(lead?.originalYear).toBe(2012);
     expect(lead?.salesCount).toBe(3);
     // est current value = area median ppsqm (50,000) × size (100)
     expect(lead?.areaMedianPpsqm).toBe(50_000);
     expect(lead?.estCurrentValue).toBe(5_000_000);
-    expect(lead?.equityGain).toBe(4_100_000);
+    expect(lead?.equityGain).toBe(2_900_000);
     expect(lead?.enoughData).toBe(true);
     // the engine never fabricates a thesis — that is the route's job
     expect(lead?.thesis).toBeNull();
@@ -95,21 +96,24 @@ describe('screenEquity worked examples', () => {
 
   test('a thin area yields a lead flagged not-enough-data', () => {
     const store = new DealStore([
-      // only the asset's own two sales in this cohort -> sample of 2 (< 5)
+      // a long-held asset bought cheap in 2013, with an older prior sale
       deal({
         deal_id: 'N3-0003',
         city: 'אורנית',
         neighborhood: 'הר',
-        deal_date: '2023-01-01',
-        price_nis: 3_000_000,
+        deal_date: '2013-01-01',
+        price_nis: 1_500_000,
       }),
       deal({
         deal_id: 'N3-0003-P1',
         city: 'אורנית',
         neighborhood: 'הר',
-        deal_date: '2010-01-01',
+        deal_date: '2008-01-01',
         price_nis: 1_000_000,
       }),
+      // two recent expensive sales lift the area median but keep the cohort < 5
+      deal({ deal_id: 'N3-0009', city: 'אורנית', neighborhood: 'הר', price_nis: 5_000_000 }),
+      deal({ deal_id: 'N3-0010', city: 'אורנית', neighborhood: 'הר', price_nis: 5_000_000 }),
     ]);
     const r = screenEquity(store, {}, NOW);
     const lead = r.leads.find((l) => l.asset.deal_id === 'N3-0003');
@@ -131,43 +135,45 @@ describe('screenEquity worked examples', () => {
   });
 });
 
-// A pool of assets, each with a prior sale, spread across a few cohorts.
+// A pool of assets, each with a prior sale, spread across a few cohorts. The
+// current owner's purchase (the LATEST sale) is old — a long hold — with an even
+// older prior sale before it.
 interface AssetSpec {
   city: string;
   hood: string;
   size: number;
-  originalPrice: number;
-  originalYear: number;
-  latestPrice: number;
+  buyPrice: number; // the current owner's purchase price
+  buyYear: number; // year of that purchase (old — long-held)
 }
 const assetArb: fc.Arbitrary<AssetSpec> = fc.record({
   city: fc.constantFrom('חולון', 'תל אביב-יפו'),
   hood: fc.constantFrom('מרכז', 'צפון'),
   size: fc.integer({ min: 30, max: 200 }),
-  originalPrice: fc.integer({ min: 200_000, max: 3_000_000 }),
-  originalYear: fc.integer({ min: 1998, max: 2020 }),
-  latestPrice: fc.integer({ min: 500_000, max: 9_000_000 }),
+  buyPrice: fc.integer({ min: 200_000, max: 3_000_000 }),
+  buyYear: fc.integer({ min: 2002, max: 2015 }),
 });
 
 function storeFrom(assets: AssetSpec[]): DealStore {
   const deals: Deal[] = [];
   for (const [i, a] of assets.entries()) {
     deals.push(
+      // the current owner's purchase = the most recent sale
       deal({
         deal_id: `A${i}`,
         city: a.city,
         neighborhood: a.hood,
         size_sqm: a.size,
-        price_nis: a.latestPrice,
-        deal_date: '2024-01-01',
+        price_nis: a.buyPrice,
+        deal_date: `${a.buyYear}-01-01`,
       }),
+      // an older prior sale (cheaper) — gives the asset a sale history
       deal({
         deal_id: `A${i}-P1`,
         city: a.city,
         neighborhood: a.hood,
         size_sqm: a.size,
-        price_nis: a.originalPrice,
-        deal_date: `${a.originalYear}-01-01`,
+        price_nis: Math.round(a.buyPrice * 0.6),
+        deal_date: `${a.buyYear - 4}-01-01`,
       }),
     );
   }
