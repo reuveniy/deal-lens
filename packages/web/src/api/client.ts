@@ -1,8 +1,11 @@
 import type {
   AskResponse,
+  Bank,
+  DelegationStatus,
   FairDealInput,
   FairDealResult,
   LlmKeyStatus,
+  MortgageApplication,
   MortgageInput,
   MortgageResult,
   Nearby,
@@ -13,6 +16,7 @@ import type {
   QuerySpec,
   SafeRoomPremium,
   ScraperFlag,
+  SendResult,
 } from '@deallens/shared';
 import i18n from '../i18n';
 
@@ -29,9 +33,10 @@ const withLocale = (url: string): string =>
   url + (url.includes('?') ? '&' : '?') + `locale=${i18n.language}`;
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  const isForm = typeof FormData !== 'undefined' && init?.body instanceof FormData;
   const res = await fetch(url, {
     credentials: 'same-origin',
-    headers: init?.body ? { 'Content-Type': 'application/json' } : undefined,
+    headers: init?.body && !isForm ? { 'Content-Type': 'application/json' } : undefined,
     ...init,
   });
   const body: unknown = res.status === 204 ? null : await res.json().catch(() => null);
@@ -96,6 +101,23 @@ export const api = {
       body: JSON.stringify({ clientId }),
     }),
   reload: () => request<{ dealsLoaded: number }>('/api/admin/reload', { method: 'POST' }),
+  mailConfig: () => request<{ configured: boolean; address: string | null }>('/api/admin/mail'),
+  setMailConfig: (address: string, appPassword: string) =>
+    request<{ configured: boolean; address: string | null }>('/api/admin/mail', {
+      method: 'POST',
+      body: JSON.stringify({ address, appPassword }),
+    }),
+  banks: () => request<{ banks: Bank[] }>('/api/banks'),
+  delegation: () => request<DelegationStatus>('/api/mortgage/delegation'),
+  grantDelegation: () =>
+    request<{ granted: boolean }>('/api/mortgage/delegation/grant', { method: 'POST' }),
+  uploadDocument: (file: File) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    return request<{ uploaded: number }>('/api/mortgage/documents', { method: 'POST', body: fd });
+  },
+  sendToBanks: (app: MortgageApplication) =>
+    request<SendResult>('/api/mortgage/send', { method: 'POST', body: JSON.stringify(app) }),
 };
 
 export { ApiError };

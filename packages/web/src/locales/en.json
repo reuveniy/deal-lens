@@ -96,6 +96,17 @@
         "unparseable_dates": "Unparseable dates",
         "unparseable_prices": "Unparseable prices"
       }
+    },
+    "mail": {
+      "title": "Sender account (Gmail)",
+      "configured": "configured",
+      "notConfigured": "not configured",
+      "address": "Gmail address",
+      "appPassword": "App password",
+      "save": "Verify and save",
+      "saving": "Verifying…",
+      "invalid": "SMTP verification failed — not saved.",
+      "hint": "Create an app password at Google Account → Security → App passwords; bank requests are sent from this account."
     }
   },
   "common": {
@@ -262,5 +273,38 @@
     "insufficient": "Not enough comparable deals to build a script (need 5+).",
     "noBrief": "The model did not return a grounded script — the data and comps are below.",
     "cited": "Every claim links to a deal ID."
+  },
+  "sendbank": {
+    "button": "Send to banks",
+    "premium": "Premium feature — sign in to send",
+    "loginPrompt": "To send requests to banks, sign in with Google.",
+    "login": "Sign in",
+    "title": "Send mortgage request to banks",
+    "budgetLine": "Requested amount (calculated budget): {{budget}}",
+    "stepBanks": "Select banks",
+    "stepDetails": "Your details",
+    "stepDocs": "Salary slips (3 months)",
+    "stepDelegation": "Send permission",
+    "stepSend": "Send",
+    "phone": "Phone",
+    "marital": "Marital status",
+    "single": "Single",
+    "married": "Married",
+    "uploadDocs": "Upload up to 3 salary slips (PDF/scan)",
+    "uploaded": "{{count}} files uploaded",
+    "delegationIntro": "The system sends the requests on your behalf. Grant send permission.",
+    "delegationHelp": "How to grant Gmail send delegation: open Gmail → Settings → Accounts and Import → \"Grant access to your account\" → add the platform address: {{sender}}. Then click \"Verify permission\".",
+    "notConfigured": "The platform sender is not configured yet (an admin must set a sender account).",
+    "grant": "Grant permission",
+    "verify": "Verify permission",
+    "granted": "Permission granted ✓",
+    "send": "Send to selected banks",
+    "sending": "Sending…",
+    "needBanks": "Select at least one bank.",
+    "needDocs": "Upload at least one salary slip.",
+    "needPhone": "Enter a valid phone number.",
+    "sentOk": "Requests sent to the selected banks.",
+    "sentPartial": "Some requests failed — see details.",
+    "close": "Close"
   }
 }

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ApiError, api } from '../../api/client';
 import { FlagsTable } from '../../components/FlagsTable';
 import { LlmKeyPanel } from '../../components/LlmKeyPanel';
+import { MailPanel } from '../../components/MailPanel';
 import { Panel } from '../../components/Panel';
 import { SourcePreviewDialog } from '../../components/SourcePreviewDialog';
 import { SourceRow } from '../../components/SourceRow';
@@ -169,6 +170,8 @@ export function AdminPage() {
           }}
         />
       </div>
+
+      <MailPanel />
 
       <Panel title={t('admin.scraper.title')}>
         <FlagsTable flags={flags.data?.flags ?? []} onUnflag={(id) => unflag.mutate(id)} />

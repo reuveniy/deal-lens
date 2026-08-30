@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import fastifyCookie from '@fastify/cookie';
+import fastifyMultipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
 import Fastify from 'fastify';
 import { ScraperTracker } from './antiscrape/tracker.ts';
@@ -8,6 +9,7 @@ import { REPO_ROOT, config } from './config.ts';
 import { StoreHolder, loadStore } from './engine/store.ts';
 import { LlmKeyManager } from './llm/keys.ts';
 import { LlmSpine } from './llm/provider.ts';
+import { MailSender } from './mail/sender.ts';
 import {
   dealsLoaded,
   httpDuration,
@@ -18,6 +20,7 @@ import {
 import { Recomputer } from './pipeline/recompute.ts';
 import { registerAdminRoutes } from './routes/admin.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
+import { registerBankRoutes } from './routes/banks.ts';
 import { registerQueryRoutes } from './routes/query.ts';
 
 // ---- load data before accepting traffic --------------------------------------
@@ -31,10 +34,12 @@ const keys = new LlmKeyManager(config.stateDir, {
   apiKey: config.llmKeySeed,
 });
 const tracker = new ScraperTracker(config.stateDir);
+const mail = new MailSender(config.stateDir);
 
 // ---- app server ---------------------------------------------------------------
 const app = Fastify({ logger: true });
 await app.register(fastifyCookie);
+await app.register(fastifyMultipart, { limits: { fileSize: 15 * 1024 * 1024 } });
 
 const recomputer = new Recomputer(holder, app.log);
 
@@ -56,8 +61,9 @@ app.get('/api/health', async () => ({
 }));
 
 registerAuthRoutes(app);
-registerAdminRoutes(app, { holder, recomputer, keys, tracker });
+registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail });
 registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
+registerBankRoutes(app, { mail });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web
 // app runs via Vite on its own port proxying /api here; the built assets are

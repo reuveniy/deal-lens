@@ -174,12 +174,18 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
   });
 
   // Negotiation brief (#4): fair-deal comparison + an LLM-written cited script.
+  // Cached by (input, store version, locale) so identical inputs don't
+  // regenerate the model output.
+  const negotiationCache = new Map<string, NegotiationResult>();
   app.post('/api/negotiation', async (request, reply) => {
     guard(request);
     const parsed = FairDealInputSchema.safeParse(request.body ?? {});
     if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
     const store = holder.get();
     const locale = localeFrom(request);
+    const cacheKey = `${store.builtAt} ${locale} ${JSON.stringify(parsed.data)}`;
+    const cached = negotiationCache.get(cacheKey);
+    if (cached) return cached;
     const fairDeal = computeFairDeal(store, parsed.data);
     const enough = fairDeal.verdict !== 'not_enough_data';
 
@@ -220,6 +226,11 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
       brief,
       mode: enough ? 'llm' : 'insufficient',
     };
+    // cache only when a brief was actually produced (don't pin transient failures)
+    if (!enough || brief !== null) {
+      if (negotiationCache.size > 500) negotiationCache.clear();
+      negotiationCache.set(cacheKey, response);
+    }
     return response;
   });
 

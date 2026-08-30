@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import { DealsTable } from '../../components/DealsTable';
+import { SendToBanksModal } from '../../components/SendToBanksModal';
 import { StatRow, fmtPriceShort } from '../../components/StatRow';
 
 const BUYER_TYPES: BuyerType[] = ['single', 'upgrader', 'investor'];
@@ -17,6 +18,9 @@ export function MortgagePage() {
   const [city, setCity] = useState('');
 
   const mortgage = useMutation({ mutationFn: (input: MortgageInput) => api.mortgage(input) });
+  const me = useQuery({ queryKey: ['me'], queryFn: api.me });
+  const devLogin = useMutation({ mutationFn: api.devLogin, onSuccess: () => me.refetch() });
+  const [sendOpen, setSendOpen] = useState(false);
 
   const submit = () => {
     mortgage.mutate({
@@ -130,7 +134,30 @@ export function MortgagePage() {
             ]}
           />
           <DealsTable deals={r.sampleDeals} total={r.matchingDeals} />
+          <div className="flex flex-col gap-2">
+            {me.data?.email ? (
+              <button
+                type="button"
+                onClick={() => setSendOpen(true)}
+                className="w-fit rounded-xl bg-ink px-6 py-3 font-semibold text-white"
+              >
+                {t('sendbank.button')}
+              </button>
+            ) : (
+              <div className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => devLogin.mutate()}
+                  className="w-fit rounded-xl bg-line-soft px-6 py-3 font-semibold text-muted"
+                  title={t('sendbank.premium')}
+                >
+                  {t('sendbank.button')} · {t('sendbank.premium')}
+                </button>
+              </div>
+            )}
+          </div>
           <div className="text-[12px] text-faint">{t('mortgage.note')}</div>
+          <SendToBanksModal open={sendOpen} budget={r.budget} onClose={() => setSendOpen(false)} />
         </div>
       ) : null}
     </div>

@@ -4,6 +4,7 @@ import type { ScraperTracker } from '../antiscrape/tracker.ts';
 import { requireAdmin } from '../auth/session.ts';
 import type { StoreHolder } from '../engine/store.ts';
 import type { LlmKeyManager } from '../llm/keys.ts';
+import type { MailSender } from '../mail/sender.ts';
 import { registry } from '../metrics/index.ts';
 import type { Recomputer } from '../pipeline/recompute.ts';
 import { buildSourcePreview, listSources, madlanQuality } from '../pipeline/sources.ts';
@@ -13,10 +14,11 @@ export interface AdminDeps {
   recomputer: Recomputer;
   keys: LlmKeyManager;
   tracker: ScraperTracker;
+  mail: MailSender;
 }
 
 export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void {
-  const { holder, recomputer, keys, tracker } = deps;
+  const { holder, recomputer, keys, tracker, mail } = deps;
 
   // every admin route is gated
   app.addHook('onRequest', async (request, reply) => {
@@ -102,6 +104,20 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
     if (!body?.clientId) return reply.code(400).send({ error: 'missing_client_id' });
     const removed = tracker.unflag(body.clientId);
     return { removed };
+  });
+
+  app.get('/api/admin/mail', async () => ({
+    configured: mail.configured(),
+    address: mail.address(),
+  }));
+
+  app.post('/api/admin/mail', async (request, reply) => {
+    const body = request.body as { address?: string; appPassword?: string };
+    if (!body?.address || !body?.appPassword)
+      return reply.code(400).send({ error: 'invalid_request' });
+    const ok = await mail.configure(body.address, body.appPassword);
+    if (!ok) return reply.code(422).send({ error: 'smtp_verification_failed' });
+    return { configured: true, address: mail.address() };
   });
 
   app.post('/api/admin/reload', async () => {
