@@ -217,6 +217,40 @@ estimate, confidence band, and an LLM-written Hebrew summary with citation IDs �
 Comps-as-a-Service idea from section 3, but with the LLM layer as the product. Easy to
 show cost-per-call math at 10k/day.
 
+### C2. For yazamim (יזמים — professional buy/flip/sell entrepreneurs)
+
+**21. Flip screener ("סורק עסקאות").** Code scores every current-market deal for
+buy-renovate-sell potential: the neighborhood's דורש-שיפוץ↔משופץ price gap (#13)
+× the deal's undervaluation residual (#8's AVM) × local deal velocity → expected
+gross ROI and estimated hold time. LLM writes the per-deal investment thesis with
+every number cited, and refuses a thesis where cell sizes are too small.
+
+**22. Equity radar (acquisition leads).** Uniquely enabled by our nadlan.gov.il
+prior-sale histories (`-P1/-P2` rows): find assets whose owners bought many years
+ago at a fraction of today's value (high equity, statistically likelier sellers),
+overlay urban-renewal candidacy (#15). Code builds the lead list; LLM drafts the
+outreach rationale per cluster — clearly labeled inference.
+
+**23. Portfolio & exit timing.** Enter held assets; each data refresh re-values
+them (AVM), tracks neighborhood trend/velocity, and the LLM writes a quarterly
+"hold vs. sell" memo per asset grounded in the computed deltas.
+
+### C3. For mortgage advisors (יועצי משכנתאות)
+
+**24. Client affordability workbench.** Multi-client dashboard over the §5
+mortgage engine: per client (income, cash, buyer type) → true budget per
+area/land-status, matching live deals, exportable per-client report the advisor
+can present — the advisor-facing face of the buyers' mortgage advisor.
+
+**25. Bank-policy matrix, crowd-maintained.** The bank×area LTV matrix (§5) as a
+living dataset: advisors consume it *and* submit updates from deals they close
+(with change history and confidence per cell). The data flywheel becomes the
+moat — nobody else has a current, field-sourced version of this table.
+
+**26. Qualified-lead feed.** Buyers who complete the mortgage-advisor flow can
+opt in to be contacted; advisors get financing-scored leads (budget, buyer type,
+target areas) — the natural monetization of the buyers' free tool.
+
 ### D. For system administrators (platform / data ops)
 
 **5. "Explain this deal" anomaly explainer.** Code flags statistical outliers (price/sqm

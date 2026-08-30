@@ -66,8 +66,9 @@ is a first-class, visible response, not a failure.
 
 ## 4. Site map
 
-Header: logo · persona nav (קונים | מוכרים | מתווכים) · company nav (מוצרים |
-מי אנחנו | צור קשר) · language switcher · persona-aware search box.
+Header: logo · persona nav (קונים | מוכרים | מתווכים | יזמים | יועצי משכנתאות) ·
+company nav (מוצרים | מי אנחנו | צור קשר) · language switcher · persona-aware
+search box.
 IDs (#n) reference `PRODUCT_IDEAS.md` §4; "P1" marks Phase 1 flagships.
 
 ### Company shell (SSG, all 7 locales)
@@ -115,6 +116,21 @@ renaming later is one commit (open question §9.1).
 - Truth-constrained listing writer (#10), standing deal alerts (#18),
   copilot API endpoint (#20, JSON in/out — the B2B surface).
 
+### /invest — יזמים (professional buy/flip/sell entrepreneurs)
+- Flip screener (#21): ROI-scored buy-renovate-sell opportunities with cited,
+  refuse-when-thin investment theses. (Phase 2)
+- Equity radar (#22): acquisition leads from prior-sale histories — long-held,
+  high-equity assets overlaid with urban-renewal candidacy. (Phase 3)
+- Portfolio & exit timing (#23): held assets re-valued each data refresh, with
+  grounded hold/sell memos. (Phase 3)
+
+### /advisors — יועצי משכנתאות (mortgage advisors)
+- Client affordability workbench (#24): multi-client dashboard over the mortgage
+  engine, per-client exportable reports. (Phase 2)
+- Bank-policy matrix, crowd-maintained (#25): the bank×area LTV dataset advisors
+  consume and update — the data flywheel. (Phase 3)
+- Qualified-lead feed (#26): opt-in, financing-scored buyer leads. (Phase 3)
+
 ### §4a Premium tier (Google sign-in)
 
 Principle: **the grounded answer is always free** — signing in never changes what
@@ -133,6 +149,10 @@ users get higher quotas plus:
 - **Brokers premium**: comps-report PDF export with the broker's own
   name/logo; standing client-requirement alerts (#18); 10× report quota; API key
   self-service (trial tier of #20, Phase 3).
+- **Yazamim premium**: saved screener filters + new-opportunity alerts; portfolio
+  tracking (#23); equity-radar lead exports.
+- **Advisors premium**: the client workbench itself (inherently account-bound);
+  matrix update rights (#25); lead-feed subscription (#26).
 - Email delivery (alerts/digests) via a transactional provider (Resend or plain
   SMTP), Phase 2 — the contact-form "no email backend" note stands for Phase 1.
 - A minimal **profile page**: shows stored data, manages saved items and alert
@@ -361,6 +381,48 @@ in Phase 1):
   QuerySpecs) runs against the live model manually before releases that touch
   prompts/models; results are committed alongside the set so drift is visible in
   git history.
+
+### Repository layout
+
+```
+├── CLAUDE.md · PRODUCT_IDEAS.md · madlan_tech_lead_challenge.md
+├── content/site-copy.md            # authored company-shell copy (he + en masters)
+├── design/                         # UX canvas working files (*.dc.html, canvas.json)
+├── docs/                           # UX_DESIGN.md, ai-work-log.md, decisions
+├── data/
+│   ├── raw/<source-site>/          # as downloaded (nadlan.gov.il, data.gov.il, madlan)
+│   └── clean/<source-site>/        # normalized by pipeline
+├── packages/
+│   ├── shared/src/                 # zod schemas (QuerySpec, Deal, api), deal model,
+│   │                               # mortgage rules, i18n types — imported everywhere
+│   ├── server/
+│   │   ├── src/
+│   │   │   ├── routes/             # REST endpoints (api/, auth/, admin/, contact)
+│   │   │   ├── engine/             # store.ts (in-memory + swap), query, comps, avm, stats
+│   │   │   ├── llm/                # provider.ts (interface), anthropic.ts, openai.ts,
+│   │   │   │                       # mock.ts, prompts/, quota.ts
+│   │   │   ├── grounding/          # QuerySpec validation, context packs, post-checks
+│   │   │   ├── ssg/                # one-pager/company-page generation (runs at build + swap)
+│   │   │   ├── auth/               # Google OIDC, sessions, allowlist
+│   │   │   ├── antiscrape/         # tracking, flagging, fake-data generator
+│   │   │   ├── metrics/            # prom-client registry + route instrumentation
+│   │   │   └── state/              # JSON-on-volume runtime state (atomic writes)
+│   │   └── test/                   # fast-check properties, recorded LLM fixtures, evals/
+│   ├── web/
+│   │   ├── src/
+│   │   │   ├── pages/              # buy/ sell/ brokers/ invest/ advisors/ admin/ company/
+│   │   │   ├── components/         # Radix+Tailwind components (each with .stories.tsx)
+│   │   │   ├── locales/            # he/ en/ ar/ zh/ hi/ es/ fr/
+│   │   │   └── styles/             # tailwind config, tokens
+│   │   └── .storybook/
+│   └── pipeline/src/               # fetch_nadlan_deals.ts, convert_nadlan.ts, analyze.ts,
+│                                   # avm.ts, nadlan_settlements.ts, download_yeshuvim.ts, paths.ts
+├── e2e/                            # Playwright smoke + axe + visual snapshots
+├── ops/                            # docker-compose.yml, Caddyfile, prometheus/{prometheus.yml,
+│                                   # alerts.yml}, deploy scripts
+├── .github/workflows/              # ci.yml (PR gates), deploy.yml (main → droplet)
+└── package.json · tsconfig.base.json · biome.json · playwright.config.ts
+```
 
 ### Repo structure & tooling (decided)
 - **npm workspaces monorepo**: `packages/server` (Fastify, engine, LLM adapter,
