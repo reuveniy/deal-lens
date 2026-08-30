@@ -66,7 +66,7 @@ export function PersonaNav() {
   const { t, i18n } = useTranslation();
   const dir = i18n.dir();
   return (
-    <nav className="flex items-center gap-1">
+    <nav className="flex flex-wrap items-center gap-1">
       {PERSONAS.map((p) => {
         const enabled = p.features.length > 0;
         return (
@@ -124,6 +124,36 @@ export function PersonaNav() {
           </DropdownMenu.Root>
         );
       })}
+    </nav>
+  );
+}
+
+/**
+ * Stacked, always-expanded rendering of the persona nav for the mobile drawer —
+ * touch dropdowns don't belong inside an already-open menu, so each persona is a
+ * labelled group of full-width feature links. `onNavigate` closes the drawer.
+ */
+export function PersonaNavMobile({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <nav className="flex flex-col gap-4" aria-label={t('nav.menu')}>
+      {PERSONAS.map((p) => (
+        <div key={p.key} className="flex flex-col gap-1">
+          <div className="px-1 text-[12px] font-semibold uppercase tracking-wide text-faint">
+            {t(`nav.personas.${p.key}`)}
+          </div>
+          {p.features.map((f) => (
+            <Link
+              key={f.key}
+              to={f.to}
+              onClick={onNavigate}
+              className="block rounded-lg px-3 py-2.5 text-[15px] text-ink hover:bg-primary-tint"
+            >
+              {t(`nav.features.${f.key}`)}
+            </Link>
+          ))}
+        </div>
+      ))}
     </nav>
   );
 }

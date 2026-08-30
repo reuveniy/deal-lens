@@ -12,7 +12,9 @@ export function SellPage() {
         <span className="w-fit rounded-full bg-primary-tint px-3 py-1 text-[12.5px] font-medium text-primary-strong">
           {t('sell.hero.badge')}
         </span>
-        <h1 className="font-display text-4xl font-bold leading-tight">{t('sell.hero.title')}</h1>
+        <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
+          {t('sell.hero.title')}
+        </h1>
         <p className="max-w-2xl text-[17px] leading-relaxed text-muted">
           {t('sell.hero.subtitle')}
         </p>

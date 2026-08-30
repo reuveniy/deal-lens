@@ -21,7 +21,9 @@ export function InvestPage() {
         <span className="w-fit rounded-full bg-primary-tint px-3 py-1 text-[13px] font-semibold text-primary-strong">
           {t('invest.hero.badge')}
         </span>
-        <h1 className="font-display text-4xl font-bold leading-tight">{t('invest.hero.title')}</h1>
+        <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
+          {t('invest.hero.title')}
+        </h1>
         <p className="max-w-2xl text-[17px] leading-relaxed text-muted">
           {t('invest.hero.subtitle')}
         </p>

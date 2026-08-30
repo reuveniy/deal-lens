@@ -269,7 +269,9 @@
       "refinance": "ראדאר מיחזור משכנתא",
       "duel": "דו-קרב עסקאות"
     },
-    "comingSoon": "בקרוב"
+    "comingSoon": "בקרוב",
+    "menu": "תפריט",
+    "closeMenu": "סגירת התפריט"
   },
   "advisors": {
     "landing": {

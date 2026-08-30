@@ -14,7 +14,7 @@ export function BrokersPage() {
         <span className="w-fit rounded-full bg-primary-tint px-3 py-1 text-[12.5px] font-semibold text-primary-strong">
           {t('nav.personas.brokers')}
         </span>
-        <h1 className="font-display text-4xl font-bold leading-tight">
+        <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
           {t('brokers.landing.title')}
         </h1>
         <p className="text-[17px] leading-relaxed text-muted">{t('brokers.landing.subtitle')}</p>

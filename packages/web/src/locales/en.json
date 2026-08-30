@@ -269,7 +269,9 @@
       "refinance": "Refinancing radar",
       "duel": "Deal duel"
     },
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
   },
   "advisors": {
     "landing": {
