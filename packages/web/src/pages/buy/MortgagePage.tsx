@@ -1,6 +1,6 @@
 import type { BuyerType, MortgageInput } from '@deallens/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import { CitySelect } from '../../components/CitySelect';
@@ -11,14 +11,38 @@ import { StatRow, fmtPriceShort } from '../../components/StatRow';
 
 const BUYER_TYPES: BuyerType[] = ['single', 'upgrader', 'investor'];
 
+// Persist the form across the Google-login full-page redirect, so a signed-out
+// "send to bank" returns to the same inputs and reopens the modal.
+const SAVE_KEY = 'dl.mortgage.form';
+const REOPEN_KEY = 'dl.mortgage.reopenSend';
+type Saved = { income: string; cash: string; buyerType: BuyerType; city: string };
+function loadSaved(): Saved | null {
+  try {
+    const raw = sessionStorage.getItem(SAVE_KEY);
+    return raw ? (JSON.parse(raw) as Saved) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function MortgagePage() {
   const { t } = useTranslation();
-  const [income, setIncome] = useState('20000');
-  const [cash, setCash] = useState('500000');
-  const [buyerType, setBuyerType] = useState<BuyerType>('single');
-  const [city, setCity] = useState('');
+  const saved = loadSaved();
+  const [income, setIncome] = useState(saved?.income ?? '20000');
+  const [cash, setCash] = useState(saved?.cash ?? '500000');
+  const [buyerType, setBuyerType] = useState<BuyerType>(saved?.buyerType ?? 'single');
+  const [city, setCity] = useState(saved?.city ?? '');
 
-  const mortgage = useMutation({ mutationFn: (input: MortgageInput) => api.mortgage(input) });
+  const reopenPending = useRef(false);
+  const mortgage = useMutation({
+    mutationFn: (input: MortgageInput) => api.mortgage(input),
+    onSuccess: () => {
+      if (reopenPending.current) {
+        reopenPending.current = false;
+        setSendOpen(true);
+      }
+    },
+  });
   const me = useQuery({ queryKey: ['me'], queryFn: api.me });
   const [sendOpen, setSendOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -34,10 +58,12 @@ export function MortgagePage() {
   // The Google callback returns to this page with ?login=failed on error.
   const loginFailed = new URLSearchParams(window.location.search).get('login') === 'failed';
 
-  // "Send to bank" requires a signed-in user: gate the click behind Google login.
-  const clickSend = () => {
-    if (me.data?.email) setSendOpen(true);
-    else setLoginOpen(true);
+  const persist = () => {
+    try {
+      sessionStorage.setItem(SAVE_KEY, JSON.stringify({ income, cash, buyerType, city }));
+    } catch {
+      // storage unavailable (private mode) — the round-trip just won't restore
+    }
   };
 
   const submit = () => {
@@ -49,6 +75,34 @@ export function MortgagePage() {
       annualRatePct: 5,
       termYears: 25,
     });
+  };
+
+  // Returning from the login redirect: if a send was pending and we're now
+  // signed in, restore is already done via the saved snapshot — recompute and
+  // reopen the modal once the result lands.
+  const returnedSignedIn = me.data?.email != null;
+  useEffect(() => {
+    if (!returnedSignedIn) return;
+    if (sessionStorage.getItem(REOPEN_KEY) !== '1') return;
+    sessionStorage.removeItem(REOPEN_KEY);
+    reopenPending.current = true;
+    submit();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [returnedSignedIn]);
+
+  // "Send to bank" requires a signed-in user: gate the click behind Google login.
+  const clickSend = () => {
+    if (me.data?.email) {
+      setSendOpen(true);
+    } else {
+      persist();
+      try {
+        sessionStorage.setItem(REOPEN_KEY, '1');
+      } catch {
+        /* ignore */
+      }
+      setLoginOpen(true);
+    }
   };
 
   const r = mortgage.data;
