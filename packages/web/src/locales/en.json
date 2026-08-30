@@ -257,14 +257,15 @@
       "reality": "What your budget buys",
       "tutor": "Learn the market",
       "requirements": "Requirement translator",
-      "advisorsHome": "Mortgage advisors",
+      "advisorsHome": "Mortgage advisors — overview",
       "workbench": "Client workbench",
       "sellHome": "Sellers — overview",
       "pricing": "Value & pricing memo",
-      "brokersHome": "Brokers — home",
+      "brokersHome": "Brokers — overview",
       "comps": "Comps report",
       "invest": "Entrepreneurs — overview",
-      "flipScreener": "Flip screener"
+      "flipScreener": "Flip screener",
+      "buyHome": "Buyers — overview"
     },
     "comingSoon": "Coming soon"
   },
@@ -916,6 +917,25 @@
         "title": "Data sources",
         "body": "Data on this site is based on public records of the Israel Tax Authority (via nadlan.gov.il) and data.gov.il datasets. DealLens is not affiliated with these bodies."
       }
+    }
+  },
+  "buyhub": {
+    "badge": "Buyers",
+    "title": "Every tool for a smarter purchase — grounded in real deals",
+    "subtitle": "Pick a tool: ask the market, check a fair price, size a mortgage, and more — every answer links to deals that actually closed.",
+    "cta": "Ask the deals",
+    "ctaNote": "No sign-up · free",
+    "tools": {
+      "ask": "Ask any market question, grounded in real deals",
+      "search": "Search deals with an area heatmap",
+      "mortgage": "What you can afford under Bank of Israel rules",
+      "fairDeal": "Is the asking price fair vs comparables",
+      "negotiation": "A grounded, cited negotiation script",
+      "requirements": "Turn free-text needs into a search + trade-offs",
+      "tutor": "Guess real prices and learn the market",
+      "safeRoom": "What a safe room adds to ₪/sqm",
+      "reality": "What your budget actually buys",
+      "compare": "Two areas head to head"
     }
   }
 }

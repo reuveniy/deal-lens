@@ -10,6 +10,7 @@ import { AdvisorsPage } from './pages/advisors/AdvisorsPage';
 import { WorkbenchPage } from './pages/advisors/WorkbenchPage';
 import { BrokerCompsPage } from './pages/brokers/BrokerCompsPage';
 import { BrokersPage } from './pages/brokers/BrokersPage';
+import { BuyHubPage } from './pages/buy/BuyHubPage';
 import { BuyPage } from './pages/buy/BuyPage';
 import { ComparePage } from './pages/buy/ComparePage';
 import { FairDealPage } from './pages/buy/FairDealPage';
@@ -85,7 +86,8 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/legal/:kind" element={<LegalPage />} />
-          <Route path="/buy" element={<BuyPage />} />
+          <Route path="/buy" element={<BuyHubPage />} />
+          <Route path="/buy/ask" element={<BuyPage />} />
           <Route path="/buy/city/:city" element={<OnePagerPage />} />
           <Route path="/buy/mortgage" element={<MortgagePage />} />
           <Route path="/buy/fair-deal" element={<FairDealPage />} />
