@@ -1,5 +1,11 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { type QueryResult, type QuerySpec, QuerySpecSchema } from '@deallens/shared';
+import {
+  type CompsAttributes,
+  CompsAttributesSchema,
+  type QueryResult,
+  type QuerySpec,
+  QuerySpecSchema,
+} from '@deallens/shared';
 import { llmCostUsd, llmRequests } from '../metrics/index.ts';
 import type { LlmKeyManager } from './keys.ts';
 
@@ -48,8 +54,7 @@ export class LlmSpine {
       'You compile a real-estate question (any language) into a JSON filter for closed-deal data in Israel.',
       'Respond with ONLY a JSON object — no prose, no markdown fences.',
       'Allowed keys (all optional): city, neighborhood, property_type, rooms_min, rooms_max, price_min, price_max, sqm_min, sqm_max, year_built_min, condition, has_safe_room, has_elevator, has_parking, has_balcony, months_back.',
-      "city MUST be one of (translate/normalize the user's wording to the exact string): " +
-        context.cities.join(' | '),
+      `city MUST be one of (translate/normalize the user's wording to the exact string): ${context.cities.join(' | ')}`,
       `property_type must be one of: ${context.propertyTypes.join(' | ')}.`,
       `condition must be one of: ${context.conditions.join(' | ')}.`,
       'Prices are NIS. "X מיליון" = X*1000000. ממ"ד = has_safe_room. Time phrases like "בשנה האחרונה" -> months_back: 12.',
@@ -134,6 +139,78 @@ export class LlmSpine {
         return stripLeadingHeading(text.trim());
       }
       llmRequests.inc({ stage: 'brief', outcome: 'grounding-reject' });
+    }
+    return null;
+  }
+
+  /**
+   * Broker comps compile (#2): a free-text property description (any language)
+   * -> subject attributes (strict JSON, zod-validated, one retry). Point values
+   * (a single rooms / size), not the QuerySpec ranges — comps are ranked by
+   * nearness to the subject, not filtered by a band.
+   */
+  async compileComps(
+    description: string,
+    context: CompileContext,
+  ): Promise<CompsAttributes | null> {
+    const system = [
+      'You extract the attributes of ONE subject property from a real-estate description (any language), for finding comparable closed deals in Israel.',
+      'Respond with ONLY a JSON object — no prose, no markdown fences.',
+      'Allowed keys (all optional): city, neighborhood, property_type, rooms, size_sqm, year_built, condition, has_safe_room, has_elevator, has_parking, has_balcony.',
+      'rooms and size_sqm are single numbers describing THIS property (not ranges). size_sqm is built area in square meters.',
+      `city MUST be one of (translate/normalize the user's wording to the exact string): ${context.cities.join(' | ')}`,
+      `property_type must be one of: ${context.propertyTypes.join(' | ')}.`,
+      `condition must be one of: ${context.conditions.join(' | ')}.`,
+      'ממ"ד = has_safe_room. Omit anything the description does not state. If a city is mentioned but not in the list, omit city.',
+    ].join('\n');
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const user =
+        attempt === 0
+          ? description
+          : `${description}\n\nYour previous answer was invalid JSON for the schema. Reply again with ONLY a valid JSON object.`;
+      const text = await this.call({ system, user, maxTokens: 300 }, 'compile-comps');
+      if (text === null) return null;
+      const parsed = safeJson(text);
+      const spec = CompsAttributesSchema.safeParse(parsed);
+      if (spec.success) {
+        llmRequests.inc({ stage: 'compile-comps', outcome: 'ok' });
+        return spec.data;
+      }
+      llmRequests.inc({ stage: 'compile-comps', outcome: 'invalid-json' });
+    }
+    return null;
+  }
+
+  /**
+   * Broker comps memo (#2): a grounded, cited appraiser-style memo. Every price
+   * / ₪-per-sqm it names must come from the provided context (the subject, the
+   * comp deals and their medians); price-grounding-post-checked, one retry, else
+   * null. Cites each comp by deal_id.
+   */
+  async generateCompsMemo(
+    context: Record<string, unknown>,
+    locale: 'he' | 'en' = 'he',
+  ): Promise<string | null> {
+    const lang = locale === 'en' ? 'English' : 'Hebrew';
+    const system = [
+      `Write ONLY in ${lang}. You are a real-estate appraiser writing a short comparables memo for a broker in Israel.`,
+      'From the DATA (the subject property, the k nearest comparable closed deals, and their median ₪/sqm and price), write:',
+      'one line summarizing the subject and the value indication, then 2-4 bullets that reference specific comparable deals and how they support the estimate.',
+      'Do NOT add a title or heading (no "# ..." line) — start directly with the summary line; the UI supplies the title.',
+      'For prices / ₪-per-sqm use ONLY figures present in DATA (the comp median, a comp deal, or the value estimate). Cite each comparable you mention by its deal_id in parentheses.',
+      'You may freely use percentages, counts and years. Never invent a price. If the comparable set is small, say the estimate is indicative. No legal/financial advice. Be concise.',
+    ].join('\n');
+    const user = `DATA:\n${JSON.stringify(context, null, 1)}`;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const text = await this.call({ system, user, maxTokens: 600 }, 'comps-memo');
+      if (text === null) return null;
+      if (isGroundedPrices(text, context)) {
+        llmRequests.inc({ stage: 'comps-memo', outcome: 'ok' });
+        return stripLeadingHeading(text.trim());
+      }
+      llmRequests.inc({ stage: 'comps-memo', outcome: 'grounding-reject' });
     }
     return null;
   }
