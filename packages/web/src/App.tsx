@@ -15,6 +15,8 @@ import { RequirementsPage } from './pages/buy/RequirementsPage';
 import { SafeRoomPage } from './pages/buy/SafeRoomPage';
 import { SearchPage } from './pages/buy/SearchPage';
 import { TutorPage } from './pages/buy/TutorPage';
+import { FlipScreenerPage } from './pages/invest/FlipScreenerPage';
+import { InvestPage } from './pages/invest/InvestPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -72,6 +74,8 @@ export default function App() {
           <Route path="/buy/requirements" element={<RequirementsPage />} />
           <Route path="/buy/safe-room" element={<SafeRoomPage />} />
           <Route path="/buy/search" element={<SearchPage />} />
+          <Route path="/invest" element={<InvestPage />} />
+          <Route path="/invest/screener" element={<FlipScreenerPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>

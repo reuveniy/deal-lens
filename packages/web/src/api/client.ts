@@ -6,6 +6,8 @@ import type {
   DelegationStatus,
   FairDealInput,
   FairDealResult,
+  FlipScreenerInput,
+  FlipScreenerResult,
   LlmKeyStatus,
   MortgageApplication,
   MortgageInput,
@@ -164,6 +166,11 @@ export const api = {
     }),
   sendToBanks: (app: MortgageApplication) =>
     request<SendResult>('/api/mortgage/send', { method: 'POST', body: JSON.stringify(app) }),
+  screener: (input: FlipScreenerInput) =>
+    request<FlipScreenerResult>(withLocale('/api/invest/screener'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
 };
 
 export { ApiError };
