@@ -265,7 +265,8 @@
       "comps": "Comps report",
       "invest": "Entrepreneurs — overview",
       "flipScreener": "Flip screener",
-      "buyHome": "Buyers — overview"
+      "buyHome": "Buyers — overview",
+      "refinance": "Refinancing radar"
     },
     "comingSoon": "Coming soon"
   },
@@ -938,5 +939,21 @@
       "reality": "What your budget actually buys",
       "compare": "Two areas head to head"
     }
+  },
+  "refinance": {
+    "title": "Refinancing radar",
+    "subtitle": "Deals bought when the Bank of Israel rate was far higher than today — a refinancing opportunity",
+    "city": "City (or nationwide)",
+    "anyCity": "Nationwide",
+    "scan": "Scan",
+    "currentRate": "BoI rate today",
+    "found": "Opportunities",
+    "scanned": "Deals scanned",
+    "rateThen": "Rate at purchase",
+    "perMonth": "/mo",
+    "overTerm": "≈ {{total}} over {{months}} remaining months",
+    "none": "No deals with a rate drop above 2 percentage points.",
+    "unavailable": "Bank of Israel rate data is unavailable right now.",
+    "note": "Estimate only: assumes a 70%-of-price loan, a 25-year term, and a mortgage rate ≈ BoI rate + 1.5%. Actual figures depend on the loan, its track and any early-repayment fees."
   }
 }

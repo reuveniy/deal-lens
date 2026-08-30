@@ -1,4 +1,4 @@
-import { WorkbenchRequestSchema } from '@deallens/shared';
+import { RefinanceInputSchema, WorkbenchRequestSchema } from '@deallens/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
@@ -6,6 +6,7 @@ import { readSession } from '../auth/session.ts';
 import { config } from '../config.ts';
 import { computeWorkbench } from '../engine/advisors.ts';
 import { localeOf, localizeDeal } from '../engine/localize.ts';
+import { refinanceRadar } from '../engine/refinance.ts';
 import type { StoreHolder } from '../engine/store.ts';
 import { JsonState } from '../state/jsonState.ts';
 
@@ -70,5 +71,27 @@ export function registerAdvisorsRoutes(app: FastifyInstance, deps: AdvisorsDeps)
 
     const store = holder.get();
     return localize(computeWorkbench(store, parsed.data), localeFrom(request), store);
+  });
+
+  // Refinancing radar (#27): deals whose Bank-of-Israel rate at purchase is now
+  // > 2pp above today's rate — ranked by estimated saving. Deterministic; no login
+  // needed (no personal data). Localizes each deal for the active locale.
+  app.post('/api/advisors/refinance', async (request, reply) => {
+    const userAgent = request.headers['user-agent'];
+    tracker.track(
+      ScraperTracker.clientId(request.ip, typeof userAgent === 'string' ? userAgent : undefined),
+    );
+    const parsed = RefinanceInputSchema.safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const result = refinanceRadar(store, parsed.data);
+    return {
+      ...result,
+      opportunities: result.opportunities.map((o) => ({
+        ...o,
+        deal: localizeDeal(o.deal, locale, store),
+      })),
+    };
   });
 }

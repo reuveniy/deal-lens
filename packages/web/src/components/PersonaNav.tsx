@@ -56,6 +56,7 @@ const PERSONAS: Persona[] = [
     features: [
       { key: 'advisorsHome', to: '/advisors' },
       { key: 'workbench', to: '/advisors/workbench' },
+      { key: 'refinance', to: '/advisors/refinance' },
     ],
   },
 ];

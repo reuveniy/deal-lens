@@ -10,6 +10,7 @@ import type {
   Overview,
   PricingResult,
   Pulse,
+  RefinanceRadarResult,
   WorkbenchResult,
 } from '@deallens/shared';
 
@@ -440,6 +441,36 @@ export const requirements = {
   ],
   explanation:
     'הדרישה היקרה ביותר היא הממ"ד — ויתור עליה לבדה פותח 244 עסקאות. תקציב של 2.5 מיליון ₪ הוא המגבלה הבאה. פשרה סבירה: לוותר על הממ"ד או להעלות מעט את התקציב.',
+};
+
+export const refinance: RefinanceRadarResult = {
+  input: {},
+  currentRate: 3.5,
+  ratesAvailable: true,
+  scanned: 8500,
+  totalOpportunities: 42,
+  opportunities: [
+    {
+      deal: sampleDeals[0]!,
+      rateAtDeal: 8.4,
+      currentRate: 3.5,
+      rateDropPct: 4.9,
+      estLoan: 2415000,
+      remainingMonths: 96,
+      monthlySaving: 2317,
+      totalSaving: 222432,
+    },
+    {
+      deal: sampleDeals[1]!,
+      rateAtDeal: 4.75,
+      currentRate: 3.5,
+      rateDropPct: 1.25,
+      estLoan: 3227000,
+      remainingMonths: 270,
+      monthlySaving: 0,
+      totalSaving: 0,
+    },
+  ],
 };
 
 export const workbench: WorkbenchResult = {

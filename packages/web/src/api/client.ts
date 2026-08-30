@@ -26,6 +26,8 @@ import type {
   QuerySpec,
   RealityInput,
   RealityResult,
+  RefinanceInput,
+  RefinanceRadarResult,
   RequirementResult,
   SafeRoomPremium,
   ScraperFlag,
@@ -202,6 +204,11 @@ export const api = {
   sendToBanks: (app: MortgageApplication) =>
     request<SendResult>('/api/mortgage/send', { method: 'POST', body: JSON.stringify(app) }),
   advisorClients: () => request<{ clients: WorkbenchClientInput[] }>('/api/advisors/clients'),
+  refinance: (input: RefinanceInput) =>
+    request<RefinanceRadarResult>(withLocale('/api/advisors/refinance'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
   workbench: (clients: WorkbenchClientInput[]) =>
     request<WorkbenchResult>(withLocale('/api/advisors/workbench'), {
       method: 'POST',

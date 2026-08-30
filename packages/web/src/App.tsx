@@ -7,6 +7,7 @@ import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { PersonaNav } from './components/PersonaNav';
 import { AdminPage } from './pages/admin/AdminPage';
 import { AdvisorsPage } from './pages/advisors/AdvisorsPage';
+import { RefinancePage } from './pages/advisors/RefinancePage';
 import { WorkbenchPage } from './pages/advisors/WorkbenchPage';
 import { BrokerCompsPage } from './pages/brokers/BrokerCompsPage';
 import { BrokersPage } from './pages/brokers/BrokersPage';
@@ -100,6 +101,7 @@ export default function App() {
           <Route path="/buy/search" element={<SearchPage />} />
           <Route path="/advisors" element={<AdvisorsPage />} />
           <Route path="/advisors/workbench" element={<WorkbenchPage />} />
+          <Route path="/advisors/refinance" element={<RefinancePage />} />
           <Route path="/sell" element={<SellPage />} />
           <Route path="/sell/pricing" element={<PricingPage />} />
           <Route path="/brokers" element={<BrokersPage />} />

@@ -5,6 +5,7 @@ import {
   DealSchema,
   type MadlanRow,
   type NadlanItem,
+  type RatePoint,
   type School,
   type YeshuvimRow,
   buildSchools,
@@ -42,6 +43,8 @@ export class DealStore {
   readonly schools: readonly School[];
   /** "<city>|<street>" -> geocoded lon/lat for placing deals on the map. */
   readonly geocode: ReadonlyMap<string, { lat: number; lon: number }>;
+  /** Bank-of-Israel policy-rate change-points (ascending), for the refi radar. */
+  readonly boiRates: readonly RatePoint[];
 
   constructor(
     deals: Deal[],
@@ -49,12 +52,14 @@ export class DealStore {
     cityEn: ReadonlyMap<string, string> = new Map(),
     schools: readonly School[] = [],
     geocode: ReadonlyMap<string, { lat: number; lon: number }> = new Map(),
+    boiRates: readonly RatePoint[] = [],
   ) {
     this.deals = deals;
     this.rawById = rawById;
     this.cityEn = cityEn;
     this.schools = schools;
     this.geocode = geocode;
+    this.boiRates = boiRates;
     this.builtAt = new Date().toISOString();
 
     const byCity = new Map<string, Deal[]>();
@@ -213,7 +218,20 @@ export function loadStore(dataDir: string): LoadResult {
     // no geocode cache — deals simply won't resolve to coordinates
   }
 
-  return { store: new DealStore(deals, rawById, cityEn, schools, geocode), files, dropped };
+  // Bank-of-Israel policy-rate change-points (refi radar); absent = feature off.
+  let boiRates: RatePoint[] = [];
+  try {
+    boiRates = JSON.parse(readFileSync(path.join(rawDir, 'boi', 'rates.json'), 'utf8'));
+    files.push(path.join(rawDir, 'boi', 'rates.json'));
+  } catch {
+    // no BoI rate data — the refinancing radar reports it as unavailable
+  }
+
+  return {
+    store: new DealStore(deals, rawById, cityEn, schools, geocode, boiRates),
+    files,
+    dropped,
+  };
 }
 
 /** Holds the live store reference; swap() is the single atomic mutation point. */
