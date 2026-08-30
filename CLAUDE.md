@@ -135,6 +135,10 @@ IDs (#n) reference `PRODUCT_IDEAS.md` §4; "P1" marks Phase 1 flagships.
 - **Data updates**: an admin-triggered (or pipeline-triggered) reload re-parses the
   files into a fresh store and atomically swaps the reference — no restart, no
   partial reads. Derived caches (one-pagers, stat rollups) rebuild on swap.
+- **Mutable runtime state** (scraper flags, LLM key, circuit state, future broker
+  keys): small JSON files on the droplet's persistent volume, written atomically
+  (temp file + rename), loaded at boot — consistent with the no-database rule, and
+  auto-deploys/restarts don't wipe flags or credentials.
 - **Caddy** sidecar (or host process) for TLS + gzip. DNS/domain: TBD (open question).
 
 ### LLM adapter
@@ -310,6 +314,10 @@ in Phase 1):
   RTL⇄LTR flips are free across all 7 locales; design tokens in Tailwind config.
 - **Components**: Radix primitives (headless, a11y- and RTL-aware) styled with our
   Tailwind system; every component ships a Storybook story (rendered RTL + LTR).
+- **Charts**: Recharts, themed with our design tokens; used by one-pagers, trend
+  views, and the /admin dashboards (usage/cost/scraper panels).
+- **Analytics**: none beyond the Prometheus counters (persona/route/locale labels
+  answer usage questions) — no third-party scripts, no consent banner.
 - **Lint/format**: Biome (one tool, one config, one CI step).
 - **UI copy / i18n**: react-i18next with **7 locales** — the 5 most-spoken
   languages worldwide (English, Mandarin Chinese, Hindi, Spanish, French) plus the
@@ -348,6 +356,12 @@ in Phase 1):
   Playwright smoke on every PR; **green main auto-deploys** to the droplet
   (ssh + compose pull/up). Rollback = revert commit (redeploys prior image) or
   `compose up` the previous tag manually.
+- **Extra CI quality gates** (all enforced on PRs):
+  - *a11y*: Playwright+axe on the key pages, run in both RTL and LTR.
+  - *Coverage floor*: 80% line/branch on `packages/server` and `packages/shared`
+    (UI packages exempt — their gates are stories, axe, and visual regression).
+  - *Visual regression*: Playwright screenshot diffs of Storybook stories in
+    RTL + LTR; snapshots committed, updated only via explicit `--update` commits.
 
 ### General
 - React + Storybook for all UI, same-host serving; stories per component.
