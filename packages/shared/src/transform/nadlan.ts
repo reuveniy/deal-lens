@@ -131,6 +131,7 @@ export function expandPrevDeals(items: NadlanItem[]): (NadlanItem & { prev_index
 export function nadlanItemsToDeals(
   items: NadlanItem[],
   settlements: ReadonlyMap<string, string>,
+  rawOut?: Map<string, unknown>,
 ): Deal[] {
   const deals: Deal[] = [];
   for (const row of expandPrevDeals(items)) {
@@ -144,8 +145,15 @@ export function nadlanItemsToDeals(
     const sizeRaw = naIfZero(row.assetArea);
     const sizeSqm = sizeRaw === null ? null : roundHalfEven(sizeRaw);
 
+    const dealId = `N${sid}-${String(rowId).padStart(4, '0')}${prev ? `-P${prev}` : ''}`;
+    if (rawOut) {
+      // the pre-transformation record for THIS row (prev rows carry the prior
+      // sale's date/amount; prevDeals list omitted to keep the payload small)
+      const { prevDeals: _omit, prev_index: _pi, ...original } = row;
+      rawOut.set(dealId, prev ? { ...original, prev_of: rowId } : original);
+    }
     deals.push({
-      deal_id: `N${sid}-${String(rowId).padStart(4, '0')}${prev ? `-P${prev}` : ''}`,
+      deal_id: dealId,
       city: normalizeCity(cityName),
       settlement_code: toNum(sid),
       neighborhood: cleanStr(row.neighborhoodName, true),

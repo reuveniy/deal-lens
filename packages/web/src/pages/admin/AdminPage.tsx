@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError, api } from '../../api/client';
 import { FlagsTable } from '../../components/FlagsTable';
 import { LlmKeyPanel } from '../../components/LlmKeyPanel';
 import { Panel } from '../../components/Panel';
+import { SourcePreview } from '../../components/SourcePreview';
 import { SourceRow } from '../../components/SourceRow';
 import { StatTile } from '../../components/StatTile';
 
@@ -11,6 +13,7 @@ export function AdminPage() {
   const { t } = useTranslation();
   const qc = useQueryClient();
 
+  const [openSource, setOpenSource] = useState<string | null>(null);
   const me = useQuery({ queryKey: ['me'], queryFn: api.me });
   const overview = useQuery({
     queryKey: ['admin', 'overview'],
@@ -108,12 +111,18 @@ export function AdminPage() {
         <Panel title={t('admin.sources.title')} hint={t('admin.sources.hint')}>
           <div className="flex flex-col gap-2">
             {o.sources.map((s) => (
-              <SourceRow
-                key={s.id}
-                source={s}
-                busy={recompute.state === 'running'}
-                onUpdate={(id) => updateSource.mutate(id)}
-              />
+              <div key={s.id} className="flex flex-col gap-2">
+                <SourceRow
+                  source={s}
+                  busy={recompute.state === 'running'}
+                  open={openSource === s.id}
+                  onUpdate={(id) => updateSource.mutate(id)}
+                  onToggle={(id) => setOpenSource(openSource === id ? null : id)}
+                />
+                {openSource === s.id ? (
+                  <SourcePreview sourceId={s.id} fetchPreview={api.sourcePreview} />
+                ) : null}
+              </div>
             ))}
             <div
               className={`text-[11.5px] ${recompute.state === 'failed' ? 'text-danger' : 'text-primary-strong'}`}

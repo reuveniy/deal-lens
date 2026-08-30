@@ -82,11 +82,13 @@ export type MadlanRow = Record<string, string | undefined>;
 export function madlanRowsToDeals(
   rows: MadlanRow[],
   cityToCode?: ReadonlyMap<string, number>,
+  rawOut?: Map<string, unknown>,
 ): Deal[] {
   const cleaned: Deal[] = [];
   for (const r of rows) {
     const dealId = (r.deal_id ?? '').trim();
     if (!dealId) continue;
+    if (rawOut && !rawOut.has(dealId)) rawOut.set(dealId, r);
     const priceNis = cleanPrice(r.price_nis);
     const sizeSqm = naIfZero(r.size_sqm);
     const city = normalizeCity(strField(r.city));

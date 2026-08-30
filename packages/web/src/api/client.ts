@@ -26,6 +26,10 @@ export const api = {
   overview: () => request<Overview>('/api/admin/overview'),
   updateSource: (id: string) =>
     request<{ started: boolean }>(`/api/admin/sources/${id}/update`, { method: 'POST' }),
+  sourcePreview: (id: string) =>
+    request<import('../components/SourcePreview').SourcePreviewData>(
+      `/api/admin/sources/${id}/preview?limit=50`,
+    ),
   llmKey: () => request<LlmKeyStatus>('/api/admin/llm-key'),
   rotateLlmKey: (provider: string, apiKey: string, workspaceId?: string) =>
     request<LlmKeyStatus>('/api/admin/llm-key', {

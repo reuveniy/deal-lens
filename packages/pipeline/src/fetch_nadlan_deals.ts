@@ -184,56 +184,6 @@ function decode(text: string): DealResponse | null {
   return null;
 }
 
-// ---- CSV -----------------------------------------------------------------
-// prevIndex: 0 = the listed deal; 1.. = the asset's prior deals (עסקאות קודמות),
-// which the API nests under prevDeals with only a date and amount — the physical
-// asset fields are inherited from the parent row (same row_id).
-const CSV_COLS = [
-  'row_id',
-  'prevIndex',
-  'address',
-  'dealDate',
-  'dealAmount',
-  'assetArea',
-  'priceSM',
-  'roomNum',
-  'floor',
-  'yearBuilt',
-  'buildingFloors',
-  'dealNature',
-  'parcelNum',
-  'neighborhoodName',
-  'settlmentID',
-  'streetCode',
-  'hokHamecher',
-];
-function flattenPrevDeals(items: Deal[]): Deal[] {
-  const rows: Deal[] = [];
-  for (const it of items) {
-    rows.push({ ...it, prevIndex: 0 });
-    (Array.isArray(it.prevDeals) ? it.prevDeals : []).forEach((p, i) => {
-      rows.push({
-        ...it,
-        dealDate: p.dealDate,
-        dealAmount: p.dealAmount,
-        priceSM: null,
-        prevIndex: i + 1,
-      });
-    });
-  }
-  return rows;
-}
-function toCsv(items: Deal[]): string {
-  const esc = (v: unknown): string => {
-    if (v == null) return '';
-    const s = String(v);
-    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-  };
-  const lines = [CSV_COLS.join(',')];
-  for (const it of items) lines.push(CSV_COLS.map((c) => esc(it[c])).join(','));
-  return '\uFEFF' + lines.join('\n'); // BOM so Excel reads Hebrew correctly
-}
-
 async function main(): Promise<void> {
   // Resolve a settlement id: --name uses the official list, else the positional
   // argument, else the most populous settlement not yet downloaded.
@@ -635,11 +585,9 @@ async function main(): Promise<void> {
     items,
   };
   fs.writeFileSync(path.resolve(`${OUT}.json`), JSON.stringify(result, null, 2));
-  const csvRows = flattenPrevDeals(items);
-  fs.writeFileSync(path.resolve(`${OUT}.csv`), toCsv(csvRows));
-  console.error(
-    `Saved ${items.length}/${totalRows} deals (+${csvRows.length - items.length} prior asset deals) -> ${OUT}.json and ${OUT}.csv`,
-  );
+  // Only the original API capture is persisted (repo rule: raw data on disk,
+  // every transformation in memory).
+  console.error(`Saved ${items.length}/${totalRows} deals -> ${OUT}.json`);
   await browser.close();
   if (closeProxy) await closeProxy();
 }

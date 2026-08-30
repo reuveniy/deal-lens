@@ -32,9 +32,12 @@ export class DealStore {
   readonly byCity: ReadonlyMap<string, readonly Deal[]>;
   readonly rollups: readonly AreaRollup[];
   readonly builtAt: string;
+  /** deal_id -> the pre-transformation source record (for admin previews). */
+  readonly rawById: ReadonlyMap<string, unknown>;
 
-  constructor(deals: Deal[]) {
+  constructor(deals: Deal[], rawById: ReadonlyMap<string, unknown> = new Map()) {
     this.deals = deals;
+    this.rawById = rawById;
     this.builtAt = new Date().toISOString();
 
     const byCity = new Map<string, Deal[]>();
@@ -121,6 +124,7 @@ export function loadStore(dataDir: string): LoadResult {
   }
 
   const all: Deal[] = [];
+  const rawById = new Map<string, unknown>();
   let dropped = 0;
 
   // nadlan captures
@@ -138,7 +142,7 @@ export function loadStore(dataDir: string): LoadResult {
     try {
       const items =
         (JSON.parse(readFileSync(file, 'utf8')) as { items?: NadlanItem[] }).items ?? [];
-      all.push(...nadlanItemsToDeals(items, idToName));
+      all.push(...nadlanItemsToDeals(items, idToName, rawById));
       files.push(file);
     } catch {
       dropped++;
@@ -148,7 +152,7 @@ export function loadStore(dataDir: string): LoadResult {
   // madlan sample
   const madlanFile = path.join(rawDir, 'madlan', 'madlan_deals_sample.csv');
   try {
-    all.push(...madlanRowsToDeals(parseCsvFile<MadlanRow>(madlanFile), cityToCode));
+    all.push(...madlanRowsToDeals(parseCsvFile<MadlanRow>(madlanFile), cityToCode, rawById));
     files.push(madlanFile);
   } catch {
     // sample absent — nadlan data alone still serves
@@ -166,7 +170,7 @@ export function loadStore(dataDir: string): LoadResult {
     seen.add(result.data.deal_id);
     deals.push(result.data);
   }
-  return { store: new DealStore(deals), files, dropped };
+  return { store: new DealStore(deals, rawById), files, dropped };
 }
 
 /** Holds the live store reference; swap() is the single atomic mutation point. */

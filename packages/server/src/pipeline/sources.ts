@@ -93,3 +93,112 @@ export function listSources(): SourceInfo[] {
     },
   ];
 }
+
+// ---- source preview (admin): cleaned rows + their pre-transformation records --
+
+import type { SourceId } from '@deallens/shared';
+import { type YeshuvimRow, normalizeCity, settlementLookups } from '@deallens/shared';
+import Papa from 'papaparse';
+import type { DealStore } from '../engine/store.ts';
+
+export interface SourcePreview {
+  source: SourceId;
+  total: number;
+  columns: string[];
+  rows: { clean: Record<string, unknown>; raw: unknown }[];
+}
+
+const DEAL_COLUMNS = [
+  'deal_id',
+  'city',
+  'neighborhood',
+  'street',
+  'property_type',
+  'rooms',
+  'size_sqm',
+  'floor',
+  'total_floors',
+  'year_built',
+  'condition',
+  'deal_date',
+  'price_nis',
+  'price_per_sqm_calc',
+  'source',
+];
+
+function parseCsv(file: string): Record<string, string>[] {
+  const text = readFileSync(file, 'utf8');
+  const stripped = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  return Papa.parse<Record<string, string>>(stripped, { header: true, skipEmptyLines: true }).data;
+}
+
+export function buildSourcePreview(id: SourceId, store: DealStore, limit: number): SourcePreview {
+  const rawDir = path.join(config.dataDir, 'raw');
+
+  if (id === 'deals' || id === 'madlan') {
+    const wanted = store.deals.filter((d) =>
+      id === 'deals' ? d.deal_id.startsWith('N') : !d.deal_id.startsWith('N'),
+    );
+    return {
+      source: id,
+      total: wanted.length,
+      columns: DEAL_COLUMNS,
+      rows: wanted.slice(0, limit).map((d) => ({
+        clean: Object.fromEntries(DEAL_COLUMNS.map((c) => [c, (d as Record<string, unknown>)[c]])),
+        raw: store.rawById.get(d.deal_id) ?? null,
+      })),
+    };
+  }
+
+  if (id === 'settlements') {
+    let entries: Record<string, unknown>[] = [];
+    try {
+      entries = JSON.parse(
+        readFileSync(path.join(rawDir, 'data.gov.il', 'settlements.json'), 'utf8'),
+      ) as Record<string, unknown>[];
+    } catch {
+      // no cache yet
+    }
+    return {
+      source: id,
+      total: entries.length,
+      columns: ['code', 'name', 'normalized_city', 'district', 'population'],
+      rows: entries.slice(0, limit).map((e) => ({
+        clean: {
+          code: e.code,
+          name: String(e.name ?? '').trim(),
+          normalized_city: normalizeCity(String(e.name ?? '')),
+          district: String(e.district ?? '').trim() || null,
+          population: e.population ?? null,
+        },
+        raw: e,
+      })),
+    };
+  }
+
+  // population — the yeshuvim datastore export
+  let rows: YeshuvimRow[] = [];
+  try {
+    rows = parseCsv(path.join(rawDir, 'data.gov.il', 'yeshuvim.csv'));
+  } catch {
+    // not downloaded yet
+  }
+  return {
+    source: id,
+    total: rows.length,
+    columns: ['settlement_code', 'name', 'normalized_city', 'population'],
+    rows: rows.slice(0, limit).map((r) => {
+      const name = (r['שם_ישוב'] ?? '').trim();
+      const normalized = normalizeCity(name);
+      return {
+        clean: {
+          settlement_code: (r['סמל_ישוב'] ?? '').trim(),
+          name,
+          normalized_city: normalized,
+          population: (r['סהכ'] ?? '').trim() || null,
+        },
+        raw: r,
+      };
+    }),
+  };
+}

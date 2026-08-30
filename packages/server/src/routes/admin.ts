@@ -6,7 +6,7 @@ import type { StoreHolder } from '../engine/store.ts';
 import type { LlmKeyManager } from '../llm/keys.ts';
 import { registry } from '../metrics/index.ts';
 import type { Recomputer } from '../pipeline/recompute.ts';
-import { listSources } from '../pipeline/sources.ts';
+import { buildSourcePreview, listSources } from '../pipeline/sources.ts';
 
 export interface AdminDeps {
   holder: StoreHolder;
@@ -63,6 +63,14 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
     const { started } = recomputer.trigger(parsed.data);
     if (!started) return reply.code(409).send({ error: 'recompute_already_running' });
     return { started: true, recompute: recomputer.getStatus() };
+  });
+
+  app.get('/api/admin/sources/:id/preview', async (request, reply) => {
+    const parsed = SourceIdSchema.safeParse((request.params as { id: string }).id);
+    if (!parsed.success) return reply.code(400).send({ error: 'unknown_source' });
+    const limitRaw = Number((request.query as { limit?: string }).limit ?? 50);
+    const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 200) : 50;
+    return buildSourcePreview(parsed.data, holder.get(), limit);
   });
 
   app.get('/api/admin/llm-key', async () => keys.status());

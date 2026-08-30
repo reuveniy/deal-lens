@@ -4,10 +4,12 @@ import { useTranslation } from 'react-i18next';
 interface SourceRowProps {
   source: SourceInfo;
   busy: boolean;
+  open?: boolean;
   onUpdate: (id: string) => void;
+  onToggle?: (id: string) => void;
 }
 
-export function SourceRow({ source, busy, onUpdate }: SourceRowProps) {
+export function SourceRow({ source, busy, open = false, onUpdate, onToggle }: SourceRowProps) {
   const { t } = useTranslation();
   const fetched = source.fetchedAt
     ? new Intl.DateTimeFormat('he-IL', { day: '2-digit', month: '2-digit' }).format(
@@ -15,14 +17,18 @@ export function SourceRow({ source, busy, onUpdate }: SourceRowProps) {
       )
     : '—';
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-line-soft px-3 py-2.5">
-      <div className="grow">
+    <div
+      className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 ${
+        open ? 'border-primary bg-primary-tint/30' : 'border-line-soft'
+      }`}
+    >
+      <button type="button" onClick={() => onToggle?.(source.id)} className="grow text-start">
         <div className="text-[13px] font-semibold">{source.label}</div>
         <div className="text-[11px] text-faint">
           {source.rows.toLocaleString('he-IL')} {t('admin.sources.rows')} · {source.files}{' '}
           {t('admin.sources.files')} · {fetched}
         </div>
-      </div>
+      </button>
       {source.updatable ? (
         <button
           type="button"
