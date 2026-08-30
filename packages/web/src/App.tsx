@@ -5,10 +5,12 @@ import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { PersonaNav } from './components/PersonaNav';
 import { AdminPage } from './pages/admin/AdminPage';
 import { BuyPage } from './pages/buy/BuyPage';
+import { ComparePage } from './pages/buy/ComparePage';
 import { FairDealPage } from './pages/buy/FairDealPage';
 import { MortgagePage } from './pages/buy/MortgagePage';
 import { NegotiationPage } from './pages/buy/NegotiationPage';
 import { OnePagerPage } from './pages/buy/OnePagerPage';
+import { RealityPage } from './pages/buy/RealityPage';
 import { SafeRoomPage } from './pages/buy/SafeRoomPage';
 import { SearchPage } from './pages/buy/SearchPage';
 
@@ -62,6 +64,8 @@ export default function App() {
           <Route path="/buy/mortgage" element={<MortgagePage />} />
           <Route path="/buy/fair-deal" element={<FairDealPage />} />
           <Route path="/buy/negotiation" element={<NegotiationPage />} />
+          <Route path="/buy/compare" element={<ComparePage />} />
+          <Route path="/buy/reality" element={<RealityPage />} />
           <Route path="/buy/safe-room" element={<SafeRoomPage />} />
           <Route path="/buy/search" element={<SearchPage />} />
           <Route path="/admin" element={<AdminPage />} />

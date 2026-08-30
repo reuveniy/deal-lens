@@ -1,6 +1,8 @@
 import type {
   AskResponse,
   Bank,
+  ComparisonInput,
+  ComparisonResult,
   DelegationStatus,
   FairDealInput,
   FairDealResult,
@@ -14,6 +16,8 @@ import type {
   Overview,
   QueryResult,
   QuerySpec,
+  RealityInput,
+  RealityResult,
   SafeRoomPremium,
   ScraperFlag,
   SendResult,
@@ -116,6 +120,16 @@ export const api = {
     fd.append('file', file);
     return request<{ uploaded: number }>('/api/mortgage/documents', { method: 'POST', body: fd });
   },
+  compare: (input: ComparisonInput) =>
+    request<ComparisonResult>(withLocale('/api/compare'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  reality: (input: RealityInput) =>
+    request<RealityResult>(withLocale('/api/reality'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
   sendToBanks: (app: MortgageApplication) =>
     request<SendResult>('/api/mortgage/send', { method: 'POST', body: JSON.stringify(app) }),
 };

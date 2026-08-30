@@ -272,3 +272,37 @@ export const sampleDealsEn: Deal[] = sampleDeals.map((d, i) => ({
   property_type: 'Apartment',
   source: 'Tax Authority',
 }));
+
+export const comparison = {
+  a: {
+    label: 'תל אביב-יפו',
+    deals: 1490,
+    medianPrice: 3744500,
+    medianPpsqm: 47900,
+    medianRooms: 3,
+    medianSize: 88,
+    enoughData: true,
+  },
+  b: {
+    label: 'חולון',
+    deals: 320,
+    medianPrice: 2100000,
+    medianPpsqm: 30900,
+    medianRooms: 3.5,
+    medianSize: 78,
+    enoughData: true,
+  },
+  verdict: 'חולון זולה משמעותית: **30,900 ₪/מ"ר** מול **47,900 ₪/מ"ר** בתל אביב — פער של כ-35%.',
+};
+export const reality = {
+  budget: 2000000,
+  affordable: 210,
+  medianSize: 72,
+  medianPpsqm: 27500,
+  enoughData: true,
+  byRooms: [
+    { rooms: 2, deals: 90, medianSize: 58 },
+    { rooms: 3, deals: 88, medianSize: 74 },
+    { rooms: 4, deals: 32, medianSize: 96 },
+  ],
+};

@@ -227,7 +227,9 @@
       "fairDeal": "Fair-deal check",
       "safeRoom": "Safe-room premium",
       "search": "Browse deals",
-      "negotiation": "Negotiation brief"
+      "negotiation": "Negotiation brief",
+      "compare": "Compare areas",
+      "reality": "What your budget buys"
     },
     "comingSoon": "Coming soon"
   },
@@ -306,5 +308,35 @@
     "sentOk": "Requests sent to the selected banks.",
     "sentPartial": "Some requests failed — see details.",
     "close": "Close"
+  },
+  "compare": {
+    "title": "Compare areas",
+    "subtitle": "Two cities head to head — what is cheaper and by how much",
+    "cityA": "City A",
+    "cityB": "City B",
+    "compare": "Compare",
+    "deals": "Deals",
+    "medianPrice": "Median price",
+    "medianPpsqm": "Median ₪/sqm",
+    "medianRooms": "Median rooms",
+    "medianSize": "Median size",
+    "verdict": "Analysis",
+    "notEnough": "Not enough data in one area to compare."
+  },
+  "reality": {
+    "title": "What your budget buys",
+    "subtitle": "Enter a budget and see what actually closed in range",
+    "budget": "Budget (₪)",
+    "city": "City (optional)",
+    "anyCity": "Any city",
+    "check": "Check",
+    "affordable": "Deals in budget",
+    "medianSize": "Median size",
+    "medianPpsqm": "Median ₪/sqm",
+    "byRooms": "By rooms",
+    "rooms": "Rooms",
+    "deals": "Deals",
+    "size": "Median size",
+    "notEnough": "Not enough deals in this budget to answer responsibly."
   }
 }
