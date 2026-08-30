@@ -1,10 +1,11 @@
 import type { AskResponse } from '@deallens/shared';
-import { QuerySpecSchema } from '@deallens/shared';
+import { FairDealInputSchema, MortgageInputSchema, QuerySpecSchema } from '@deallens/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { poisonResult } from '../antiscrape/poison.ts';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
+import { computeFairDeal, computeMortgage, computeSafeRoomPremium } from '../engine/buyer.ts';
 import { clientIp, geolocate } from '../engine/geo.ts';
-import { localeOf, localizeResult } from '../engine/localize.ts';
+import { localeOf, localizeDeal, localizeResult } from '../engine/localize.ts';
 import { buildOnePager } from '../engine/onepager.ts';
 import { executeQuery } from '../engine/query.ts';
 import type { StoreHolder } from '../engine/store.ts';
@@ -124,6 +125,38 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     const onePager = buildOnePager(holder.get(), city, localeFrom(request));
     if (!onePager) return reply.code(404).send({ error: 'unknown_city' });
     return onePager;
+  });
+
+  // Mortgage advisor (§5): income + cash -> affordable budget + matching deals.
+  app.post('/api/mortgage', async (request, reply) => {
+    guard(request);
+    const parsed = MortgageInputSchema.safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const result = computeMortgage(store, parsed.data);
+    return {
+      ...result,
+      sampleDeals: result.sampleDeals.map((d) => localizeDeal(d, locale, store)),
+    };
+  });
+
+  // Fair-deal score (#11): asking price vs comparable closed deals.
+  app.post('/api/fairdeal', async (request, reply) => {
+    guard(request);
+    const parsed = FairDealInputSchema.safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const result = computeFairDeal(store, parsed.data);
+    return { ...result, compSample: result.compSample.map((d) => localizeDeal(d, locale, store)) };
+  });
+
+  // Safe-room (ממ"ד) premium explorer (#14).
+  app.get('/api/safe-room-premium', async (request) => {
+    guard(request);
+    const cityParam = (request.query as { city?: string }).city;
+    return computeSafeRoomPremium(holder.get(), cityParam || undefined);
   });
 }
 

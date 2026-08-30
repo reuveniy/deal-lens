@@ -133,7 +133,9 @@
     "nearbyTitle": "Deals in your area",
     "nearbyDetected": "Detected {{city}} from your network location",
     "nearbyFallback": "Showing deals in {{city}}",
-    "viewOnePager": "Full neighborhood page for {{city}} ←"
+    "viewOnePager": "Full neighborhood page for {{city}} ←",
+    "navMortgage": "Mortgage advisor",
+    "navFairDeal": "Fair-deal check"
   },
   "onepager": {
     "title": "{{city}} — market overview",
@@ -152,5 +154,48 @@
     "label": "Language",
     "he": "עברית",
     "en": "English"
+  },
+  "mortgage": {
+    "title": "Mortgage advisor",
+    "subtitle": "What you can actually afford, under Bank of Israel rules",
+    "income": "Net monthly income (₪)",
+    "cash": "Cash on hand (₪)",
+    "buyerType": "Buyer type",
+    "single": "First / only home (75%)",
+    "upgrader": "Upgrading home (70%)",
+    "investor": "Investment (50%)",
+    "city": "City (optional)",
+    "anyCity": "Any city",
+    "compute": "Calculate",
+    "budget": "Your budget",
+    "binding": "Binding constraint",
+    "bindingIncome": "Income",
+    "bindingEquity": "Equity",
+    "maxPayment": "Max monthly payment (40%)",
+    "maxLoan": "Max loan by income",
+    "matching": "{{count}} deals within budget",
+    "note": "Estimate under Bank of Israel LTV (75/70/50), a 40% payment-to-income cap and ~3.5% purchase costs. Not financial advice."
+  },
+  "fairdeal": {
+    "title": "Fair-deal check",
+    "subtitle": "Is the asking price fair versus what actually closed?",
+    "city": "City",
+    "neighborhood": "Neighborhood (optional)",
+    "rooms": "Rooms (optional)",
+    "size": "Size (sqm)",
+    "asking": "Asking price (₪)",
+    "check": "Check",
+    "askingPpsqm": "Asking ₪/sqm",
+    "compMedian": "Comparable median ₪/sqm",
+    "delta": "vs comparables",
+    "comps": "Based on {{count}} comparable deals",
+    "verdict": {
+      "well_below": "Well below market",
+      "below": "Below market",
+      "fair": "Fair price",
+      "above": "Above market",
+      "well_above": "Well above market",
+      "not_enough_data": "Not enough comparable deals to judge (need 5+)"
+    }
   }
 }

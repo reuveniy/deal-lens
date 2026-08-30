@@ -1,4 +1,12 @@
-import type { AskResponse, Deal, Nearby, OnePager, Overview } from '@deallens/shared';
+import type {
+  AskResponse,
+  Deal,
+  FairDealResult,
+  MortgageResult,
+  Nearby,
+  OnePager,
+  Overview,
+} from '@deallens/shared';
 
 export const sampleDeals: Deal[] = [
   {
@@ -204,3 +212,25 @@ export function mockFetch(routes: Record<string, unknown>): () => void {
     window.fetch = original;
   };
 }
+
+export const mortgage: MortgageResult = {
+  maxMonthlyPayment: 8000,
+  maxLoanByIncome: 1368000,
+  ltvCeiling: 0.75,
+  budgetByIncome: 1851000,
+  budgetByEquity: 1932000,
+  budget: 1851000,
+  binding: 'income',
+  purchaseCosts: 16900,
+  matchingDeals: 58,
+  sampleDeals,
+};
+
+export const fairDeal: FairDealResult = {
+  verdict: 'above',
+  askingPpsqm: 50000,
+  compMedianPpsqm: 47900,
+  deltaPct: 4.4,
+  comps: 34,
+  compSample: sampleDeals,
+};

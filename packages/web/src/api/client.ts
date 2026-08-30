@@ -1,9 +1,14 @@
 import type {
   AskResponse,
+  FairDealInput,
+  FairDealResult,
   LlmKeyStatus,
+  MortgageInput,
+  MortgageResult,
   Nearby,
   OnePager,
   Overview,
+  SafeRoomPremium,
   ScraperFlag,
 } from '@deallens/shared';
 import i18n from '../i18n';
@@ -40,6 +45,20 @@ export const api = {
   nearby: () => request<Nearby>(withLocale('/api/nearby')),
   onePager: (city: string) =>
     request<OnePager>(withLocale(`/api/onepager/${encodeURIComponent(city)}`)),
+  mortgage: (input: MortgageInput) =>
+    request<MortgageResult>(withLocale('/api/mortgage'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  fairDeal: (input: FairDealInput) =>
+    request<FairDealResult>(withLocale('/api/fairdeal'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  safeRoomPremium: (city?: string) =>
+    request<SafeRoomPremium>(
+      withLocale(`/api/safe-room-premium${city ? `?city=${encodeURIComponent(city)}` : ''}`),
+    ),
   me: () => request<{ email: string | null; isAdmin: boolean }>('/api/auth/me'),
   devLogin: () => request<{ email: string }>('/api/auth/dev-login', { method: 'POST', body: '{}' }),
   overview: () => request<Overview>('/api/admin/overview'),

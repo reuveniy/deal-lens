@@ -1,0 +1,149 @@
+import {
+  type Deal,
+  type FairDealInput,
+  type FairDealResult,
+  type FairDealVerdict,
+  LTV_CEILING,
+  MIN_SAMPLE,
+  type MortgageInput,
+  type MortgageResult,
+  PTI_CEILING,
+  type SafeRoomPremium,
+  isPriceable,
+} from '@deallens/shared';
+import { executeQuery } from './query.ts';
+import { median } from './stats.ts';
+import type { DealStore } from './store.ts';
+
+// Israeli purchase costs off the top of cash: purchase tax varies; a flat ~3.5%
+// (lawyer ~1.5% + agent ~2%) is a reasonable single-home approximation here.
+const PURCHASE_COST_RATE = 0.035;
+
+/** Max loan an income supports at a monthly payment, rate and term (annuity). */
+export function maxLoanFromPayment(
+  monthlyPayment: number,
+  annualRatePct: number,
+  termYears: number,
+): number {
+  const r = annualRatePct / 100 / 12;
+  const n = termYears * 12;
+  if (r === 0) return monthlyPayment * n;
+  return monthlyPayment * ((1 - (1 + r) ** -n) / r);
+}
+
+export function computeMortgage(store: DealStore, input: MortgageInput): MortgageResult {
+  const ltv = LTV_CEILING[input.buyerType];
+  const maxMonthlyPayment = Math.round(input.netMonthlyIncome * PTI_CEILING);
+  const maxLoanByIncome = Math.round(
+    maxLoanFromPayment(maxMonthlyPayment, input.annualRatePct, input.termYears),
+  );
+
+  // Income path: usable cash (after purchase costs) is the equity; the home is
+  // loan(income) + that equity, but the loan can't exceed ltv of the home.
+  // Solve budget where loan = min(maxLoanByIncome, ltv*budget) and
+  // budget = loan + equity. If income binds: budget = maxLoanByIncome + equity.
+  const usableCash = input.cashOnHand / (1 + PURCHASE_COST_RATE);
+  const budgetByIncome = maxLoanByIncome + usableCash;
+  // Equity path: equity must cover (1-ltv) of the home → budget = cash/(1-ltv),
+  // net of purchase costs.
+  const budgetByEquity = usableCash / (1 - ltv);
+
+  const budget = Math.floor(Math.min(budgetByIncome, budgetByEquity));
+  const binding = budgetByIncome <= budgetByEquity ? 'income' : 'equity';
+  const purchaseCosts = Math.round(usableCash * PURCHASE_COST_RATE);
+
+  const result = executeQuery(store, {
+    ...(input.city ? { city: input.city } : {}),
+    price_max: budget,
+  });
+
+  return {
+    maxMonthlyPayment,
+    maxLoanByIncome,
+    ltvCeiling: ltv,
+    budgetByIncome: Math.floor(budgetByIncome),
+    budgetByEquity: Math.floor(budgetByEquity),
+    budget,
+    binding,
+    purchaseCosts,
+    matchingDeals: result.totalMatches,
+    sampleDeals: result.deals.slice(0, 10),
+  };
+}
+
+// ---- Fair-deal score ----------------------------------------------------------
+
+function ppsqmOf(d: Deal): number {
+  return d.price_per_sqm_calc ?? (d.price_nis as number) / (d.size_sqm as number);
+}
+
+export function computeFairDeal(store: DealStore, input: FairDealInput): FairDealResult {
+  const askingPpsqm = Math.round(input.askingPrice / input.size_sqm);
+  const comps = store.deals.filter(
+    (d) =>
+      d.city === input.city &&
+      (input.neighborhood === undefined || d.neighborhood === input.neighborhood) &&
+      (input.rooms === undefined || d.rooms === input.rooms) &&
+      isPriceable(d),
+  );
+  const compMedianPpsqm = median(comps.map(ppsqmOf));
+  const enough = comps.length >= MIN_SAMPLE && compMedianPpsqm !== null;
+
+  let verdict: FairDealVerdict = 'not_enough_data';
+  let deltaPct: number | null = null;
+  if (enough && compMedianPpsqm !== null) {
+    deltaPct = ((askingPpsqm - compMedianPpsqm) / compMedianPpsqm) * 100;
+    verdict =
+      deltaPct <= -15
+        ? 'well_below'
+        : deltaPct <= -5
+          ? 'below'
+          : deltaPct < 5
+            ? 'fair'
+            : deltaPct < 15
+              ? 'above'
+              : 'well_above';
+  }
+
+  const compSample = [...comps]
+    .sort((a, b) => (b.deal_date ?? '').localeCompare(a.deal_date ?? ''))
+    .slice(0, 10);
+
+  return {
+    verdict,
+    askingPpsqm,
+    compMedianPpsqm,
+    deltaPct: deltaPct === null ? null : Math.round(deltaPct * 10) / 10,
+    comps: comps.length,
+    compSample,
+  };
+}
+
+// ---- Safe-room premium --------------------------------------------------------
+
+export function computeSafeRoomPremium(
+  store: DealStore,
+  city: string | undefined,
+): SafeRoomPremium {
+  const pool = store.deals.filter(
+    (d) => (city === undefined || d.city === city) && isPriceable(d) && d.has_safe_room !== null,
+  );
+  const withSafe = pool.filter((d) => d.has_safe_room === true).map(ppsqmOf);
+  const withoutSafe = pool.filter((d) => d.has_safe_room === false).map(ppsqmOf);
+  const medWith = median(withSafe);
+  const medWithout = median(withoutSafe);
+  const enough = withSafe.length >= MIN_SAMPLE && withoutSafe.length >= MIN_SAMPLE;
+  const premiumPct =
+    enough && medWith !== null && medWithout !== null && medWithout !== 0
+      ? Math.round((medWith / medWithout - 1) * 1000) / 10
+      : null;
+  return {
+    city: city ?? null,
+    withCount: withSafe.length,
+    withoutCount: withoutSafe.length,
+    medianPpsqmWith: medWith,
+    medianPpsqmWithout: medWithout,
+    premiumPct,
+    enoughData: enough,
+  };
+}

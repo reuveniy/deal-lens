@@ -4,6 +4,8 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { AdminPage } from './pages/admin/AdminPage';
 import { BuyPage } from './pages/buy/BuyPage';
+import { FairDealPage } from './pages/buy/FairDealPage';
+import { MortgagePage } from './pages/buy/MortgagePage';
 import { OnePagerPage } from './pages/buy/OnePagerPage';
 
 const queryClient = new QueryClient({
@@ -28,6 +30,12 @@ function Header() {
       <nav className="flex gap-4 text-[15px]">
         <Link to="/buy" className="font-medium text-ink hover:text-primary-strong">
           {t('buy.nav')}
+        </Link>
+        <Link to="/buy/mortgage" className="text-muted hover:text-primary-strong">
+          {t('buy.navMortgage')}
+        </Link>
+        <Link to="/buy/fair-deal" className="text-muted hover:text-primary-strong">
+          {t('buy.navFairDeal')}
         </Link>
       </nav>
       <div className="ms-auto">
@@ -57,6 +65,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/buy" element={<BuyPage />} />
           <Route path="/buy/city/:city" element={<OnePagerPage />} />
+          <Route path="/buy/mortgage" element={<MortgagePage />} />
+          <Route path="/buy/fair-deal" element={<FairDealPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>

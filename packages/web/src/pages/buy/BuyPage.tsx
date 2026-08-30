@@ -74,7 +74,12 @@ export function BuyPage() {
         </div>
       ) : null}
 
-      {response ? (
+      {ask.isPending ? (
+        <div className="flex flex-col gap-3">
+          <div className="h-24 animate-pulse rounded-xl border border-primary-soft bg-surface" />
+          <div className="h-40 animate-pulse rounded-xl border border-line bg-surface" />
+        </div>
+      ) : response ? (
         <div className="flex flex-col gap-4">
           <AnswerCard response={response} />
           <DealsTable deals={response.result.deals} total={response.result.totalMatches} />
