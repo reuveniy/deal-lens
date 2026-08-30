@@ -199,5 +199,22 @@
       "well_above": "הרבה מעל השוק",
       "not_enough_data": "אין מספיק עסקאות השוואה כדי לקבוע (נדרשות 5+)"
     }
+  },
+  "nav": {
+    "personas": {
+      "buyers": "קונים",
+      "sellers": "מוכרים",
+      "brokers": "מתווכים",
+      "yazamim": "יזמים",
+      "advisors": "יועצי משכנתאות"
+    },
+    "features": {
+      "ask": "שאל את העסקאות",
+      "onepager": "דפי שכונה",
+      "mortgage": "יועץ משכנתא",
+      "fairDeal": "בדיקת מחיר הוגן",
+      "safeRoom": "פרמיית ממ\"ד"
+    },
+    "comingSoon": "בקרוב"
   }
 }

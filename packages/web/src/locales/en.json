@@ -199,5 +199,22 @@
       "well_above": "Well above market",
       "not_enough_data": "Not enough comparable deals to judge (need 5+)"
     }
+  },
+  "nav": {
+    "personas": {
+      "buyers": "Buyers",
+      "sellers": "Sellers",
+      "brokers": "Brokers",
+      "yazamim": "Entrepreneurs",
+      "advisors": "Mortgage advisors"
+    },
+    "features": {
+      "ask": "Ask the deals",
+      "onepager": "Neighborhood pages",
+      "mortgage": "Mortgage advisor",
+      "fairDeal": "Fair-deal check",
+      "safeRoom": "Safe-room premium"
+    },
+    "comingSoon": "Coming soon"
   }
 }

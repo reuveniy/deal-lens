@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { PersonaNav } from './components/PersonaNav';
 import { AdminPage } from './pages/admin/AdminPage';
 import { BuyPage } from './pages/buy/BuyPage';
 import { FairDealPage } from './pages/buy/FairDealPage';
@@ -27,17 +28,7 @@ function Header() {
         </svg>
         <span className="font-display text-lg font-bold">{t('brand')}</span>
       </Link>
-      <nav className="flex gap-4 text-[15px]">
-        <Link to="/buy" className="font-medium text-ink hover:text-primary-strong">
-          {t('buy.nav')}
-        </Link>
-        <Link to="/buy/mortgage" className="text-muted hover:text-primary-strong">
-          {t('buy.navMortgage')}
-        </Link>
-        <Link to="/buy/fair-deal" className="text-muted hover:text-primary-strong">
-          {t('buy.navFairDeal')}
-        </Link>
-      </nav>
+      <PersonaNav />
       <div className="ms-auto">
         <LanguageSwitcher />
       </div>
