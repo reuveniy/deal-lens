@@ -1,0 +1,192 @@
+# CLAUDE.md — Project Spec
+
+Working title: **DealLens** (name TBD). A Hebrew-first, RTL real-estate intelligence
+site built on Israeli closed-deal data, with dedicated sections for buyers, sellers,
+brokers, and system admins. Built for the Madlan senior tech-lead challenge
+(`madlan_tech_lead_challenge.md`) but specced as a full product with a phased MVP.
+
+Status: **spec phase**. No application code yet. Next step after this spec: UX design.
+
+## 1. Hard constraints (from the challenge — non-negotiable)
+
+> **Normative reference**: `madlan_tech_lead_challenge.md` is part of this spec.
+> Read it before making product or architecture decisions; where this file and the
+> challenge brief conflict, the brief wins. The summary below is for quick recall —
+> the brief also defines the evaluation session (demo / architecture / teach-it /
+> Q&A), which Phase 1 must be able to serve.
+
+1. Live and public URL (not localhost).
+2. Hebrew, RTL — the product's native condition.
+3. The LLM does real work (not a summary wrapper).
+4. Design for 10,000 requests/day on a personal budget; know the cost.
+5. Never state things the data doesn't support.
+6. Survive the model being slow, wrong, or unavailable.
+7. Built with AI assistance, with a short work log kept (including at least one
+   caught bad answer) — lives in `docs/ai-work-log.md` (challenge deliverable;
+   deliberate exception to the no-AI-mentions rule, required by the brief).
+
+Time budget for Phase 1: ~5 focused hours.
+
+## 2. Locked product decisions
+
+- **Scope**: full 4-section vision specced; Phase 1 is the challenge deliverable.
+- **Data**: madlan challenge CSV (520 clean deals) + our nadlan.gov.il captures
+  (~2,500 real deals incl. prior-sale histories) + data.gov.il settlements/population.
+- **Access**: public site, persona switcher in the header, no auth. `/admin` is an
+  unlisted route (same build, just not linked from the main nav).
+- **Deploy**: single Docker container on a DigitalOcean droplet ($6–12/mo),
+  Caddy for TLS. One Node process serves everything.
+- **LLM**: provider-agnostic adapter; two logical tiers ("fast" for high-volume
+  compile/verdict calls, "quality" for long-form generation). Cost model carries
+  Anthropic and OpenAI side by side; the provider is chosen at deploy time by env var.
+- **UI**: React + Storybook, both served from the same host/port as the API
+  (hard project rule — no separate Storybook port). Hebrew-first, RTL layout;
+  English only in code/docs.
+
+## 3. The shared spine (one architecture, every feature)
+
+All LLM features follow one pattern (idea #1 in `PRODUCT_IDEAS.md`):
+
+```
+user input (Hebrew, free text or form)
+  → LLM "fast" tier compiles it into a typed QuerySpec (JSON, schema-validated)
+  → deterministic engine executes it on SQLite (filters, aggregates, comps, AVM)
+  → LLM narrates ONLY the returned rows/numbers, citing deal_ids
+  → UI renders narration + the actual data table (the ground truth is always visible)
+```
+
+The model never computes numbers and never sees data it didn't get back from the
+engine. Every generated claim links to deal IDs. "Not enough data to say" (n<5 cells)
+is a first-class, visible response, not a failure.
+
+## 4. Site map
+
+Header: logo · persona nav (קונים | מוכרים | מתווכים) · persona-aware search box.
+IDs (#n) reference `PRODUCT_IDEAS.md` §4; "P1" marks Phase 1 flagships.
+
+### /buy — קונים
+- **P1 · Ask-the-deals (#1)**: free-Hebrew questions over the deal DB via the spine.
+- **P1 · Neighborhood one-pagers (#6)**: pre-generated market brief per
+  (city, neighborhood) — stats, trends, price bands; ~40 pages, fully cached.
+- **Mortgage advisor (§5 of ideas file)**: net income + cash → affordable deals,
+  using BoI rules (75/70/50 LTV, PTI ≤40% practical) + the location/land-status
+  financing layer (bank × area matrix). Flags "in אורנית your budget drops to X".
+- Requirement translator (#3), negotiation brief (#4), reality check (#7),
+  fair-deal verdicts (#11), ממ"ד premium explorer (#14), comparison duel (#16),
+  budget simulator chat (#17), market tutor (#19).
+
+### /sell — מוכרים
+- **P1 · Pricing memo (#8)**: attribute form → AVM estimate + confidence band
+  (`avm.ts` exists) → LLM-written justification memo whose assertiveness is sized
+  to the band width.
+- Yearly retrospective (#9, static/cached), renovation arbitrage (#13),
+  urban-renewal candidacy (#15).
+
+### /brokers — מתווכים
+- **P1 · Comps report (#2)**: plain-Hebrew property description → LLM extracts
+  attributes → k-nearest closed comps → appraiser-style memo citing each deal.
+- Truth-constrained listing writer (#10), standing deal alerts (#18),
+  copilot API endpoint (#20, JSON in/out — the B2B surface).
+
+### /admin — system admin (unlisted)
+- **P1 · Data-quality auditor (#12)**: rule-engine flags (dup IDs, ₪0 prices,
+  floor>total_floors, ppsqm contradictions) → LLM classifies each as
+  error / plausible edge case / needs-human, with reasoning.
+- Anomaly explainer (#5), dataset ops: coverage dashboard (settlements fetched
+  vs. population ranking), run/monitor the fetch→convert pipeline, LLM usage &
+  cost meter (tokens/day per feature vs. budget).
+
+## 5. Phasing
+
+- **Phase 1 (challenge, ~5h)**: the spine + the four P1 flagships + persona shell +
+  deploy + `docs/ai-work-log.md`. Cut list documented in the README.
+- **Phase 2**: mortgage advisor, fair-deal verdicts, negotiation brief, pricing
+  extras (#13, #15), listing writer, anomaly explainer.
+- **Phase 3**: broker API (#20) with keys/quotas, standing alerts (#18),
+  conversational multi-turn features (#17, #19), nadlan.gov.il auto-refresh jobs.
+
+## 6. Architecture
+
+### Runtime
+- **One Node/TypeScript server** (Fastify or Express) in one Docker container:
+  serves the built React SPA, `/storybook`, `/api/*`, and static pre-generated pages.
+- **SQLite** (better-sqlite3) built from `data/clean/**` at image build; read-only
+  at runtime. Rebuilding data = rebuilding the image (acceptable: data changes rarely).
+- **Caddy** sidecar (or host process) for TLS + gzip. DNS/domain: TBD (open question).
+
+### LLM adapter
+```
+interface LlmProvider {
+  compile(spec: CompileRequest): Promise<QuerySpec>   // fast tier, strict JSON
+  narrate(rows, question, persona): Promise<Narration> // fast tier
+  generate(kind, groundedContext): Promise<Document>   // quality tier (memos, briefs)
+}
+```
+- Implementations: `anthropic.ts`, `openai.ts` (+ `mock.ts` for tests/Storybook).
+  Chosen by `LLM_PROVIDER` env. Tier→model mapping in config, not code.
+- Reference models (Aug 2026): fast = Claude Haiku 4.5 ($1/$5 per MTok) or
+  GPT-5-mini ($0.25/$2.00); quality = Claude Sonnet 5 ($2/$10) or GPT-5 ($1.25/$10).
+- Prompt caching on the stable system prompt + schema (Anthropic: ~0.1× cached reads;
+  OpenAI: cached input at 10%).
+
+### Grounding & resilience (constraints 5–6)
+- QuerySpec is zod-validated; invalid LLM output → one retry with the validation
+  error → then deterministic fallback (keyword-parsed filter) with a visible
+  "מצב מוגבל" banner. The site's tables/filters/one-pagers work with the LLM down.
+- All long-form outputs are generated from a grounded context pack (rows + stats
+  the engine computed) and post-checked: every number in the output must appear in
+  the context pack, else the response is regenerated once, then rejected.
+- Timeouts: fast tier 8s, quality tier 30s; circuit breaker flips features to
+  cached/deterministic mode.
+
+### Cost model @ 10k requests/day (assumptions in parentheses)
+| Route | Share | Tokens/req (in uncached + cached / out) | Anthropic/day | OpenAI/day |
+|---|---|---|---|---|
+| Cached pages & static (one-pagers, retro) | 60% | 0 — served from disk | $0 | $0 |
+| NL compile+narrate (fast tier) | 35% | 0.4K + 2K cached / 0.15K | ~$5.0 | ~$1.6 |
+| Long-form memos (quality tier) | 5% | 3K + 2K cached / 1K | ~$8.5 | ~$7.1 |
+| **Total** | | | **~$13/day (~$400/mo)** | **~$9/day (~$260/mo)** |
+
+At 10×: raise cache hit rate (normalize+cache NL questions, ~30% dedupe), move
+one-pager regeneration to batch API (50% off), and demote narrate to templates for
+the top-20 question shapes. Droplet cost is noise (~$12/mo).
+
+### Observability
+Per-request log line: route, persona, cache hit, provider, tokens in/out, latency,
+validation result. Rolled up in the /admin cost meter. This is also the
+architecture-session evidence (constraint: "know what it costs").
+
+## 7. Data layer (already built — reuse, don't rewrite)
+
+- `data/raw/<site>/` = as downloaded; `data/clean/<site>/` = normalized. Both tracked.
+- Pipeline scripts (all TypeScript): `fetch_nadlan_deals.ts` (headless-Chrome fetch,
+  no-arg = most-populous undownloaded settlement), `convert_nadlan.ts` (nadlan →
+  madlan schema incl. prior-sale rows `-P1/-P2`), `analyze.ts` (clean + report),
+  `avm.ts` (hedonic AVM prototype), `nadlan_settlements.ts` (settlement list +
+  population), `download_yeshuvim.ts`, shared `paths.ts`.
+- Unified deal schema = `data/clean/madlan/madlan_deals_clean.csv` columns.
+  nadlan rows lack condition/amenities (NA) — features must degrade per-column.
+- Known data truths: source-reported prices skew ~₪300K above tax-authority;
+  ~520-row sample makes n<5 cells common; nadlan captures cap at ~1000 deals per
+  settlement (anonymous limit).
+
+## 8. Working conventions
+
+- TypeScript everywhere; Python scripts were retired in the TS migration.
+- React + Storybook for all UI, same-host serving; stories per component.
+- Conventional commits after each completed step; no AI attribution in commits.
+- Temp/scratch files never in the repo.
+- `PRODUCT_IDEAS.md` is the product backlog; this file is the binding spec.
+  Update both when scope decisions change.
+
+## 9. Open questions
+
+1. Site name + domain (needed before deploy; droplet IP works for dev).
+2. Which provider actually gets the API key at deploy time (cost table above).
+3. Whether /admin gets a shared-secret gate before the challenge demo (5-min task,
+   decide at deploy).
+
+## 10. Next step
+
+UX design pass: wireframes per section, RTL layout system, component inventory,
+Hebrew microcopy tone. Then Phase 1 build.
