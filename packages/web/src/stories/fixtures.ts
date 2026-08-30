@@ -5,7 +5,6 @@ import type {
   EquityRadarResult,
   FairDealResult,
   FlipScreenerResult,
-  ListingResult,
   MortgageResult,
   Nearby,
   OnePager,
@@ -679,20 +678,6 @@ export const brokerCompsThin: BrokerCompsResult = {
   memo: null,
   mode: 'llm',
   enoughData: false,
-};
-
-export const listing: ListingResult = {
-  headline: 'דירה 4 חדרים משופץ למכירה בהמשתלה, תל אביב-יפו',
-  body: [
-    'דירה בת 4 חדרים, 95 מ"ר, המשתלה, תל אביב-יפו, משופץ.',
-    'ממוקמת בקומה 3 מתוך 6, עם מעלית.',
-    'הבניין נבנה בשנת 2015.',
-    'הנכס כולל ממ"ד, מעלית וחניה.',
-  ],
-  features: ['ממ"ד', 'מעלית', 'חניה'],
-  priceLine: 'מחיר מבוקש: 3,450,000 ₪',
-  areaContext: 'לשם השוואה: חציון המחיר באזור עומד על כ-47,900 ₪/מ"ר (נתוני רשות המסים).',
-  text: 'דירה 4 חדרים משופץ למכירה בהמשתלה, תל אביב-יפו\n\nדירה בת 4 חדרים, 95 מ"ר, המשתלה, תל אביב-יפו, משופץ. ממוקמת בקומה 3 מתוך 6, עם מעלית. הבניין נבנה בשנת 2015. הנכס כולל ממ"ד, מעלית וחניה.\n\nמאפיינים:\n• ממ"ד\n• מעלית\n• חניה\n\nמחיר מבוקש: 3,450,000 ₪\nלשם השוואה: חציון המחיר באזור עומד על כ-47,900 ₪/מ"ר (נתוני רשות המסים).',
 };
 
 export const reality = {

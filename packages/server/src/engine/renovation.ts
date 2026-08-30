@@ -33,6 +33,28 @@ function recent(deals: Deal[]): Deal[] {
     .slice(0, SAMPLE_SIZE);
 }
 
+/**
+ * Cities where a renovation uplift can be computed responsibly: both the
+ * renovated and the unrenovated cohort clear MIN_SAMPLE (condition-bearing rows
+ * only). Used to populate the renovation city selector so thin cities are hidden.
+ */
+export function renovationEligibleCities(store: DealStore): string[] {
+  const out: string[] = [];
+  for (const city of store.cities) {
+    let renov = 0;
+    let unrenov = 0;
+    for (const d of store.byCity.get(city) ?? []) {
+      if (!isPriceable(d) || d.condition === null) continue;
+      const rank = CONDITION_RANK[d.condition];
+      if (rank === undefined) continue;
+      if (rank >= RENOVATED_RANK) renov++;
+      else unrenov++;
+    }
+    if (renov >= MIN_SAMPLE && unrenov >= MIN_SAMPLE) out.push(city);
+  }
+  return out;
+}
+
 export function computeRenovation(store: DealStore, input: RenovationInput): RenovationResult {
   let pool = (store.byCity.get(input.city) ?? []).filter(isPriceable);
   if (input.rooms !== undefined) pool = pool.filter((d) => d.rooms === input.rooms);

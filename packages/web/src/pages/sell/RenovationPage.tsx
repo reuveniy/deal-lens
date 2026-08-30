@@ -1,9 +1,8 @@
 import type { RenovationInput, RenovationResult } from '@deallens/shared';
-import { useMutation } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
-import { CitySelect } from '../../components/CitySelect';
 import { DealsTable } from '../../components/DealsTable';
 import { MarkdownLite } from '../../components/MarkdownLite';
 
@@ -20,7 +19,17 @@ function useFmt() {
 export function RenovationPage() {
   const { t } = useTranslation();
   const fmt = useFmt();
-  const [city, setCity] = useState('תל אביב-יפו');
+  // Only cities with enough renovated + unrenovated data are offered.
+  const cities = useQuery({
+    queryKey: ['renovation-cities'],
+    queryFn: api.renovationCities,
+    staleTime: 5 * 60_000,
+  });
+  const [city, setCity] = useState('');
+  useEffect(() => {
+    const first = cities.data?.cities[0]?.value;
+    if (!city && first) setCity(first);
+  }, [cities.data, city]);
   const [rooms, setRooms] = useState('');
   const reno = useMutation({ mutationFn: (input: RenovationInput) => api.renovation(input) });
 
@@ -37,7 +46,17 @@ export function RenovationPage() {
       <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-line bg-surface p-4">
         <label className="flex flex-col gap-1.5">
           <span className="text-[13px] text-muted">{t('sell.renovation.city')}</span>
-          <CitySelect value={city} onChange={setCity} />
+          <select
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className="w-full rounded-lg border border-line px-3 py-2 text-[15px]"
+          >
+            {(cities.data?.cities ?? []).map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))}
+          </select>
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="text-[13px] text-muted">{t('sell.renovation.rooms')}</span>

@@ -15,8 +15,6 @@ import type {
   FairDealResult,
   FlipScreenerInput,
   FlipScreenerResult,
-  ListingInput,
-  ListingResult,
   LlmKeyStatus,
   MortgageApplication,
   MortgageInput,
@@ -120,6 +118,10 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(input),
     }),
+  renovationCities: () =>
+    request<{ cities: { value: string; label: string }[] }>(
+      withLocale('/api/sell/renovation-cities'),
+    ),
   safeRoomCities: () =>
     request<{ cities: { value: string; label: string }[] }>(withLocale('/api/safe-room-cities')),
   safeRoomPremium: (city?: string) =>
@@ -237,11 +239,6 @@ export const api = {
     request<BrokerCompsResult>(withLocale('/api/brokers/comps'), {
       method: 'POST',
       body: JSON.stringify({ description }),
-    }),
-  listing: (input: ListingInput) =>
-    request<ListingResult>(withLocale('/api/brokers/listing'), {
-      method: 'POST',
-      body: JSON.stringify(input),
     }),
   screener: (input: FlipScreenerInput) =>
     request<FlipScreenerResult>(withLocale('/api/invest/screener'), {

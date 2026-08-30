@@ -10,7 +10,7 @@ import {
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
 import { type Locale, localeOf, localizeDeal } from '../engine/localize.ts';
-import { computeRenovation } from '../engine/renovation.ts';
+import { computeRenovation, renovationEligibleCities } from '../engine/renovation.ts';
 import { computeRetrospective } from '../engine/retrospective.ts';
 import { computePricing, pricingContext } from '../engine/seller.ts';
 import { renovationNarrative, retroNarrative } from '../engine/sellerNarrative.ts';
@@ -120,6 +120,17 @@ export function registerSellerRoutes(app: FastifyInstance, deps: SellerDeps): vo
     if (renoCache.size > 500) renoCache.clear();
     renoCache.set(cacheKey, response);
     return response;
+  });
+
+  // Cities with enough renovated + unrenovated data to compute an uplift.
+  app.get('/api/sell/renovation-cities', async (request) => {
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const cities = renovationEligibleCities(store).map((he) => ({
+      value: he,
+      label: cityLabel(he, locale, store),
+    }));
+    return { cities };
   });
 }
 
