@@ -35,6 +35,9 @@
  *                     your session has a display (X/Wayland). On WSL2 without
  *                     WSLg or a headless server it still runs, just invisibly.
  *                     Headful is NOT required; headless works fine.
+ *   --shot            save PNG screenshots (<out>_loaded.png etc.) so you can see
+ *                     what the browser sees even with no display — the reliable
+ *                     way to "watch" it on WSL / a headless box.
  *
  * REQUIREMENTS
  *   npm install puppeteer          # bundles its own Chromium (easiest), OR
@@ -60,6 +63,7 @@ const valOf = flag => { const i = argv.indexOf(flag); return i !== -1 ? argv[i +
 const positionalId = argv.find((a, i) => /^\d+$/.test(a) && !valueIdx.has(i));
 const nameArg = valOf('--name');
 const headful = argv.includes('--headful');
+const shot = argv.includes('--shot');
 const outBase = valOf('--out');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -183,8 +187,15 @@ function toCsv(items) {
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)).catch(() => {});
     }
   }
+  const snap = async tag => {
+    if (!shot) return;
+    const f = path.resolve(`${OUT}_${tag}.png`);
+    try { await page.screenshot({ path: f, fullPage: false }); console.error(`  screenshot -> ${f}`); } catch {}
+  };
+  await snap('loaded');
   if (byId.size === 0) {
     console.error('No deals captured — reCAPTCHA may have failed. Retry, or run with --headful.');
+    await snap('nodeals');
     await browser.close();
     process.exit(2);
   }
@@ -192,10 +203,11 @@ function toCsv(items) {
   // The API returns a CHUNK of up to ~500 deals per `fetch_number` (the on-page
   // pager of "N / M" counts table-pages of 10, which is misleading). So rather
   // than clicking the pager thousands of times, we drive the app's own chunk
-  // fetches directly: sign the request exactly as the site does and reuse the
-  // reCAPTCHA server token the page already minted and cached in sessionStorage.
-  // Requests run inside the page (same origin as the app), so this is the app's
-  // own load-more mechanism, not a forged out-of-band call.
+  // fetches directly: for each chunk we mint a FRESH reCAPTCHA token exactly the
+  // way the app does — grecaptcha.enterprise.execute() -> POST /token-verify —
+  // then sign the deal-data request like the site and POST it. Every request runs
+  // inside the page (same origin as the app), so this is the app's own load-more
+  // mechanism. The reCAPTCHA server token is single-use, hence one mint per chunk.
   const firstChunk = byId.size;
   const chunkSize = firstChunk || 500;
   console.error(`total_rows=${totalRows}, ${chunkSize} deals per chunk`);
@@ -211,17 +223,12 @@ function toCsv(items) {
       console.error('      Pass --all for everything, or --max-chunks N to set a limit.');
     }
 
-    const getToken = () => page.evaluate(() => { try { return sessionStorage.getItem('recaptchaServerToken'); } catch { return null; } }).catch(() => null);
-    const refreshToken = async () => {
-      console.error('\nrefreshing reCAPTCHA token (reloading)...');
-      await page.reload({ waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
-      for (let i = 0; i < 25; i++) { await sleep(1500); const t = await getToken(); if (t) return t; }
-      return null;
-    };
-
-    // Fetch one chunk from inside the page, signing the payload like the app.
-    const fetchChunk = (id, n, tok) => page.evaluate(async (id, n, tok) => {
+    // Fetch one chunk from inside the page: mint a fresh token, then sign + POST.
+    const fetchChunk = (id, n) => page.evaluate(async (id, n) => {
       const SECRET = '90c3e620192348f1bd46fcd9138c3c68';
+      const SITEKEY = (window.__nadlanCfg && window.__nadlanCfg.recaptcha_token_site_key) || '6Le5OAgtAAAAAGF0PBxBDYaZ8wcFjwjiErv3HTas';
+      const VERIFY = 'https://api.nadlan.gov.il/token-verify';
+      const DEALS = 'https://api.nadlan.gov.il/deal-data';
       const enc = new TextEncoder();
       const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       const b64urlStr = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -231,22 +238,35 @@ function toCsv(items) {
         const sig = await crypto.subtle.sign('HMAC', key, enc.encode(data));
         return data + '.' + b64url(sig);
       };
+      // 1) fresh reCAPTCHA client token, exchanged for a single-use server token
+      let serverToken = null;
+      try {
+        const g = window.grecaptcha && (window.grecaptcha.enterprise || window.grecaptcha);
+        if (!g) return { status: 0, text: '', err: 'grecaptcha not loaded' };
+        const clientTok = await new Promise((res, rej) => g.ready(() => g.execute(SITEKEY, { action: 'PAGE_LOAD' }).then(res).catch(rej)));
+        const vr = await fetch(VERIFY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: clientTok }) });
+        const vj = await vr.json().catch(() => ({}));
+        serverToken = vj.token || (vj.body && (() => { try { return JSON.parse(vj.body).token; } catch { return null; } })()) || null;
+        if (typeof serverToken === 'string') serverToken = serverToken.replace(/"/g, '');
+      } catch (e) { return { status: 0, text: '', err: 'token: ' + (e && e.message || e) }; }
+      if (!serverToken) return { status: 0, text: '', err: 'no server token' };
+      // 2) signed deal-data request
       const now = Math.floor(Date.now() / 1000), exp = now + 120, domain = location.hostname;
       const sk = await sign({ domain, exp });
-      const req = { base_id: String(id), base_name: 'settlmentID', fetch_number: n, type_order: 'dealDate_down', sk, token: tok };
+      const req = { base_id: String(id), base_name: 'settlmentID', fetch_number: n, type_order: 'dealDate_down', sk, token: serverToken };
       const jwt = await sign({ ...req, exp, domain });
       const body = JSON.stringify({ '##': jwt.split('').reverse().join('') });
-      const res = await fetch('https://api.nadlan.gov.il/deal-data', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body });
+      const res = await fetch(DEALS, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body });
       return { status: res.status, text: await res.text() };
-    }, id, n, tok);
+    }, id, n);
 
-    let token = await getToken();
-    console.error(`fetching chunks 2..${MAX}...`);
+    console.error(`fetching chunks 2..${MAX} (minting a fresh token per chunk)...`);
     for (let n = 2; n <= MAX; n++) {
-      let done = false;
+      let done = false, lastErr = '';
       for (let attempt = 0; attempt < 4 && !done; attempt++) {
         let r;
-        try { r = await fetchChunk(settlementId, n, token); } catch { r = { status: 0, text: '' }; }
+        try { r = await fetchChunk(settlementId, n); } catch (e) { r = { status: 0, text: '', err: String(e && e.message || e) }; }
+        if (r.err) lastErr = r.err;
         const obj = decode(r.text);
         const data = obj && (obj.data || obj);
         const blocked = obj && (obj.statusCode === 405 || obj.statusCode === 403);
@@ -254,16 +274,23 @@ function toCsv(items) {
           const added = addChunk(data);
           done = true;
           process.stderr.write(`chunk ${n}/${MAX} (+${added}, ${byId.size}/${totalRows})  `);
-          if (added === 0) { console.error('\nno new rows — dataset exhausted.'); n = MAX; } // stop outer loop
+          if (added === 0) { console.error('\nno new rows — dataset exhausted.'); n = MAX; }
         } else if (blocked) {
-          const fresh = await refreshToken();
-          if (fresh) token = fresh; else await sleep(2000);
+          lastErr = `deal-data statusCode ${obj.statusCode} (reCAPTCHA rejected)`;
+          await sleep(1500 + attempt * 1000); // back off, then mint a fresh token
         } else {
-          await sleep(1200);
+          await sleep(1200 + attempt * 800);
         }
       }
-      if (!done) { console.error(`\nchunk ${n} failed after retries; stopping at ${byId.size}/${totalRows}.`); break; }
-      await sleep(350); // be polite between requests
+      if (!done) {
+        console.error(`\nchunk ${n} failed after retries (${lastErr || 'unknown'}); stopping at ${byId.size}/${totalRows}.`);
+        if (/reCAPTCHA rejected|no server token/.test(lastErr)) {
+          console.error('reCAPTCHA is refusing tokens for this session/IP (bot score). Try again later,');
+          console.error('space out runs, or run --headful so challenges can be solved interactively.');
+        }
+        break;
+      }
+      await sleep(400); // be polite between chunks
     }
     console.error('');
   }
