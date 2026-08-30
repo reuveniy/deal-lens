@@ -263,6 +263,7 @@
       "pricing": "Value & pricing memo",
       "brokersHome": "Brokers — overview",
       "comps": "Comps report",
+      "listing": "Listing writer",
       "invest": "Entrepreneurs — overview",
       "flipScreener": "Flip screener",
       "buyHome": "Buyers — overview",
@@ -575,6 +576,40 @@
       "noMemo": "The model did not return a grounded memo — the comps table is below.",
       "insufficient": "Not enough comparable deals to value responsibly — only {{count}} found (need 5+). That's not a failure; it's how we avoid guessing.",
       "fallbackBanner": "Limited mode — attributes were extracted without the language model (keyword search). The comps and figures in the table are complete and accurate."
+    },
+    "listing": {
+      "title": "Truth-constrained listing writer",
+      "subtitle": "Fill in the property's attributes and get a polished marketing listing — every sentence and every bullet is backed by an attribute you supplied. It never invents a feature, never mentions an amenity that isn't there, and never writes \"renovated\" without a matching condition.",
+      "city": "City",
+      "neighborhood": "Neighborhood",
+      "rooms": "Rooms",
+      "size": "Size (sqm)",
+      "floor": "Floor",
+      "totalFloors": "of floors",
+      "yearBuilt": "Year built",
+      "askingPrice": "Asking price (₪)",
+      "condition": "Condition",
+      "anyCondition": "Not specified",
+      "conditions": {
+        "דורש שיפוץ": "Needs renovation",
+        "שמור": "Well-kept",
+        "במצב טוב": "Good condition",
+        "משופץ": "Renovated",
+        "חדש מקבלן": "Brand new from developer"
+      },
+      "amenities": "Amenities (only what's present)",
+      "amenity": {
+        "has_elevator": "Elevator",
+        "has_parking": "Parking",
+        "has_balcony": "Balcony",
+        "has_safe_room": "Safe room"
+      },
+      "generate": "Write listing",
+      "generating": "Writing…",
+      "featuresTitle": "Features",
+      "copy": "Copy",
+      "copied": "Copied ✓",
+      "grounded": "The listing is built only from the fields you supplied — no language model, no invention. Unchecked amenities are never mentioned."
     },
     "fields": {
       "city": "City",
