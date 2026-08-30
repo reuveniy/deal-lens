@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { useTranslation } from 'react-i18next';
 import { sampleDeals, sampleDealsEn } from '../stories/fixtures';
 import { DealsTable } from './DealsTable';
 
@@ -6,12 +7,9 @@ const meta: Meta<typeof DealsTable> = { component: DealsTable, title: 'Buy/Deals
 export default meta;
 type Story = StoryObj<typeof DealsTable>;
 
-export const Hebrew: Story = {
-  args: { deals: sampleDeals, total: 164 },
-  parameters: { lang: 'he' },
-};
-export const English: Story = {
-  args: { deals: sampleDealsEn, total: 164 },
-  parameters: { lang: 'en' },
-};
+function Localized() {
+  const { i18n } = useTranslation();
+  return <DealsTable deals={i18n.language === 'en' ? sampleDealsEn : sampleDeals} total={164} />;
+}
+export const Default: Story = { render: () => <Localized /> };
 export const Empty: Story = { args: { deals: [], total: 0 } };
