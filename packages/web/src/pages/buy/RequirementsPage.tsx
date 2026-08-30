@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import { DealsTable } from '../../components/DealsTable';
 import { MarkdownLite } from '../../components/MarkdownLite';
+import { autoSetLocaleFromText } from '../../lib/detectLocale';
 
 /** Human value for a compiled criterion (₪ budgets, booleans, plain values). */
 function fmtValue(
@@ -44,7 +45,12 @@ export function RequirementsPage() {
         />
         <button
           type="button"
-          onClick={() => text.trim() && run.mutate(text.trim())}
+          onClick={() => {
+            const v = text.trim();
+            if (!v) return;
+            autoSetLocaleFromText(v);
+            run.mutate(v);
+          }}
           disabled={run.isPending}
           className="w-fit rounded-xl bg-primary px-6 py-3 font-semibold text-white disabled:opacity-50"
         >

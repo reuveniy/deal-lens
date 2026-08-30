@@ -7,6 +7,7 @@ import { api } from '../../api/client';
 import { AnswerCard } from '../../components/AnswerCard';
 import { DealsTable } from '../../components/DealsTable';
 import { StatRow, fmtPriceShort } from '../../components/StatRow';
+import { autoSetLocaleFromText } from '../../lib/detectLocale';
 
 export function BuyPage() {
   const { t } = useTranslation();
@@ -20,6 +21,7 @@ export function BuyPage() {
   const submit = (q: string) => {
     const trimmed = q.trim();
     if (!trimmed) return;
+    autoSetLocaleFromText(trimmed); // match the UI language to the query's
     setQuestion(trimmed);
     ask.mutate(trimmed);
   };
