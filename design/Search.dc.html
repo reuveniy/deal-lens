@@ -1,0 +1,166 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: Heebo, "Segoe UI", Tahoma, Arial, sans-serif; color: #1B2A41; background: #FAFAF7; }
+    a { color: #0E9A6C; } a:hover { color: #0B7F59; }
+    h1, h2, h3 { font-family: Rubik, Heebo, "Segoe UI", Tahoma, Arial, sans-serif; }
+  </style>
+</helmet>
+<div dir="rtl" lang="he" style="width: 1440px; height: 980px; background: #FAFAF7; display: flex; flex-direction: column">
+
+  <!-- Compact header -->
+  <div style="display: flex; align-items: center; gap: 24px; padding: 0 32px; height: 56px; background: #FFFFFF; border-bottom: 1px solid #E7E5DF; flex-shrink: 0">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="22" height="22" viewBox="0 0 28 28"><rect x="2" y="2" width="11" height="11" rx="2" fill="#0E9A6C"/><rect x="15" y="2" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="2" y="15" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="15" y="15" width="11" height="11" rx="2" fill="#1B2A41"/></svg>
+      <div style="font-family: Rubik; font-weight: 700; font-size: 17px">דיל־לנס</div>
+    </div>
+    <div style="flex-grow: 1; max-width: 620px; border: 1px solid #E7E5DF; border-radius: 10px; padding: 9px 14px; background: #FFFFFF; font-size: 15px; display: flex; gap: 10px; align-items: center">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="#8A97A5" stroke-width="1.6"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 4 4"/></svg>
+      כמה עולה 4 חדרים עם ממ"ד בתל אביב?
+    </div>
+    <div style="margin-inline-start: auto; font-size: 13.5px; color: #5D6B7A">קונים · חיפוש חופשי</div>
+  </div>
+
+  <!-- Filters -->
+  <div style="display: flex; gap: 8px; padding: 12px 32px; align-items: center; flex-shrink: 0">
+    <span style="font-size: 13px; color: #5D6B7A">סינון:</span>
+    <sc-for list="{{rooms}}" as="r" hint-placeholder-count="4">
+      <div onClick="{{r.pick}}" style="border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.color}}; border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 500; cursor: pointer">{{r.label}}</div>
+    </sc-for>
+    <div style="width: 1px; height: 20px; background: #E7E5DF"></div>
+    <div onClick="{{mamad.pick}}" style="border: 1px solid {{mamad.border}}; background: {{mamad.bg}}; color: {{mamad.color}}; border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 500; cursor: pointer">ממ"ד</div>
+    <div style="border: 1px solid #E7E5DF; background: #FFFFFF; color: #5D6B7A; border-radius: 999px; padding: 6px 14px; font-size: 13.5px">דירה</div>
+    <div style="border: 1px solid #E7E5DF; background: #FFFFFF; color: #5D6B7A; border-radius: 999px; padding: 6px 14px; font-size: 13.5px">12 חודשים</div>
+    <div style="margin-inline-start: auto; font-size: 13px; color: #5D6B7A">{{count}} עסקאות תואמות · מיון: תאריך ↓</div>
+  </div>
+
+  <!-- Body: results (right in RTL flow) + map -->
+  <div style="display: flex; gap: 0; flex-grow: 1; min-height: 0; padding: 0 32px 20px">
+    <div style="width: 560px; display: flex; flex-direction: column; gap: 12px; padding-inline-end: 16px; overflow: hidden">
+
+      <!-- Grounded answer card -->
+      <div style="background: #FFFFFF; border: 1px solid #CBE7DA; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 15px; line-height: 1.65">דירות 4 חדרים עם ממ"ד בתל אביב נסגרו בשנה האחרונה במחיר חציוני של <b>‏4.61 מיליון ₪</b> — ‏54,200 ₪ למ"ר. המחיר עלה <b>‏6.4%</b> לעומת השנה הקודמת.</div>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600">מבוסס על 34 עסקאות</span>
+          <span style="font-size: 12px; color: #8A97A5">רשות המסים · עודכן 29.08.2026</span>
+        </div>
+      </div>
+
+      <!-- Deal cards -->
+      <div style="display: flex; flex-direction: column; gap: 8px; overflow: hidden">
+        <sc-for list="{{deals}}" as="d" hint-placeholder-count="5">
+          <div onClick="{{d.pick}}" style="background: {{d.bg}}; border: 1px solid {{d.border}}; border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer">
+            <div style="width: 10px; height: 10px; border-radius: 50%; background: {{d.dot}}; flex-shrink: 0"></div>
+            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+              <div style="font-weight: 600; font-size: 14.5px">{{d.street}} · {{d.hood}}</div>
+              <div style="font-size: 12.5px; color: #5D6B7A">{{d.attrs}}</div>
+            </div>
+            <div style="text-align: left; display: flex; flex-direction: column; gap: 2px">
+              <div style="font-family: Rubik; font-weight: 700; font-size: 15.5px">{{d.price}}</div>
+              <div style="font-size: 12px; color: #8A97A5">{{d.date}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Map panel -->
+    <div style="flex-grow: 1; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; position: relative; overflow: hidden">
+      <svg width="100%" height="100%" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+        <rect width="800" height="800" fill="#F4F3EE"/>
+        <g stroke="#E3E1D8" stroke-width="10"><path d="M0 140h800M0 320h800M0 520h800M0 690h800M130 0v800M330 0v800M560 0v800M700 0v800"/></g>
+        <g stroke="#EBE9E1" stroke-width="4"><path d="M0 230h800M0 420h800M0 600h800M230 0v800M450 0v800M630 0v800"/></g>
+        <path d="M330 140 L560 320" stroke="#E3E1D8" stroke-width="8" fill="none"/>
+        <rect x="145" y="155" width="70" height="60" rx="4" fill="#E9E7DE"/><rect x="345" y="335" width="90" height="70" rx="4" fill="#E9E7DE"/><rect x="575" y="535" width="70" height="80" rx="4" fill="#E9E7DE"/><rect x="240" y="440" width="80" height="65" rx="4" fill="#E9E7DE"/>
+        <sc-if value="{{heat}}" hint-placeholder-val="{{ false }}">
+          <g>
+            <sc-for list="{{cells}}" as="c" hint-placeholder-count="16">
+              <rect x="{{c.x}}" y="{{c.y}}" width="200" height="200" fill="#0E9A6C" opacity="{{c.o}}"/>
+            </sc-for>
+          </g>
+        </sc-if>
+        <sc-if value="{{pinsOn}}" hint-placeholder-val="{{ true }}">
+          <g>
+            <sc-for list="{{pins}}" as="pin" hint-placeholder-count="5">
+              <circle cx="{{pin.x}}" cy="{{pin.y}}" r="{{pin.r}}" fill="{{pin.fill}}" stroke="#FFFFFF" stroke-width="2"/>
+            </sc-for>
+          </g>
+        </sc-if>
+      </svg>
+      <div style="position: absolute; top: 14px; inset-inline-end: 14px; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 8px; padding: 3px; display: flex; gap: 2px; font-size: 12.5px; font-weight: 500">
+        <div onClick="{{viewPins.pick}}" style="padding: 5px 12px; border-radius: 6px; background: {{viewPins.bg}}; color: {{viewPins.color}}; cursor: pointer">מפה</div>
+        <div onClick="{{viewHeat.pick}}" style="padding: 5px 12px; border-radius: 6px; background: {{viewHeat.bg}}; color: {{viewHeat.color}}; cursor: pointer">מפת חום</div>
+      </div>
+      <sc-if value="{{heat}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; bottom: 52px; inset-inline-start: 14px; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #5D6B7A; display: flex; gap: 8px; align-items: center">
+          <span>‏38K</span>
+          <div style="width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #E6F4EE, #0E9A6C)"></div>
+          <span>‏62K ₪/מ"ר</span>
+        </div>
+      </sc-if>
+      <div style="position: absolute; bottom: 14px; inset-inline-start: 14px; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #5D6B7A; display: flex; gap: 12px; align-items: center">
+        <span style="display: flex; gap: 6px; align-items: center"><span style="width: 9px; height: 9px; border-radius: 50%; background: #0E9A6C; display: inline-block"></span>עסקה תואמת</span>
+        <span style="display: flex; gap: 6px; align-items: center"><span style="width: 9px; height: 9px; border-radius: 50%; background: #1B2A41; display: inline-block"></span>נבחרה</span>
+      </div>
+      <div style="position: absolute; top: 14px; inset-inline-start: 14px; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; color: #1B2A41; font-weight: 500">תל אביב-יפו</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rooms = this.state.rooms ?? 4;
+    const mamadOn = this.state.mamad ?? true;
+    const sel = this.state.sel ?? 1;
+    const heat = this.state.heat ?? false;
+    const dealData = [
+      { street: 'מרדכי זעירא 11', hood: 'המשתלה', attrs: "4 חד' · 98 מ\"ר · קומה 3 · ממ\"ד · חניה", price: '‏4.72 מ׳ ₪', date: '07.2026', x: 380, y: 250 },
+      { street: 'ויסבורג 8', hood: 'רמת אביב ג׳', attrs: "4 חד' · 105 מ\"ר · קומה 5 · ממ\"ד · מעלית", price: '‏4.61 מ׳ ₪', date: '06.2026', x: 210, y: 380 },
+      { street: 'אבן גבירול 90', hood: 'הצפון הישן', attrs: "4 חד' · 92 מ\"ר · קומה 2 · ממ\"ד", price: '‏4.98 מ׳ ₪', date: '05.2026', x: 480, y: 470 },
+      { street: 'לה גווארדיה 40', hood: 'נווה עופר', attrs: "4 חד' · 100 מ\"ר · קומה 7 · ממ\"ד · חניה", price: '‏3.86 מ׳ ₪', date: '04.2026', x: 600, y: 620 },
+      { street: 'שדרות נורדאו 12', hood: 'הצפון הישן', attrs: "4 חד' · 96 מ\"ר · קומה 1 · ממ\"ד", price: '‏4.35 מ׳ ₪', date: '03.2026', x: 350, y: 560 },
+    ];
+    const chip = (on) => on
+      ? { border: '#0E9A6C', bg: '#E6F4EE', color: '#0B7F59' }
+      : { border: '#E7E5DF', bg: '#FFFFFF', color: '#5D6B7A' };
+    return {
+      rooms: [3, 4, 5, 6].map((n) => ({
+        label: n + " חד'",
+        ...chip(n === rooms),
+        pick: () => this.setState({ rooms: n }),
+      })),
+      mamad: { ...chip(mamadOn), pick: () => this.setState({ mamad: !mamadOn }) },
+      count: mamadOn ? 34 : 89,
+      deals: dealData.map((d, i) => ({
+        ...d,
+        bg: i === sel ? '#F3FAF6' : '#FFFFFF',
+        border: i === sel ? '#0E9A6C' : '#E7E5DF',
+        dot: i === sel ? '#1B2A41' : '#0E9A6C',
+        pick: () => this.setState({ sel: i }),
+      })),
+      pins: dealData.map((d, i) => ({
+        x: d.x, y: d.y,
+        r: i === sel ? 13 : 9,
+        fill: i === sel ? '#1B2A41' : '#0E9A6C',
+      })),
+      heat, pinsOn: !heat,
+      viewPins: { bg: heat ? '#FFFFFF' : '#1B2A41', color: heat ? '#5D6B7A' : '#FFFFFF', pick: () => this.setState({ heat: false }) },
+      viewHeat: { bg: heat ? '#1B2A41' : '#FFFFFF', color: heat ? '#FFFFFF' : '#5D6B7A', pick: () => this.setState({ heat: true }) },
+      cells: [0.55, 0.35, 0.2, 0.1, 0.45, 0.6, 0.3, 0.15, 0.25, 0.4, 0.5, 0.2, 0.1, 0.2, 0.35, 0.45]
+        .map((o, i) => ({ x: (i % 4) * 200, y: Math.floor(i / 4) * 200, o })),
+    };
+  }
+}
+</script>
+</body>
+</html>

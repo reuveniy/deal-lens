@@ -1,0 +1,158 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: Heebo, "Segoe UI", Tahoma, Arial, sans-serif; color: #1B2A41; background: #FAFAF7; }
+    a { color: #0E9A6C; } a:hover { color: #0B7F59; }
+    h1, h2, h3 { font-family: Rubik, Heebo, "Segoe UI", Tahoma, Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; }
+    th { text-align: start; font-size: 12px; color: #8A97A5; font-weight: 500; padding: 7px 12px; border-bottom: 1px solid #EEECE6; }
+    td { font-size: 13px; padding: 8px 12px; border-bottom: 1px solid #F3F1EB; }
+  </style>
+</helmet>
+<div dir="rtl" lang="he" style="width: 1440px; min-height: 1430px; background: #FAFAF7">
+
+  <div style="display: flex; align-items: center; gap: 20px; padding: 0 40px; height: 56px; background: #1B2A41; color: #FFFFFF">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="22" height="22" viewBox="0 0 28 28"><rect x="2" y="2" width="11" height="11" rx="2" fill="#0E9A6C"/><rect x="15" y="2" width="11" height="11" rx="2" fill="#4A5B72"/><rect x="2" y="15" width="11" height="11" rx="2" fill="#4A5B72"/><rect x="15" y="15" width="11" height="11" rx="2" fill="#FFFFFF"/></svg>
+      <div style="font-family: Rubik; font-weight: 700; font-size: 17px">דיל־לנס · ניהול</div>
+    </div>
+    <div style="display: flex; gap: 18px; font-size: 14px; color: #B9C3CE">
+      <span style="color: #FFFFFF; font-weight: 500">לוח בקרה</span><span>איכות נתונים</span><span>סורק חריגות</span><span>פניות</span>
+    </div>
+    <div style="margin-inline-start: auto; display: flex; gap: 10px; align-items: center; font-size: 12.5px; color: #B9C3CE">
+      <span style="background: #2A3B55; border-radius: 999px; padding: 4px 11px">yoseph@… · allowlist ✓</span>
+    </div>
+  </div>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-direction: column; gap: 16px">
+
+    <div style="display: flex; align-items: center; gap: 10px">
+      <h1 style="font-size: 26px; margin: 0">לוח בקרה</h1>
+      <div style="display: flex; gap: 4px; margin-inline-start: auto; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 8px; padding: 3px">
+        <sc-for list="{{ranges}}" as="r" hint-placeholder-count="3">
+          <div onClick="{{r.pick}}" style="padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; background: {{r.bg}}; color: {{r.color}}; cursor: pointer">{{r.label}}</div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Stat tiles -->
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 18px"><div style="font-size: 12.5px; color: #5D6B7A">בקשות</div><div style="font-family: Rubik; font-weight: 700; font-size: 24px; margin-top: 3px">{{reqs}}</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 18px"><div style="font-size: 12.5px; color: #5D6B7A">עלות LLM</div><div style="font-family: Rubik; font-weight: 700; font-size: 24px; margin-top: 3px">{{cost}}</div><div style="font-size: 11.5px; color: #0B7F59">{{costNote}}</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 18px"><div style="font-size: 12.5px; color: #5D6B7A">פגיעות מטמון</div><div style="font-family: Rubik; font-weight: 700; font-size: 24px; margin-top: 3px">64%</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 18px"><div style="font-size: 12.5px; color: #5D6B7A">תשובות מקורקעות</div><div style="font-family: Rubik; font-weight: 700; font-size: 24px; margin-top: 3px; color: #0B7F59">97.8%</div><div style="font-size: 11.5px; color: #8A97A5">יעד SLO: 95%+</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 18px"><div style="font-size: 12.5px; color: #5D6B7A">p95 מנוע / LLM</div><div style="font-family: Rubik; font-weight: 700; font-size: 24px; margin-top: 3px">142ms / 2.9s</div></div>
+    </div>
+
+    <!-- Charts row -->
+    <div style="display: flex; gap: 14px">
+      <div style="flex-grow: 1; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 20px">
+        <div style="display: flex; gap: 14px; align-items: center">
+          <div style="font-family: Rubik; font-weight: 600; font-size: 15px">בקשות לפי שעה</div>
+          <div style="display: flex; gap: 12px; font-size: 12px; color: #5D6B7A; margin-inline-start: auto">
+            <span style="display: flex; gap: 5px; align-items: center"><span style="width: 10px; height: 3px; background: #0E9A6C; display: inline-block; border-radius: 2px"></span>כלל הבקשות</span>
+            <span style="display: flex; gap: 5px; align-items: center"><span style="width: 10px; height: 3px; background: #3E6FD9; display: inline-block; border-radius: 2px"></span>בקשות LLM</span>
+          </div>
+        </div>
+        <svg width="640" height="180" viewBox="0 0 640 180" style="margin-top: 8px" direction="ltr">
+          <g stroke="#EEECE6" stroke-width="1"><path d="M30 150H630M30 105H630M30 60H630"/></g>
+          <g font-size="10" fill="#8A97A5" text-anchor="end"><text x="24" y="154">0</text><text x="24" y="109">400</text><text x="24" y="64">800</text></g>
+          <path d="{{allPath}}" fill="none" stroke="#0E9A6C" stroke-width="2"/>
+          <path d="{{llmPath}}" fill="none" stroke="#3E6FD9" stroke-width="2"/>
+        </svg>
+      </div>
+      <div style="width: 380px; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-family: Rubik; font-weight: 600; font-size: 15px">תוצאות קריאות LLM</div>
+        <sc-for list="{{outcomes}}" as="o" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 3px">
+            <div style="display: flex; justify-content: space-between; font-size: 12.5px"><span>{{o.label}}</span><span style="color: #5D6B7A">{{o.n}}</span></div>
+            <div style="height: 8px; background: #F1F0EA; border-radius: 4px"><div style="height: 8px; width: {{o.w}}; background: {{o.color}}; border-radius: 4px"></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Bottom row: scraper + ops -->
+    <div style="display: flex; gap: 14px; align-items: flex-start">
+      <div style="flex-grow: 1; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 10px 12px">
+        <div style="display: flex; align-items: center; padding: 6px 8px">
+          <div style="font-family: Rubik; font-weight: 600; font-size: 15px">לקוחות מסומנים — הגנת גירוד</div>
+          <span style="margin-inline-start: auto; background: #FDF1F1; color: #C43D3D; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600">2 פעילים</span>
+        </div>
+        <table>
+          <tr><th>מזהה לקוח</th><th>בקשות/שעה</th><th>דפוס</th><th>סומן</th><th>תגובות מזויפות</th><th></th></tr>
+          <tr><td style="font-family: monospace; font-size: 12px">ip:185.220.•.• · ua:7f3a</td><td>3,214</td><td>הליכה סדרתית</td><td>לפני 2ש׳</td><td>2,891</td><td style="color: #0E9A6C; font-weight: 500">ביטול סימון</td></tr>
+          <tr><td style="font-family: monospace; font-size: 12px">ip:45.133.•.• · ua:c21b</td><td>1,187</td><td>נפח חריג</td><td>לפני 6ש׳</td><td>1,002</td><td style="color: #0E9A6C; font-weight: 500">ביטול סימון</td></tr>
+        </table>
+      </div>
+      <div style="width: 380px; display: flex; flex-direction: column; gap: 14px">
+        <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-family: Rubik; font-weight: 600; font-size: 15px">ספק LLM</div>
+          <div style="display: flex; gap: 8px; align-items: center; font-size: 13px">
+            <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 4px 11px; font-weight: 600">Anthropic · פעיל</span>
+            <span style="color: #8A97A5">מפתח •••• 8f2k · אומת 09:14</span>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <div style="border: 1px solid #E7E5DF; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; flex-grow: 1; text-align: center">החלפת מפתח</div>
+            <div style="border: 1px solid #E7E5DF; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; flex-grow: 1; text-align: center">בדיקת תקינות</div>
+          </div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-family: Rubik; font-weight: 600; font-size: 15px">מאגר נתונים</div>
+          <div style="font-size: 13px; color: #5D6B7A">‏2,987 עסקאות בזיכרון · הוחלף 29.08 03:12 · 4 יישובים</div>
+          <div style="display: flex; gap: 8px">
+            <div style="background: #0E9A6C; color: #FFFFFF; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; flex-grow: 1; text-align: center">רענון נתונים</div>
+            <div style="border: 1px solid #E7E5DF; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; flex-grow: 1; text-align: center">דו"ח איכות</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() {
+    const range = this.state.range ?? 0;
+    const byRange = [
+      { reqs: '9,412', cost: '$11.20', costNote: 'תקציב יומי: $13 · 86%' },
+      { reqs: '61,377', cost: '$71.90', costNote: 'ממוצע $10.3/יום' },
+      { reqs: '248,051', cost: '$296.44', costNote: 'ממוצע $9.9/יום' },
+    ];
+    const all = [180, 120, 90, 110, 240, 420, 610, 690, 720, 680, 640, 700, 750, 720, 660, 610, 640, 700, 760, 730, 620, 480, 340, 240];
+    const llm = all.map((v) => Math.round(v * 0.34));
+    const x = (i) => 34 + i * 26;
+    const y = (v) => 150 - (v / 800) * 90 * (150 / 90);
+    const path = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + (150 - (v / 800) * 90).toFixed(1)).join(' ');
+    const d = byRange[range];
+    return {
+      ranges: ['24 שעות', '7 ימים', '30 יום'].map((label, i) => ({
+        label,
+        bg: i === range ? '#1B2A41' : 'transparent',
+        color: i === range ? '#FFFFFF' : '#5D6B7A',
+        pick: () => this.setState({ range: i }),
+      })),
+      reqs: d.reqs, cost: d.cost, costNote: d.costNote,
+      allPath: path(all),
+      llmPath: path(llm),
+      outcomes: [
+        { label: 'תקין', n: '3,161', w: '97%', color: '#0E9A6C' },
+        { label: 'JSON לא תקין (נוסה שוב)', n: '38', w: '9%', color: '#C98A0A' },
+        { label: 'פסילת קרקוע', n: '21', w: '6%', color: '#C98A0A' },
+        { label: 'זמן קצוב', n: '17', w: '5%', color: '#C43D3D' },
+        { label: 'שגיאת ספק', n: '9', w: '3%', color: '#C43D3D' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

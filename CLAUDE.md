@@ -134,6 +134,17 @@ renaming later is one commit (open question §9.1).
   outreach list with estimated monthly savings, refreshed on every rate change.
   Needs one new data source: BoI interest-rate series (small, public). (Phase 2)
 
+### Cross-cutting UI pattern: map + heatmap views
+Wherever results have a geographic dimension (buyer search, flip screener, equity
+radar, refinancing radar, advisors' area analysis), offer a **map view** (deals as
+pins, synced with the result list) and a **heatmap view** (₪/מ"ר or
+opportunity-score choropleth by neighborhood/city). Data reality staged honestly:
+- Phase 1: area-level choropleth + stylized street-grid maps — deal records carry
+  street names but no coordinates; neighborhood/city boundaries come from public
+  GeoJSON sources.
+- Phase 2: real street-level pin geocoding (gov street registry / OSM), real
+  basemap tiles (self-hosted or static — the CSP/no-egress and cost rules apply).
+
 ### §4a Premium tier (Google sign-in)
 
 Principle: **the grounded answer is always free** — signing in never changes what

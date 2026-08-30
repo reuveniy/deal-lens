@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: Heebo, "Segoe UI", Tahoma, Arial, sans-serif; color: #1B2A41; background: #FAFAF7; }
+    a { color: #0E9A6C; } a:hover { color: #0B7F59; }
+    h1, h2, h3 { font-family: Rubik, Heebo, "Segoe UI", Tahoma, Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; }
+    th { text-align: start; font-size: 12.5px; color: #8A97A5; font-weight: 500; padding: 8px 12px; border-bottom: 1px solid #EEECE6; }
+    td { font-size: 13.5px; padding: 9px 12px; border-bottom: 1px solid #F3F1EB; }
+  </style>
+</helmet>
+<div dir="rtl" lang="he" style="width: 1440px; min-height: 1400px; background: #FAFAF7">
+
+  <div style="display: flex; align-items: center; gap: 24px; padding: 0 48px; height: 56px; background: #FFFFFF; border-bottom: 1px solid #E7E5DF">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="22" height="22" viewBox="0 0 28 28"><rect x="2" y="2" width="11" height="11" rx="2" fill="#0E9A6C"/><rect x="15" y="2" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="2" y="15" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="15" y="15" width="11" height="11" rx="2" fill="#1B2A41"/></svg>
+      <div style="font-family: Rubik; font-weight: 700; font-size: 17px">דיל־לנס</div>
+    </div>
+    <div style="font-size: 13.5px; color: #8A97A5">מתווכים › <span style="color: #1B2A41; font-weight: 500">דו"ח השוואות</span></div>
+    <div style="margin-inline-start: auto; display: flex; gap: 12px; align-items: center; font-size: 13px; color: #5D6B7A">
+      <span style="background: #F1F0EA; border-radius: 999px; padding: 5px 12px">נותרו 7 דוחות היום</span>
+      <span style="width: 30px; height: 30px; border-radius: 50%; background: #E9EFFB; color: #3E6FD9; display: flex; align-items: center; justify-content: center; font-weight: 600">רכ</span>
+    </div>
+  </div>
+
+  <div style="max-width: 1180px; margin: 0 auto; padding: 32px 48px; display: flex; flex-direction: column; gap: 18px">
+    <h1 style="font-size: 32px; margin: 0">דו"ח השוואות — תארו את הנכס במילים שלכם</h1>
+
+    <!-- Input card -->
+    <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="border: 1px solid #E7E5DF; border-radius: 10px; padding: 14px 16px; font-size: 15px; line-height: 1.6; color: #1B2A41; min-height: 52px">
+        דירת 4 חדרים ברחוב סוקולוב בחולון, קומה 3 מתוך 6, 105 מטר, משופצת מהיסוד עם ממ"ד ומעלית, בלי חניה
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <div onClick="{{run}}" style="background: {{btnBg}}; color: #FFFFFF; border-radius: 10px; padding: 11px 26px; font-weight: 600; font-size: 15px; cursor: pointer">{{btnLabel}}</div>
+        <div style="font-size: 13px; color: #8A97A5">הדו"ח מבוסס אך ורק על עסקאות מזוהות; שדות חסרים יסומנו.</div>
+      </div>
+    </div>
+
+    <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+      <!-- Extracted attributes -->
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+        <span style="font-size: 13px; color: #5D6B7A">זוהו מהתיאור:</span>
+        <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500">חולון · סוקולוב</span>
+        <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500">4 חדרים</span>
+        <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500">105 מ"ר</span>
+        <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500">קומה 3/6</span>
+        <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500">משופץ</span>
+        <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500">ממ"ד · מעלית</span>
+        <span style="background: #FDF1F1; color: #C43D3D; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500">שנת בנייה — לא צוינה</span>
+      </div>
+
+      <!-- Comps table -->
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 8px 10px">
+        <div style="display: flex; align-items: center; padding: 10px 12px 2px">
+          <div style="font-family: Rubik; font-weight: 600; font-size: 15px">6 העסקאות הדומות ביותר</div>
+          <div style="margin-inline-start: auto; font-size: 12.5px; color: #8A97A5">התאמה לפי שכונה, גודל, מצב, קומה ועדכניות</div>
+        </div>
+        <table>
+          <tr><th>כתובת</th><th>דמיון</th><th></th><th>חדרים</th><th>מ"ר</th><th>קומה</th><th>מצב</th><th>תאריך</th><th>מחיר</th><th>‏₪/מ"ר</th></tr>
+          <sc-for list="{{comps}}" as="c" hint-placeholder-count="6">
+            <tr>
+              <td style="font-weight: 500">{{c.addr}}</td>
+              <td style="color: #0B7F59; font-weight: 600">{{c.sim}}%</td>
+              <td style="width: 70px"><div style="height: 6px; background: #F1F0EA; border-radius: 3px"><div style="height: 6px; width: {{c.sim}}%; background: #0E9A6C; border-radius: 3px"></div></div></td>
+              <td>{{c.rooms}}</td><td>{{c.sqm}}</td><td>{{c.floor}}</td><td>{{c.cond}}</td><td>{{c.date}}</td>
+              <td style="font-weight: 600">{{c.price}}</td><td>{{c.ppsqm}}</td>
+            </tr>
+          </sc-for>
+        </table>
+      </div>
+
+      <!-- Memo -->
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-family: Rubik; font-weight: 600; font-size: 16px">מזכר שמאי-סגנון</div>
+        <div style="font-size: 14.5px; line-height: 1.75">שש עסקאות דומות נסגרו בסביבת סוקולוב–ויצמן בחולון ב-14 החודשים האחרונים, בטווח של ‏29,500–33,800 ₪ למ"ר לדירות משופצות. בהתאם למאפייני הנכס (105 מ"ר, משופץ, ממ"ד, ללא חניה — גורם המפחית כ-3% באזור זה), טווח השווי המוערך הוא <b>‏3.15–3.35 מיליון ₪</b>, עם מרכז ב-<b>‏3.24 מיליון ₪</b>. העסקאות המצוטטות: D100479, D100511, D100488, N5000-0791, D100502, D100517.</div>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 4px">
+          <div style="background: #0E9A6C; color: #FFFFFF; border-radius: 8px; padding: 9px 18px; font-weight: 600; font-size: 14px">הורדת PDF ממותג</div>
+          <span style="background: #FFF9EE; border: 1px solid #EAD9B0; color: #8A6A14; border-radius: 999px; padding: 5px 12px; font-size: 12.5px">עם הלוגו שלכם — למנויים</span>
+          <span style="font-size: 12.5px; color: #8A97A5">שנת בנייה לא צוינה — הדו"ח מסמן זאת כשדה חסר.</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ready = this.state.ready ?? true;
+    return {
+      ready,
+      btnLabel: ready ? 'הפקה מחדש' : 'הפקת דו"ח השוואות',
+      btnBg: ready ? '#1B2A41' : '#0E9A6C',
+      run: () => this.setState({ ready: true }),
+      comps: [
+        { addr: 'סוקולוב 88, חולון', sim: 95, rooms: 4, sqm: 102, floor: '4/6', cond: 'משופץ', date: '06.2026', price: '‏3,290,000 ₪', ppsqm: '‏32,255' },
+        { addr: 'ויצמן 12, חולון', sim: 92, rooms: 4, sqm: 108, floor: '2/7', cond: 'משופץ', date: '04.2026', price: '‏3,340,000 ₪', ppsqm: '‏30,926' },
+        { addr: 'ההסתדרות 41, חולון', sim: 88, rooms: 4, sqm: 100, floor: '5/8', cond: 'משופץ', date: '02.2026', price: '‏3,180,000 ₪', ppsqm: '‏31,800' },
+        { addr: 'סוקולוב 61, חולון', sim: 86, rooms: 4, sqm: 110, floor: '1/6', cond: 'שמור', date: '01.2026', price: '‏2,980,000 ₪', ppsqm: '‏27,091' },
+        { addr: 'קוגל 8, חולון', sim: 83, rooms: 4.5, sqm: 112, floor: '3/9', cond: 'משופץ', date: '11.2025', price: '‏3,420,000 ₪', ppsqm: '‏30,536' },
+        { addr: 'ארלוזורוב 22, חולון', sim: 80, rooms: 4, sqm: 96, floor: '3/4', cond: 'משופץ', date: '09.2025', price: '‏3,050,000 ₪', ppsqm: '‏31,771' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

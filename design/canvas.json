@@ -1,0 +1,14 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1440, "h": 2060, "title": "דף הבית", "is_interactive": true },
+    { "file": "Search.dc.html", "x": 1560, "y": 0, "w": 1440, "h": 980, "title": "קונים — חיפוש + מפה", "is_interactive": true },
+    { "file": "Neighborhood.dc.html", "x": 3120, "y": 0, "w": 1440, "h": 1660, "title": "דף שכונה", "is_interactive": true },
+    { "file": "Seller.dc.html", "x": 0, "y": 2200, "w": 1440, "h": 1460, "title": "מוכרים — מזכר תמחור", "is_interactive": true },
+    { "file": "Broker.dc.html", "x": 1560, "y": 2200, "w": 1440, "h": 1400, "title": "מתווכים — דו\"ח השוואות", "is_interactive": true },
+    { "file": "Admin.dc.html", "x": 3120, "y": 2200, "w": 1440, "h": 1430, "title": "ניהול — לוח בקרה", "is_interactive": true }
+  ],
+  "annotations": [
+    { "id": "direction-note", "x": 0, "y": -190, "w": 460, "text": "דיל־לנס — אב-טיפוס UX (קליקבילי)\nמוסכמות UX בסגנון מדלן (חיפוש-גיבור, מפה+תוצאות, דף שכונה בלשוניות) עם מיתוג מקורי: ירוק #0E9A6C, נייבי #1B2A41, Rubik+Heebo.\nאינטראקציות: לשוניות חיפוש בבית · צ'יפים ומפה/מפת-חום בחיפוש · לשוניות דף שכונה + ריחוף על הגרף · מצב נכס במוכרים · הפקת דו\"ח במתווכים · טווחי זמן בניהול." }
+  ],
+  "launch": { "view": "canvas" }
+}
