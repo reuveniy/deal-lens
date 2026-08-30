@@ -124,6 +124,18 @@
       "invalid": "אימות SMTP נכשל — לא נשמר.",
       "hint": "צרו סיסמת אפליקציה ב-Google Account ← Security ← App passwords ובנקים ישלחו דרך החשבון הזה."
     },
+    "contact": {
+      "title": "יעד טופס יצירת קשר",
+      "hint": "לכתובת הזו יישלחו פניות מטופס \"צור קשר\"",
+      "current": "כתובת נוכחית",
+      "placeholder": "name@example.com",
+      "change": "שינוי כתובת",
+      "save": "שמירה",
+      "saving": "שומר…",
+      "cancel": "ביטול",
+      "invalid": "כתובת לא תקינה",
+      "mailMissing": "כדי לשלוח אימייל בפועל, הגדירו קודם חשבון שולח (Gmail) למעלה. עד אז הפניות נשמרות בתיבה בלבד."
+    },
     "google": {
       "title": "התחברות Google (OAuth)",
       "hint": "מזהה לקוח וסוד לכניסה עם Google",

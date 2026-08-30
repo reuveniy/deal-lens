@@ -60,7 +60,7 @@ docker run --rm -p 3000:3000 \
 # → https://localhost:3000 (self-signed; add -e HTTP_ONLY=1 for plain HTTP)
 ```
 
-Full droplet stack (app + Caddy TLS + Prometheus — spec §6):
+Full droplet stack (app + Caddy TLS + Prometheus + Grafana — spec §6):
 
 ```bash
 cp ops/.env.example ops/.env      # set SESSION_SECRET (required) + the rest
@@ -69,7 +69,10 @@ docker compose -f ops/docker-compose.yml --env-file ops/.env up -d --build
 ```
 
 Prometheus (scrapes `app:9464`, evaluates `ops/prometheus/alerts.yml`) is bound
-to `127.0.0.1:9090` — reach it via SSH tunnel only.
+to `127.0.0.1:9090`; Grafana — with a pre-provisioned **DealLens** dashboard
+(business KPIs, user experience, LLM usage/spend, system health) — to
+`127.0.0.1:3001` (login `admin` / `GRAFANA_PASSWORD`). Both are reachable via
+SSH tunnel only, e.g. `ssh -L 3001:127.0.0.1:3001 -L 9090:127.0.0.1:9090 <droplet>`.
 
 ## Configuration
 

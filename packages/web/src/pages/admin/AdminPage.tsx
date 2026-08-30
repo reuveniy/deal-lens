@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError, api } from '../../api/client';
+import { ContactPanel } from '../../components/ContactPanel';
 import { FlagsTable } from '../../components/FlagsTable';
 import { GoogleOAuthPanel } from '../../components/GoogleOAuthPanel';
 import { GoogleSignInButton } from '../../components/GoogleSignInButton';
@@ -183,6 +184,7 @@ export function AdminPage() {
             }}
           />
           <MailPanel />
+          <ContactPanel />
           <GoogleOAuthPanel />
         </div>
       </div>

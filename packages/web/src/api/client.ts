@@ -182,6 +182,13 @@ export const api = {
       body: JSON.stringify({ clientId }),
     }),
   reload: () => request<{ dealsLoaded: number }>('/api/admin/reload', { method: 'POST' }),
+  contactEmail: () =>
+    request<{ recipient: string; mailConfigured: boolean }>('/api/admin/contact-email'),
+  setContactEmail: (recipient: string) =>
+    request<{ recipient: string; mailConfigured: boolean }>('/api/admin/contact-email', {
+      method: 'POST',
+      body: JSON.stringify({ recipient }),
+    }),
   mailConfig: () => request<{ configured: boolean; address: string | null }>('/api/admin/mail'),
   setMailConfig: (address: string, appPassword: string) =>
     request<{ configured: boolean; address: string | null }>('/api/admin/mail', {

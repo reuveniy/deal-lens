@@ -41,4 +41,6 @@ export const config = {
   // Seed LLM key from env on first boot (spec §6 Runtime config).
   llmProviderSeed: process.env.LLM_PROVIDER ?? null,
   llmKeySeed: process.env.LLM_API_KEY ?? null,
+  // Default recipient for contact-form submissions; admin-editable at runtime.
+  contactRecipientSeed: process.env.CONTACT_RECIPIENT ?? 'yoseph.reuveni@gmail.com',
 } as const;

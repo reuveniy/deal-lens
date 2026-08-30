@@ -1,5 +1,6 @@
 import { LlmKeyUpdateSchema, type Overview, SourceIdSchema } from '@deallens/shared';
 import type { FastifyInstance } from 'fastify';
+import { z } from 'zod';
 import type { ScraperTracker } from '../antiscrape/tracker.ts';
 import type { GoogleConfigManager } from '../auth/googleConfig.ts';
 import { requireAdmin } from '../auth/session.ts';
@@ -9,6 +10,7 @@ import type { MailSender } from '../mail/sender.ts';
 import { registry } from '../metrics/index.ts';
 import type { Recomputer } from '../pipeline/recompute.ts';
 import { buildSourcePreview, listSources, madlanQuality } from '../pipeline/sources.ts';
+import type { ContactConfig } from '../state/contactConfig.ts';
 
 export interface AdminDeps {
   holder: StoreHolder;
@@ -17,10 +19,11 @@ export interface AdminDeps {
   tracker: ScraperTracker;
   mail: MailSender;
   googleConfig: GoogleConfigManager;
+  contactConfig: ContactConfig;
 }
 
 export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void {
-  const { holder, recomputer, keys, tracker, mail, googleConfig } = deps;
+  const { holder, recomputer, keys, tracker, mail, googleConfig, contactConfig } = deps;
 
   // every admin route is gated
   app.addHook('onRequest', async (request, reply) => {
@@ -139,5 +142,20 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
     recomputer.reloadStore();
     const store = holder.get();
     return { dealsLoaded: store.deals.length, swappedAt: holder.swappedAt };
+  });
+
+  // Contact-form recipient — where /api/contact submissions are emailed. Not a
+  // secret, so the full address is returned. Sending also requires the platform
+  // Gmail sender (/api/admin/mail) to be configured.
+  app.get('/api/admin/contact-email', async () => ({
+    recipient: contactConfig.recipient(),
+    mailConfigured: mail.configured(),
+  }));
+
+  app.post('/api/admin/contact-email', async (request, reply) => {
+    const parsed = z.object({ recipient: z.string().email() }).safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_email' });
+    contactConfig.setRecipient(parsed.data.recipient);
+    return { recipient: contactConfig.recipient(), mailConfigured: mail.configured() };
   });
 }

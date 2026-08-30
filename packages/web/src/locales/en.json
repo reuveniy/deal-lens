@@ -124,6 +124,18 @@
       "invalid": "SMTP verification failed — not saved.",
       "hint": "Create an app password at Google Account → Security → App passwords; bank requests are sent from this account."
     },
+    "contact": {
+      "title": "Contact-form recipient",
+      "hint": "\"Contact us\" submissions are emailed to this address",
+      "current": "Current address",
+      "placeholder": "name@example.com",
+      "change": "Change address",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "invalid": "Invalid email address",
+      "mailMissing": "To actually send email, configure a sender account (Gmail) above first. Until then submissions are stored in the inbox only."
+    },
     "google": {
       "title": "Google OAuth",
       "hint": "Client id + secret for Sign in with Google",

@@ -28,6 +28,7 @@ import { registerCompanyRoutes } from './routes/company.ts';
 import { registerInvestRoutes } from './routes/invest.ts';
 import { registerQueryRoutes } from './routes/query.ts';
 import { registerSellerRoutes } from './routes/seller.ts';
+import { ContactConfig } from './state/contactConfig.ts';
 import { ensureSelfSignedCert } from './tls.ts';
 
 // ---- load data before accepting traffic --------------------------------------
@@ -46,6 +47,7 @@ const googleConfig = new GoogleConfigManager(config.stateDir, {
   clientId: config.googleClientId,
   clientSecret: config.googleClientSecret,
 });
+const contactConfig = new ContactConfig(config.stateDir, config.contactRecipientSeed);
 
 // ---- app server ---------------------------------------------------------------
 // HTTPS with a self-signed cert by default (HTTP_ONLY=1 to opt out, e.g. behind
@@ -82,14 +84,14 @@ app.get('/api/health', async () => ({
 }));
 
 registerAuthRoutes(app, { googleConfig });
-registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail, googleConfig });
+registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail, googleConfig, contactConfig });
 registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerAdvisorsRoutes(app, { holder, tracker });
 registerSellerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBrokerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerInvestRoutes(app, { holder, tracker });
 registerBankRoutes(app, { mail });
-registerCompanyRoutes(app, { holder });
+registerCompanyRoutes(app, { holder, mail, contactConfig });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web
 // app runs via Vite on its own port proxying /api here; the built assets are
