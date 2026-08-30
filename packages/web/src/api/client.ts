@@ -6,6 +6,7 @@ import type {
   MortgageInput,
   MortgageResult,
   Nearby,
+  NegotiationResult,
   OnePager,
   Overview,
   QueryResult,
@@ -52,6 +53,11 @@ export const api = {
     request<OnePager>(withLocale(`/api/onepager/${encodeURIComponent(city)}`)),
   mortgage: (input: MortgageInput) =>
     request<MortgageResult>(withLocale('/api/mortgage'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  negotiation: (input: FairDealInput) =>
+    request<NegotiationResult>(withLocale('/api/negotiation'), {
       method: 'POST',
       body: JSON.stringify(input),
     }),

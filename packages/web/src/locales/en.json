@@ -214,7 +214,8 @@
       "mortgage": "Mortgage advisor",
       "fairDeal": "Fair-deal check",
       "safeRoom": "Safe-room premium",
-      "search": "Browse deals"
+      "search": "Browse deals",
+      "negotiation": "Negotiation brief"
     },
     "comingSoon": "Coming soon"
   },
@@ -250,5 +251,14 @@
     "apply": "Apply",
     "heatmap": "Heatmap — ₪/sqm by neighborhood",
     "results": "{{total}} matching deals"
+  },
+  "negotiation": {
+    "title": "Negotiation brief",
+    "subtitle": "What the asking price says vs closed deals — with a talking-point script",
+    "generate": "Build brief",
+    "briefTitle": "Negotiation script",
+    "insufficient": "Not enough comparable deals to build a script (need 5+).",
+    "noBrief": "The model did not return a grounded script — the data and comps are below.",
+    "cited": "Every claim links to a deal ID."
   }
 }

@@ -250,3 +250,10 @@ export const safeRoom = {
   premiumPct: 13.2,
   enoughData: true,
 };
+
+export const negotiation = {
+  fairDeal,
+  brief:
+    'המחיר המבוקש גבוה ב-4.4% מהחציון של השוואות (47,900 ₪/מ"ר).\n• עסקה N5000-0005 נסגרה ב-4,610,000 ₪.\n• הציעו קרוב לחציון והציגו את ההשוואות.',
+  mode: 'llm' as const,
+};

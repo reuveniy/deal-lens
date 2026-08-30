@@ -1,4 +1,4 @@
-import type { AskResponse } from '@deallens/shared';
+import type { AskResponse, NegotiationResult } from '@deallens/shared';
 import {
   FairDealInputSchema,
   MortgageInputSchema,
@@ -166,6 +166,48 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
       label: locale === 'en' ? (latinCity(he, store.cityEn) ?? he) : he,
     }));
     return { cities };
+  });
+
+  // Negotiation brief (#4): fair-deal comparison + an LLM-written cited script.
+  app.post('/api/negotiation', async (request, reply) => {
+    guard(request);
+    const parsed = FairDealInputSchema.safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const fairDeal = computeFairDeal(store, parsed.data);
+    const enough = fairDeal.verdict !== 'not_enough_data';
+
+    let brief: string | null = null;
+    if (enough && spine.available()) {
+      const context = {
+        input: parsed.data,
+        verdict: fairDeal.verdict,
+        askingPpsqm: fairDeal.askingPpsqm,
+        compMedianPpsqm: fairDeal.compMedianPpsqm,
+        deltaPct: fairDeal.deltaPct,
+        comps: fairDeal.comps,
+        compDeals: fairDeal.compSample.slice(0, 6).map((d) => ({
+          deal_id: d.deal_id,
+          neighborhood: d.neighborhood,
+          rooms: d.rooms,
+          size_sqm: d.size_sqm,
+          price_nis: d.price_nis,
+          deal_date: d.deal_date,
+        })),
+      };
+      brief = await spine.generateBrief(context, locale);
+    }
+
+    const response: NegotiationResult = {
+      fairDeal: {
+        ...fairDeal,
+        compSample: fairDeal.compSample.map((d) => localizeDeal(d, locale, store)),
+      },
+      brief,
+      mode: enough ? 'llm' : 'insufficient',
+    };
+    return response;
   });
 
   // Safe-room (ממ"ד) premium explorer (#14).

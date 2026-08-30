@@ -83,3 +83,13 @@ export const SafeRoomPremiumSchema = z.object({
   enoughData: z.boolean(),
 });
 export type SafeRoomPremium = z.infer<typeof SafeRoomPremiumSchema>;
+
+// ---- Negotiation brief (#4) ---------------------------------------------------
+
+export const NegotiationResultSchema = z.object({
+  fairDeal: FairDealResultSchema,
+  /** LLM-written negotiation script; null if too few comps or model unavailable */
+  brief: z.string().nullable(),
+  mode: z.enum(['llm', 'insufficient']),
+});
+export type NegotiationResult = z.infer<typeof NegotiationResultSchema>;

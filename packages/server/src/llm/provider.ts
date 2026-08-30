@@ -104,6 +104,37 @@ export class LlmSpine {
     return null; // degraded: UI falls back to the deterministic tables
   }
 
+  /**
+   * Negotiation brief (#4): a grounded, cited buyer script. Every price it names
+   * must come from the provided context (the fair-deal comparison + comp deals);
+   * grounding-post-checked, one retry, else null.
+   */
+  async generateBrief(
+    context: Record<string, unknown>,
+    locale: 'he' | 'en' = 'he',
+  ): Promise<string | null> {
+    const lang = locale === 'en' ? 'English' : 'Hebrew';
+    const system = [
+      `Write ONLY in ${lang}. You are a buyer's negotiation coach for Israeli real estate.`,
+      'From the DATA (a fairness verdict and comparable closed deals), write a short negotiation brief:',
+      'the situation in one line, then 2-4 bullet talking points a buyer can use.',
+      'You may state ONLY numbers that literally appear in DATA. Cite comp deals by their deal_id in parentheses.',
+      'Never invent numbers or claims. No legal/financial advice. Be concise.',
+    ].join('\n');
+    const user = `DATA:\n${JSON.stringify(context, null, 1)}`;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const text = await this.call({ system, user, maxTokens: 600 }, 'brief');
+      if (text === null) return null;
+      if (isGrounded(text, context)) {
+        llmRequests.inc({ stage: 'brief', outcome: 'ok' });
+        return text.trim();
+      }
+      llmRequests.inc({ stage: 'brief', outcome: 'grounding-reject' });
+    }
+    return null;
+  }
+
   private async call(turn: LlmTurn, stage: string): Promise<string | null> {
     const key = this.keys.getKey();
     if (!key) return null;
