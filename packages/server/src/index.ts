@@ -22,6 +22,7 @@ import { registerAdminRoutes } from './routes/admin.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerBankRoutes } from './routes/banks.ts';
 import { registerQueryRoutes } from './routes/query.ts';
+import { registerSellerRoutes } from './routes/seller.ts';
 
 // ---- load data before accepting traffic --------------------------------------
 const { store, files, dropped } = loadStore(config.dataDir);
@@ -63,6 +64,7 @@ app.get('/api/health', async () => ({
 registerAuthRoutes(app);
 registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail });
 registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
+registerSellerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBankRoutes(app, { mail });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web
