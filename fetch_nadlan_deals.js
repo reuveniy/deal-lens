@@ -18,6 +18,8 @@
  *   node fetch_nadlan_deals.js 3760
  *   node fetch_nadlan_deals.js --name אורנית        # look id up by name
  *   node fetch_nadlan_deals.js 3760 --all           # fetch every chunk, no cap
+ *   node fetch_nadlan_deals.js                      # random settlement with no
+ *                                                   # deals file in this folder yet
  *
  * settlementId is the `id` in the URL ?view=settlement&id=<ID>&page=deals
  * (e.g. 3760 = Oranit / אורנית). With --name, the id is resolved from the
@@ -90,10 +92,8 @@ function parseProxy(p) {
 }
 const proxy = parseProxy(valOf('--proxy') || process.env.NADLAN_PROXY);
 
-if (!positionalId && !nameArg) {
-  console.error('Usage: node fetch_nadlan_deals.js <settlementId | --name "שם ישוב"> [--all] [--max-chunks N] [--headful] [--out <basename>]');
-  process.exit(1);
-}
+// With no settlement id and no --name, a random not-yet-downloaded settlement
+// is picked from the official list (see below).
 
 // ---- load a puppeteer flavour --------------------------------------------
 function loadPuppeteer() {
@@ -121,9 +121,22 @@ function decode(text) {
 }
 
 // ---- CSV -----------------------------------------------------------------
-const CSV_COLS = ['row_id','address','dealDate','dealAmount','assetArea','priceSM','roomNum',
+// prevIndex: 0 = the listed deal; 1.. = the asset's prior deals (עסקאות קודמות),
+// which the API nests under prevDeals with only a date and amount — the physical
+// asset fields are inherited from the parent row (same row_id).
+const CSV_COLS = ['row_id','prevIndex','address','dealDate','dealAmount','assetArea','priceSM','roomNum',
   'floor','yearBuilt','buildingFloors','dealNature','parcelNum','neighborhoodName',
   'settlmentID','streetCode','hokHamecher'];
+function flattenPrevDeals(items) {
+  const rows = [];
+  for (const it of items) {
+    rows.push({ ...it, prevIndex: 0 });
+    (Array.isArray(it.prevDeals) ? it.prevDeals : []).forEach((p, i) => {
+      rows.push({ ...it, dealDate: p.dealDate, dealAmount: p.dealAmount, priceSM: null, prevIndex: i + 1 });
+    });
+  }
+  return rows;
+}
 function toCsv(items) {
   const esc = v => {
     if (v == null) return '';
@@ -152,6 +165,24 @@ function toCsv(items) {
     }
     settlementId = String(match.code);
     console.error(`Resolved "${nameArg}" -> ${match.name} (${settlementId})`);
+  } else if (!settlementId) {
+    // No id and no --name: pick a random settlement that has no deals file here
+    // yet (any nadlan_*_<id>_deals.json in this folder counts as downloaded).
+    const { loadSettlements } = require(path.join(__dirname, 'nadlan_settlements.js'));
+    const settlements = await loadSettlements();
+    const downloaded = new Set();
+    for (const f of fs.readdirSync(__dirname)) {
+      const m = f.match(/^nadlan_.*?(\d+)_deals\.json$/);
+      if (m) downloaded.add(Number(m[1]));
+    }
+    const remaining = settlements.filter(s => !downloaded.has(s.code));
+    if (!remaining.length) {
+      console.error('All settlements in settlements.json already have a deals file here — nothing left to fetch.');
+      process.exit(0);
+    }
+    const pick = remaining[Math.floor(Math.random() * remaining.length)];
+    settlementId = String(pick.code);
+    console.error(`No settlement given — picked random undownloaded settlement: ${pick.name} (${settlementId}); ${remaining.length - 1} others remain.`);
   }
   const URL = `https://www.nadlan.gov.il/?view=settlement&id=${settlementId}&page=deals`;
   const OUT = outBase || `nadlan_settlement_${settlementId}_deals`;
@@ -361,8 +392,9 @@ function toCsv(items) {
   const items = [...byId.values()].sort((a, b) => (a.row_id || 0) - (b.row_id || 0));
   const result = { settlement_id: Number(settlementId), source: URL, total_rows: totalRows, captured: items.length, fetched_at: new Date().toISOString(), items };
   fs.writeFileSync(path.resolve(`${OUT}.json`), JSON.stringify(result, null, 2));
-  fs.writeFileSync(path.resolve(`${OUT}.csv`), toCsv(items));
-  console.error(`Saved ${items.length}/${totalRows} deals -> ${OUT}.json and ${OUT}.csv`);
+  const csvRows = flattenPrevDeals(items);
+  fs.writeFileSync(path.resolve(`${OUT}.csv`), toCsv(csvRows));
+  console.error(`Saved ${items.length}/${totalRows} deals (+${csvRows.length - items.length} prior asset deals) -> ${OUT}.json and ${OUT}.csv`);
   await browser.close();
   if (closeProxy) await closeProxy();
 })().catch(e => { console.error('FATAL', e); process.exit(1); });

@@ -1,9 +1,14 @@
 # /// script
 # dependencies = ["pandas"]
 # ///
-"""Convert every nadlan_*_deals.csv in this directory to the exact structure
-and dtypes of madlan_deals_clean.csv (output: nadlan_*_deals_clean.csv)."""
+"""Convert every nadlan_*_deals.json (or .csv) in this directory to the exact
+structure and dtypes of madlan_deals_clean.csv (output: nadlan_*_deals_clean.csv).
+
+JSON inputs are preferred: they carry each asset's prevDeals (עסקאות קודמות —
+earlier sales of the same asset, date + amount only), which become their own
+deal rows inheriting the asset's physical attributes."""
 import glob
+import json
 import os
 import re
 import sys
@@ -106,33 +111,57 @@ def na_if_zero(series):
     return s.mask(s == 0)
 
 
-def convert(path, settlements):
+def load_deals(path):
+    """Read a nadlan capture into one row per deal, with prev_index marking
+    the asset's earlier sales (0 = the listed deal, 1.. = prevDeals)."""
+    if path.endswith(".json"):
+        with open(path, encoding="utf-8") as f:
+            items = json.load(f)["items"]
+        rows = []
+        for it in items:
+            rows.append({**it, "prev_index": 0})
+            for i, prev in enumerate(it.get("prevDeals") or [], 1):
+                rows.append({**it, "dealDate": prev.get("dealDate"),
+                             "dealAmount": prev.get("dealAmount"),
+                             "priceSM": None, "prev_index": i})
+        return pd.DataFrame(rows)
     df = pd.read_csv(path, encoding="utf-8-sig")
+    df["prev_index"] = (pd.to_numeric(df["prevIndex"], errors="coerce").fillna(0).astype(int)
+                        if "prevIndex" in df.columns else 0)
+    return df
+
+
+def convert(path, settlements):
+    df = load_deals(path)
     out = pd.DataFrame(index=df.index)
 
+    def src(name):  # optional source field: NA column when absent from a capture
+        return df[name] if name in df.columns else pd.Series(pd.NA, index=df.index)
+
     sid = df["settlmentID"].astype(str).str.strip()
-    out["deal_id"] = "N" + sid + "-" + df["row_id"].astype(int).astype(str).str.zfill(4)
+    prev = df["prev_index"].astype(int)
+    out["deal_id"] = ("N" + sid + "-" + df["row_id"].astype(int).astype(str).str.zfill(4)
+                      + prev.map(lambda i: f"-P{i}" if i else ""))
     city = sid.map(settlements)
     out["city"] = city.map(lambda c: CITY_MAP.get(c, c), na_action="ignore")
-    out["neighborhood"] = (df["neighborhoodName"].astype(str).str.strip()
-                           .replace({"": pd.NA, "nan": pd.NA, "0": pd.NA}))
-    out["street"] = df["address"].map(parse_street)
-    out["property_type"] = (df["dealNature"].astype(str).str.strip()
-                            .replace({"": pd.NA, "nan": pd.NA})
+    out["neighborhood"] = (src("neighborhoodName").astype(str).str.strip()
+                           .replace({"": pd.NA, "nan": pd.NA, "None": pd.NA, "0": pd.NA}))
+    out["street"] = src("address").map(parse_street)
+    out["property_type"] = (src("dealNature").astype(str).str.strip()
+                            .replace({"": pd.NA, "nan": pd.NA, "None": pd.NA})
                             .map(lambda t: PROPERTY_TYPE_MAP.get(t, t), na_action="ignore"))
-    out["rooms"] = na_if_zero(df["roomNum"]).astype("Float64")
-    out["size_sqm"] = na_if_zero(df["assetArea"]).round(0).astype("Int64")
-    out["floor"] = df["floor"].map(parse_floor).astype("Int64")
-    building_floors = df.get("buildingFloors", pd.Series(pd.NA, index=df.index))
-    out["total_floors"] = na_if_zero(building_floors).astype("Int64")
-    out["year_built"] = na_if_zero(df["yearBuilt"]).astype("Int64")
+    out["rooms"] = na_if_zero(src("roomNum")).astype("Float64")
+    out["size_sqm"] = na_if_zero(src("assetArea")).round(0).astype("Int64")
+    out["floor"] = src("floor").map(parse_floor).astype("Int64")
+    out["total_floors"] = na_if_zero(src("buildingFloors")).astype("Int64")
+    out["year_built"] = na_if_zero(src("yearBuilt")).astype("Int64")
     # attributes nadlan.gov.il does not publish stay empty (NA)
     out["condition"] = pd.NA
     for col in ["has_elevator", "has_parking", "has_balcony", "has_safe_room"]:
         out[col] = pd.Series(pd.NA, index=df.index, dtype="boolean")
     out["deal_date"] = pd.to_datetime(df["dealDate"], errors="coerce").dt.strftime("%Y-%m-%d")
-    out["price_nis"] = na_if_zero(df["dealAmount"]).astype("Int64")
-    out["price_per_sqm"] = na_if_zero(df["priceSM"]).astype("Int64")
+    out["price_nis"] = na_if_zero(src("dealAmount")).astype("Int64")
+    out["price_per_sqm"] = na_if_zero(src("priceSM")).astype("Int64")
     out["source"] = "רשות המסים"  # nadlan.gov.il republishes tax-authority deals
     out["price_per_sqm_calc"] = ((out["price_nis"] / out["size_sqm"])
                                  .round(0).astype("Int64"))
@@ -141,17 +170,24 @@ def convert(path, settlements):
 
 def main():
     settlements = load_settlements()
-    inputs = sorted(f for f in glob.glob(os.path.join(HERE, "nadlan_*_deals.csv"))
-                    if not f.endswith("_clean.csv"))
-    if not inputs:
-        sys.exit("no nadlan_*_deals.csv files found")
-    for path in inputs:
+    # one input per capture, preferring the JSON (it carries prevDeals)
+    bases = {}
+    for path in glob.glob(os.path.join(HERE, "nadlan_*_deals.json")):
+        bases[path[:-5]] = path
+    for path in glob.glob(os.path.join(HERE, "nadlan_*_deals.csv")):
+        if not path.endswith("_clean.csv"):
+            bases.setdefault(path[:-4], path)
+    if not bases:
+        sys.exit("no nadlan_*_deals.json/.csv files found")
+    for base, path in sorted(bases.items()):
         out = convert(path, settlements)
-        out_path = path.replace("_deals.csv", "_deals_clean.csv")
+        out_path = base + "_clean.csv"
         out.to_csv(out_path, index=False, encoding="utf-8-sig")
+        n_prev = int((out["deal_id"].str.contains("-P")).sum())
         unmapped = sorted(set(out["property_type"].dropna()) - set(PROPERTY_TYPE_MAP.values()))
         print(f"{os.path.basename(path)} -> {os.path.basename(out_path)}: "
-              f"{len(out)} rows, city={out['city'].dropna().unique().tolist()}")
+              f"{len(out)} rows ({n_prev} prior asset deals), "
+              f"city={out['city'].dropna().unique().tolist()}")
         if unmapped:
             print(f"  property_type values kept as-is (no madlan equivalent): {unmapped}")
 
