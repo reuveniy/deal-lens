@@ -1,5 +1,6 @@
 import type { AskResponse } from '@deallens/shared';
 import { useTranslation } from 'react-i18next';
+import { MarkdownLite } from './MarkdownLite';
 
 interface AnswerCardProps {
   response: AskResponse;
@@ -27,9 +28,7 @@ export function AnswerCard({ response }: AnswerCardProps) {
           {t('buy.notEnough', { count: aggregates.count })}
         </div>
       ) : narration ? (
-        <div className="whitespace-pre-line text-[15px] leading-relaxed">
-          {narration.replace(/\*\*/g, '')}
-        </div>
+        <MarkdownLite text={narration} />
       ) : (
         <div className="text-[14px] leading-relaxed text-muted">{t('buy.noAnswer')}</div>
       )}

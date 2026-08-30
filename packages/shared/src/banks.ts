@@ -16,13 +16,62 @@ export interface Bank {
 }
 
 export const BANKS: Bank[] = [
-  { id: 'mizrahi', nameHe: 'מזרחי-טפחות', nameEn: 'Mizrahi-Tefahot', short: 'טפחות', brandColor: '#E1251B', email: 'mortgage@mizrahi-tefahot.example' },
-  { id: 'leumi', nameHe: 'בנק לאומי', nameEn: 'Bank Leumi', short: 'Leumi', brandColor: '#00307D', email: 'mortgage@leumi.example' },
-  { id: 'hapoalim', nameHe: 'בנק הפועלים', nameEn: 'Bank Hapoalim', short: 'הפועלים', brandColor: '#E4022E', email: 'mortgage@hapoalim.example' },
-  { id: 'discount', nameHe: 'בנק דיסקונט', nameEn: 'Discount Bank', short: 'Discount', brandColor: '#00954C', email: 'mortgage@discountbank.example' },
-  { id: 'jerusalem', nameHe: 'בנק ירושלים', nameEn: 'Bank of Jerusalem', short: 'ירושלים', brandColor: '#5B2A86', email: 'mortgage@bankjerusalem.example' },
-  { id: 'beinleumi', nameHe: 'הבינלאומי', nameEn: 'First International', short: 'Beinleumi', brandColor: '#0072BC', email: 'mortgage@fibi.example' },
-  { id: 'mercantile', nameHe: 'מרכנתיל', nameEn: 'Mercantile', short: 'Mercantile', brandColor: '#D6001C', email: 'mortgage@mercantile.example' },
+  {
+    id: 'mizrahi',
+    nameHe: 'מזרחי-טפחות',
+    nameEn: 'Mizrahi-Tefahot',
+    short: 'טפחות',
+    brandColor: '#E1251B',
+    email: 'mortgage@mizrahi-tefahot.example',
+  },
+  {
+    id: 'leumi',
+    nameHe: 'בנק לאומי',
+    nameEn: 'Bank Leumi',
+    short: 'Leumi',
+    brandColor: '#00307D',
+    email: 'mortgage@leumi.example',
+  },
+  {
+    id: 'hapoalim',
+    nameHe: 'בנק הפועלים',
+    nameEn: 'Bank Hapoalim',
+    short: 'הפועלים',
+    brandColor: '#E4022E',
+    email: 'mortgage@hapoalim.example',
+  },
+  {
+    id: 'discount',
+    nameHe: 'בנק דיסקונט',
+    nameEn: 'Discount Bank',
+    short: 'Discount',
+    brandColor: '#00954C',
+    email: 'mortgage@discountbank.example',
+  },
+  {
+    id: 'jerusalem',
+    nameHe: 'בנק ירושלים',
+    nameEn: 'Bank of Jerusalem',
+    short: 'ירושלים',
+    brandColor: '#5B2A86',
+    email: 'mortgage@bankjerusalem.example',
+  },
+  {
+    id: 'beinleumi',
+    nameHe: 'הבינלאומי',
+    nameEn: 'First International',
+    short: 'Beinleumi',
+    brandColor: '#0072BC',
+    email: 'mortgage@fibi.example',
+  },
+  {
+    id: 'mercantile',
+    nameHe: 'מרכנתיל',
+    nameEn: 'Mercantile',
+    short: 'Mercantile',
+    brandColor: '#D6001C',
+    email: 'mortgage@mercantile.example',
+  },
 ];
 
 export const BANK_IDS = BANKS.map((b) => b.id) as [string, ...string[]];

@@ -6,6 +6,7 @@ import { api } from '../../api/client';
 import { CitySelect } from '../../components/CitySelect';
 import { DealsTable } from '../../components/DealsTable';
 import { FairDealCard } from '../../components/FairDealCard';
+import { MarkdownLite } from '../../components/MarkdownLite';
 
 export function NegotiationPage() {
   const { t } = useTranslation();
@@ -89,7 +90,7 @@ export function NegotiationPage() {
               <div className="mb-2 font-display text-[16px] font-semibold">
                 {t('negotiation.briefTitle')}
               </div>
-              <div className="whitespace-pre-line text-[15px] leading-relaxed">{r.brief}</div>
+              <MarkdownLite text={r.brief} />
               <div className="mt-2 text-[12px] text-faint">{t('negotiation.cited')}</div>
             </div>
           ) : (
