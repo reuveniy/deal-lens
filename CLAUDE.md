@@ -115,9 +115,16 @@ IDs (#n) reference `PRODUCT_IDEAS.md` §4; "P1" marks Phase 1 flagships.
 ## 6. Architecture
 
 ### Runtime
-- **One Node/TypeScript server** (Fastify or Express) as the `app` container:
-  serves the built React SPA, `/storybook`, `/api/*`, and static pre-generated
-  pages; exposes `/metrics` on an internal-only port (§ Observability).
+- **One Node/TypeScript server — Fastify** — as the `app` container: serves the
+  built React SPA, `/storybook`, `/api/*` (REST, zod-validated on both ends — the
+  same style the public broker API #20 will use), and static pre-generated pages;
+  exposes `/metrics` on an internal-only port (§ Observability).
+- **Rendering split**: content pages (neighborhood one-pagers, yearly
+  retrospective) are **SSG static HTML**, regenerated at build and on data swap —
+  fast, SEO-able, and LLM-outage-proof by construction. Interactive tools
+  (ask-the-deals, memos, comps, admin) are the React SPA, which fetches via
+  **TanStack Query** (stale-while-error keeps last good data visible in degraded
+  mode).
 - **In-memory data store — no database, external or embedded.** On startup (and on
   data update) the server parses `data/clean/**` into plain typed structures inside
   the Node process: a deals array plus precomputed indexes (by city/neighborhood,
@@ -252,6 +259,22 @@ in Phase 1):
 - Example-based tests are allowed for fixed known answers (e.g. a specific
   neighborhood's median from a frozen fixture) — but any bug fix ships with a
   property or a seeded regression case, not just the one example.
+
+### Repo structure & tooling (decided)
+- **npm workspaces monorepo**: `packages/server` (Fastify, engine, LLM adapter,
+  SSG generator), `packages/web` (React + Storybook), `packages/shared` (zod
+  schemas, deal model, types — single source of truth for server, web, and
+  test-arbitrary generation), `packages/pipeline` (the existing fetch/convert
+  scripts move here). One lockfile; typed imports across packages.
+- **Lint/format**: Biome (one tool, one config, one CI step).
+- **UI copy**: Hebrew via an i18n library (react-i18next), `he` the only locale
+  shipped; typed keys, strings in locale files — no inline literals in components.
+- **E2E**: a Playwright smoke pack (~5 RTL flows: one per persona, admin gate,
+  LLM-down fallback banner) runs in CI against the built container image.
+- **CI/CD**: GitHub Actions on every push — typecheck, Biome, property tests,
+  docker build, Playwright smoke; **green main auto-deploys** to the droplet
+  (ssh + compose pull/up). Rollback = revert commit (redeploys prior image) or
+  `compose up` the previous tag manually.
 
 ### General
 - React + Storybook for all UI, same-host serving; stories per component.
