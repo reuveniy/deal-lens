@@ -38,6 +38,10 @@
  *   --shot            save PNG screenshots (<out>_loaded.png etc.) so you can see
  *                     what the browser sees even with no display — the reliable
  *                     way to "watch" it on WSL / a headless box.
+ *   --proxy <url>     route all browser traffic through an HTTP/S proxy, given as
+ *                     "[http://]user:pass@host:port" (or set NADLAN_PROXY). Useful
+ *                     to avoid per-IP reCAPTCHA throttling. Credentials are passed
+ *                     via page.authenticate (Chrome ignores inline proxy creds).
  *
  * REQUIREMENTS
  *   npm install puppeteer          # bundles its own Chromium (easiest), OR
@@ -55,7 +59,7 @@ const path = require('path');
 
 // ---- args ----------------------------------------------------------------
 const argv = process.argv.slice(2);
-const takesValue = new Set(['--out', '--max-chunks', '--name']);
+const takesValue = new Set(['--out', '--max-chunks', '--name', '--proxy']);
 const valueIdx = new Set();      // indices that are a flag's value, not positional
 argv.forEach((a, i) => { if (takesValue.has(a)) valueIdx.add(i + 1); });
 const valOf = flag => { const i = argv.indexOf(flag); return i !== -1 ? argv[i + 1] : null; };
@@ -66,6 +70,25 @@ const headful = argv.includes('--headful');
 const shot = argv.includes('--shot');
 const outBase = valOf('--out');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---- optional HTTP/S proxy ("[http://]user:pass@host:port") ---------------
+// Chrome can't take inline proxy credentials, so we pass host:port via
+// --proxy-server and feed the username/password through page.authenticate.
+function parseProxy(p) {
+  if (!p) return null;
+  const s = p.replace(/^https?:\/\//i, '');
+  const at = s.lastIndexOf('@');
+  let username = null, password = null, hostport = s;
+  if (at !== -1) {
+    const creds = s.slice(0, at);
+    hostport = s.slice(at + 1);
+    const ci = creds.indexOf(':');
+    username = ci === -1 ? creds : creds.slice(0, ci);
+    password = ci === -1 ? '' : creds.slice(ci + 1);
+  }
+  return { server: `http://${hostport}`, hostport, username, password };
+}
+const proxy = parseProxy(valOf('--proxy') || process.env.NADLAN_PROXY);
 
 if (!positionalId && !nameArg) {
   console.error('Usage: node fetch_nadlan_deals.js <settlementId | --name "שם ישוב"> [--all] [--max-chunks N] [--headful] [--out <basename>]');
@@ -138,6 +161,10 @@ function toCsv(items) {
     headless: headful ? false : 'new',
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--lang=he-IL', '--window-size=1400,1000'],
   };
+  if (proxy) {
+    launchOpts.args.push(`--proxy-server=${proxy.server}`);
+    console.error(`Routing through proxy ${proxy.hostport}${proxy.username ? ` (user ${proxy.username})` : ''}`);
+  }
   if (core) {
     const exe = detectChrome();
     if (!exe) { console.error('Set CHROME_PATH to your Chrome binary (puppeteer-core has no bundled browser).'); process.exit(1); }
@@ -148,6 +175,9 @@ function toCsv(items) {
 
   const browser = await pptr.launch(launchOpts);
   const page = await browser.newPage();
+  if (proxy && proxy.username != null) {
+    await page.authenticate({ username: proxy.username, password: proxy.password });
+  }
   await page.setViewport({ width: 1400, height: 1000 });
   await page.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36');
 
