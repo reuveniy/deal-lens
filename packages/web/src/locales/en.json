@@ -266,7 +266,8 @@
       "invest": "Entrepreneurs — overview",
       "flipScreener": "Flip screener",
       "buyHome": "Buyers — overview",
-      "refinance": "Refinancing radar"
+      "refinance": "Refinancing radar",
+      "duel": "Deal duel"
     },
     "comingSoon": "Coming soon"
   },
@@ -955,5 +956,20 @@
     "none": "No deals with a rate drop above 2 percentage points.",
     "unavailable": "Bank of Israel rate data is unavailable right now.",
     "note": "Estimate only: assumes a 70%-of-price loan, a 25-year term, and a mortgage rate ≈ BoI rate + 1.5%. Actual figures depend on the loan, its track and any early-repayment fees."
+  },
+  "duel": {
+    "title": "Deal duel",
+    "subtitle": "Compare two specific apartments head to head — which is the better value",
+    "compare": "Compare",
+    "city": "City",
+    "rooms": "Rooms",
+    "size": "sqm",
+    "asking": "Asking",
+    "side": {
+      "a": "Apartment A",
+      "b": "Apartment B"
+    },
+    "winner": "{{side}} is the better value by ₪/sqm vs its area comparables.",
+    "tie": "Both apartments are priced very similarly relative to their areas."
   }
 }

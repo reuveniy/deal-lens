@@ -6,6 +6,8 @@ import type {
   ComparisonResult,
   ContactInput,
   ContactResult,
+  DealDuelInput,
+  DealDuelResult,
   DelegationStatus,
   FairDealInput,
   FairDealResult,
@@ -181,6 +183,11 @@ export const api = {
   },
   compare: (input: ComparisonInput) =>
     request<ComparisonResult>(withLocale('/api/compare'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  duel: (input: DealDuelInput) =>
+    request<DealDuelResult>(withLocale('/api/duel'), {
       method: 'POST',
       body: JSON.stringify(input),
     }),

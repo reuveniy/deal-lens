@@ -72,6 +72,24 @@ export const FairDealResultSchema = z.object({
 });
 export type FairDealResult = z.infer<typeof FairDealResultSchema>;
 
+// ---- Deal-vs-deal duel (#16 for two specific listings) ------------------------
+
+/** Compare two specific deals/listings head to head (each fair-deal-scored). */
+export const DealDuelInputSchema = z.object({
+  a: FairDealInputSchema,
+  b: FairDealInputSchema,
+});
+export type DealDuelInput = z.infer<typeof DealDuelInputSchema>;
+
+export const DealDuelResultSchema = z.object({
+  a: FairDealResultSchema,
+  b: FairDealResultSchema,
+  /** engine pick: 'a' | 'b' | 'tie' by ₪/sqm vs each area's comp median */
+  betterValue: z.enum(['a', 'b', 'tie']),
+  verdict: z.string().nullable(), // LLM comparison, grounded (or null)
+});
+export type DealDuelResult = z.infer<typeof DealDuelResultSchema>;
+
 // ---- Safe-room premium explorer (#14) ----------------------------------------
 
 export const SafeRoomPremiumSchema = z.object({

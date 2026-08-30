@@ -1,6 +1,7 @@
 import type {
   AskResponse,
   ComparisonResult,
+  DealDuelResult,
   NegotiationResult,
   RequirementResult,
   School,
@@ -8,6 +9,7 @@ import type {
 } from '@deallens/shared';
 import {
   ComparisonInputSchema,
+  DealDuelInputSchema,
   FairDealInputSchema,
   MortgageInputSchema,
   QuerySpecSchema,
@@ -292,6 +294,50 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
       );
     }
     const response: ComparisonResult = { a, b, verdict };
+    return response;
+  });
+
+  // Deal-vs-deal duel: two specific listings, each fair-deal-scored, with an
+  // engine "better value" pick and a grounded LLM verdict.
+  app.post('/api/duel', async (request, reply) => {
+    guard(request);
+    const parsed = DealDuelInputSchema.safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const a = computeFairDeal(store, parsed.data.a);
+    const b = computeFairDeal(store, parsed.data.b);
+
+    // Better value = lower asking ₪/sqm relative to its own area's comp median.
+    const ratio = (r: typeof a) =>
+      r.compMedianPpsqm && r.compMedianPpsqm > 0 ? r.askingPpsqm / r.compMedianPpsqm : Number.NaN;
+    const ra = ratio(a);
+    const rb = ratio(b);
+    let betterValue: 'a' | 'b' | 'tie' = 'tie';
+    if (Number.isFinite(ra) && Number.isFinite(rb)) {
+      betterValue = Math.abs(ra - rb) < 0.01 ? 'tie' : ra < rb ? 'a' : 'b';
+    }
+
+    let verdict: string | null = null;
+    if (spine.available() && a.compMedianPpsqm !== null && b.compMedianPpsqm !== null) {
+      verdict = await spine.generateBrief(
+        {
+          question:
+            "A buyer is choosing between two specific apartments (A and B). Using each one's asking ₪/sqm vs its own area comp median, say which is the better value and why, in 2-3 sentences.",
+          dealA: { input: parsed.data.a, ...a, compSample: undefined },
+          dealB: { input: parsed.data.b, ...b, compSample: undefined },
+          enginePick: betterValue,
+        },
+        locale,
+      );
+    }
+
+    const response: DealDuelResult = {
+      a: { ...a, compSample: a.compSample.map((d) => localizeDeal(d, locale, store)) },
+      b: { ...b, compSample: b.compSample.map((d) => localizeDeal(d, locale, store)) },
+      betterValue,
+      verdict,
+    };
     return response;
   });
 

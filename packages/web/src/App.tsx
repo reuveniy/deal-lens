@@ -14,6 +14,7 @@ import { BrokersPage } from './pages/brokers/BrokersPage';
 import { BuyHubPage } from './pages/buy/BuyHubPage';
 import { BuyPage } from './pages/buy/BuyPage';
 import { ComparePage } from './pages/buy/ComparePage';
+import { DealDuelPage } from './pages/buy/DealDuelPage';
 import { FairDealPage } from './pages/buy/FairDealPage';
 import { MortgagePage } from './pages/buy/MortgagePage';
 import { NegotiationPage } from './pages/buy/NegotiationPage';
@@ -94,6 +95,7 @@ export default function App() {
           <Route path="/buy/fair-deal" element={<FairDealPage />} />
           <Route path="/buy/negotiation" element={<NegotiationPage />} />
           <Route path="/buy/compare" element={<ComparePage />} />
+          <Route path="/buy/duel" element={<DealDuelPage />} />
           <Route path="/buy/reality" element={<RealityPage />} />
           <Route path="/buy/tutor" element={<TutorPage />} />
           <Route path="/buy/requirements" element={<RequirementsPage />} />
