@@ -245,6 +245,74 @@ hits cells with n<5 constantly. Whatever gets built, the "I don't have enough da
 say" path should be a first-class, visible feature — constraint 5 turned into a selling
 point at the demo.
 
+## 5. Mortgage Advisor — "כמה בית אני באמת יכול להרשות לעצמי"
+
+Input: net monthly household income + cash on hand. Output: the deals from the dataset
+this buyer can actually close, computed under real Israeli mortgage rules — not a generic
+affordability slider. The LLM's role: explain the binding constraint in Hebrew ("ההון
+העצמי שלך מספיק ל-2.1M אבל ההכנסה מגבילה אותך ל-1.87M"), and re-plan when the user
+changes inputs. The engine is deterministic.
+
+### The affordability engine (Bank of Israel rules, uniform across banks)
+
+Per the Banking Supervision directives (ניהול בנקאי תקין 329):
+
+| Constraint | Regulatory limit | Bank practice |
+|---|---|---|
+| Max LTV — דירה יחידה (first/only home) | 75% | as regulated |
+| Max LTV — משפרי דיור (replacement home) | 70% | as regulated |
+| Max LTV — דירה להשקעה (investment) | 50% | as regulated |
+| Payment-to-income (יחס החזר) | ≤50% of net income | banks approve ~36–40% |
+| Rate mix | ≥⅓ fixed rate | — |
+| Max term | 30 years | — |
+
+Worked example (net ₪20K/mo, ₪500K cash, first home, ~5%/25yr):
+max payment 40% → ₪8K/mo → supports ≈₪1.37M loan; cash as 25% equity allows a ₪2.0M
+home needing a ₪1.5M loan → **income is the binding constraint → budget ≈₪1.87M**.
+Purchase costs (מס רכישה, lawyer ~1.5%, broker ~2%) must come off the cash first.
+
+### The location layer — where the deal is changes the financing %
+
+The 75/70/50 ceilings are *national*; no bank may exceed them anywhere. What varies by
+location is each bank's **internal risk policy**, driven almost entirely by land
+registration status — and that is strongly geographic:
+
+| Bank | בתוך הקו הירוק, טאבו מוסדר | יו"ש — עירוני מוסדר (אריאל, מעלה אדומים) | יו"ש — ישוב קהילתי בר-רשות (למשל אורנית) | נחלה במושב / קיבוץ | ללא רישום טאבו (חברה משכנת, מושע) |
+|---|---|---|---|---|---|
+| מזרחי-טפחות (37% מהשוק) | up to reg. max | lends; the specialist for יו"ש | lends; the go-to bank, case-by-case % | ~50–60% | lends; specializes in complex deals |
+| הפועלים / משכן | up to reg. max | lends, reduced % | case-by-case, often reduced | ~50–60% | stricter terms |
+| לאומי | up to reg. max | lends, reduced % | case-by-case | ~50–60% | stricter terms |
+| דיסקונט + מרכנתיל | up to reg. max | case-by-case | case-by-case | ~50–60% | specialist for מושע (עד 20 בעלים) ודירות מפוצלות |
+| הבינלאומי | up to reg. max | often declines | often declines | rarely | rarely |
+| בנק ירושלים | up to reg. max | case-by-case | case-by-case | case-by-case | case-by-case |
+
+Documented patterns behind the table (banks do not publish per-city rate cards; the
+percentages surface through advisors and industry coverage):
+
+- **Beyond the Green Line financing drops to ~60%** vs 75% inside it, and some banks
+  decline entirely; the drop depends on the settlement's land regime: civil-administration
+  registered cities (easiest) → WZO "בר-רשות" community settlements → manual Jordanian-era
+  registry in western Samaria (hardest). Oranit-style bar-rashut is the middle tier: most
+  banks will lend, at reduced % or with extra collateral, and מזרחי-טפחות is consistently
+  named the specialist.
+- **Moshav/kibbutz nachalot get ~50–60%** — the land is רשות מקרקעי ישראל leasehold that
+  cannot be freely sold, so banks cap financing regardless of the buyer's profile.
+- **Arab localities are the extreme case of the same mechanism**: widespread unregistered
+  land means mortgages there are ~2% of the national pool vs 21.4% population share, with
+  ~0.3pp higher rates — often replaced by unsecured housing loans. A financing-aware
+  product must model "which banks will even lend here," not just the %.
+
+### Why this is a product
+
+Madlan today has only a mortgage-advisor *directory*; Zillow's BuyAbility proves the
+funnel value of income-first search. Uniquely for Israel, the same apartment price is
+affordable in פתח תקווה and out of reach in אורנית for the identical buyer (₪500K cash
+at 75% LTV → ₪2.0M budget; at 60% → ₪1.25M). No Israeli site computes that. The deals
+dataset supplies the inventory; the table above supplies the financing layer; the LLM
+narrates the constraint math and drafts the "what to ask each bank" checklist.
+Data needed to productionize: a maintained bank-policy matrix (partner with mortgage
+advisors — they are also the monetization channel: qualified, financing-scored leads).
+
 ## Sources
 - https://zillow.mediaroom.com/2025-07-15-Summer-just-got-hotter-Zillow-debuts-five-powerful-new-features
 - https://www.zillowgroup.com/news/zillow-showcase-brings-listings-to-life/
@@ -255,3 +323,13 @@ point at the demo.
 - https://www.housecanary.com/products/canary-ai
 - https://www.realestatenews.com/2026/07/21/compass-unveils-ai-assistant-brokerage-comparison-tool-launches
 - https://www.opendoor.com/articles/real-estate-comps
+
+Mortgage-advisor research (section 5):
+- https://www.kolzchut.org.il/he/מגבלות_על_לקיחת_משכנתא (Bank of Israel LTV/PTI/term limits)
+- https://www.boi.org.il/media/awzpw01q/329.pdf (ניהול בנקאי תקין 329 — housing-loan limits)
+- https://yoshke.co.il/residence-is-in-judea-and-samaria/ (יו"ש: ~60% vs 75%, three land regimes)
+- https://moti.org.il/article/69 (משכנתא מעבר לקו הירוק)
+- https://www.evensapir.co.il/mortgage-which-bank/ (per-bank specializations: מזרחי-טפחות ביו"ש, דיסקונט במושע, market shares)
+- https://www.ashlaw.co.il/משכנתא-לנחלה/ (נחלה: ~50–60% financing)
+- https://www.boi.org.il/publications/pressreleases/ניתוח-שוק-המשכנתאות-ללווים-מהמגזר-הערבי-על-רקע-הכשלים-המבניים-בתחום-הדיור-במגזר-זה/ (Arab-sector mortgage exclusion: 2% of pool, +0.3pp)
+- https://www.gov.il/he/service/mortgage_registration_samaria (רישום משכנתא במקרקעין ביו"ש — המנהל האזרחי)
