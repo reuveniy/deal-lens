@@ -267,7 +267,9 @@
       "flipScreener": "סורק עסקאות פליפ",
       "buyHome": "קונים — סקירה"
     },
-    "comingSoon": "בקרוב"
+    "comingSoon": "בקרוב",
+    "menu": "תפריט",
+    "closeMenu": "סגירת התפריט"
   },
   "advisors": {
     "landing": {

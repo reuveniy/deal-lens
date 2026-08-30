@@ -267,7 +267,9 @@
       "flipScreener": "Flip screener",
       "buyHome": "Buyers — overview"
     },
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
   },
   "advisors": {
     "landing": {

@@ -1,10 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { AccountMenu } from './components/AccountMenu';
 import { Footer } from './components/Footer';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
-import { PersonaNav } from './components/PersonaNav';
+import { PersonaNav, PersonaNavMobile } from './components/PersonaNav';
 import { AdminPage } from './pages/admin/AdminPage';
 import { AdvisorsPage } from './pages/advisors/AdvisorsPage';
 import { WorkbenchPage } from './pages/advisors/WorkbenchPage';
@@ -38,39 +39,98 @@ const queryClient = new QueryClient({
   },
 });
 
+const COMPANY_LINKS = [
+  { to: '/products', key: 'company.footer.product' },
+  { to: '/about', key: 'company.footer.about' },
+  { to: '/contact', key: 'company.footer.contact' },
+];
+
 function Header() {
   const { t } = useTranslation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const close = () => setMenuOpen(false);
   return (
-    <header className="flex h-14 items-center gap-3 border-b border-line bg-surface px-6">
-      <Link to="/" className="flex items-center gap-2">
-        <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden>
-          <rect x="2" y="2" width="11" height="11" rx="2" fill="#0E9A6C" />
-          <rect x="15" y="2" width="11" height="11" rx="2" fill="#BFE5D5" />
-          <rect x="2" y="15" width="11" height="11" rx="2" fill="#BFE5D5" />
-          <rect x="15" y="15" width="11" height="11" rx="2" fill="#1B2A41" />
-        </svg>
-        <span className="font-display text-lg font-bold">{t('brand')}</span>
-      </Link>
-      <PersonaNav />
-      <nav className="ms-3 hidden items-center gap-1 sm:flex">
-        {[
-          { to: '/products', key: 'company.footer.product' },
-          { to: '/about', key: 'company.footer.about' },
-          { to: '/contact', key: 'company.footer.contact' },
-        ].map((l) => (
-          <Link
-            key={l.to}
-            to={l.to}
-            className="rounded-md px-2.5 py-1.5 text-[14.5px] font-medium text-muted hover:bg-line-soft hover:text-ink"
+    <header className="border-b border-line bg-surface">
+      <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
+        <Link to="/" onClick={close} className="flex shrink-0 items-center gap-2">
+          <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden>
+            <rect x="2" y="2" width="11" height="11" rx="2" fill="#0E9A6C" />
+            <rect x="15" y="2" width="11" height="11" rx="2" fill="#BFE5D5" />
+            <rect x="2" y="15" width="11" height="11" rx="2" fill="#BFE5D5" />
+            <rect x="15" y="15" width="11" height="11" rx="2" fill="#1B2A41" />
+          </svg>
+          <span className="font-display text-lg font-bold">{t('brand')}</span>
+        </Link>
+        {/* Full inline nav — desktop only; collapses into the drawer below lg. */}
+        <div className="hidden items-center gap-3 lg:flex">
+          <PersonaNav />
+          <nav className="ms-3 flex items-center gap-1">
+            {COMPANY_LINKS.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className="rounded-md px-2.5 py-1.5 text-[14.5px] font-medium text-muted hover:bg-line-soft hover:text-ink"
+              >
+                {t(l.key)}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className="ms-auto flex items-center gap-2 sm:gap-3">
+          <LanguageSwitcher />
+          <div className="hidden lg:block">
+            <AccountMenu />
+          </div>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? t('nav.closeMenu') : t('nav.menu')}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line text-ink hover:bg-line-soft lg:hidden"
           >
-            {t(l.key)}
-          </Link>
-        ))}
-      </nav>
-      <div className="ms-auto flex items-center gap-3">
-        <LanguageSwitcher />
-        <AccountMenu />
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>
+              {menuOpen ? (
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
+      {/* Mobile drawer: persona sections, company links, account — below lg only. */}
+      {menuOpen ? (
+        <div className="max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-line-soft px-4 py-4 lg:hidden">
+          <PersonaNavMobile onNavigate={close} />
+          <nav className="mt-4 flex flex-col gap-1 border-t border-line-soft pt-4">
+            {COMPANY_LINKS.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                onClick={close}
+                className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-muted hover:bg-line-soft hover:text-ink"
+              >
+                {t(l.key)}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-4 border-t border-line-soft pt-4">
+            <AccountMenu />
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }
