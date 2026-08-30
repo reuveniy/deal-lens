@@ -128,3 +128,11 @@ app.log.info(
 if (config.https && !tls) {
   app.log.warn('HTTPS requested but no cert (openssl missing?) — serving HTTP.');
 }
+// Auth diagnostic: how many admin emails loaded, and whether an env override is
+// in effect. If this logs 0 (or a list that omits your email), that's why
+// /admin returns not_admin — unset/fix ADMIN_EMAILS and restart.
+app.log.info(
+  `auth: ${config.adminEmails.length} admin email(s) loaded · ADMIN_EMAILS env ${
+    process.env.ADMIN_EMAILS === undefined ? 'unset (using default allowlist)' : 'SET (overriding)'
+  } · google ${googleConfig.configured() ? 'configured' : 'not configured'}`,
+);
