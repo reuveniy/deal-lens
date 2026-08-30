@@ -742,7 +742,7 @@ export const refinance: RefinanceRadarResult = {
   totalOpportunities: 42,
   opportunities: [
     {
-      deal: sampleDeals[0]!,
+      deal: sampleDeals[0] as Deal,
       rateAtDeal: 8.4,
       currentRate: 3.5,
       rateDropPct: 4.9,
@@ -752,7 +752,7 @@ export const refinance: RefinanceRadarResult = {
       totalSaving: 222432,
     },
     {
-      deal: sampleDeals[1]!,
+      deal: sampleDeals[1] as Deal,
       rateAtDeal: 4.75,
       currentRate: 3.5,
       rateDropPct: 1.25,
