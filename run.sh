@@ -3,13 +3,13 @@
 # dev mode (server on :3000 with polling reload + web on :5173).
 #
 #   ./run.sh                          # admin allowlist defaults to ADMIN_EMAILS below
-#   ADMIN_EMAILS=me@x.com ./run.sh    # override the allowlisted admin
+#   ADMIN_EMAILS=me@x.com ./run.sh    # override the allowlisted admins
 #
-# DEV_ADMIN=1 enables POST /api/auth/dev-login (local development only).
+# Sign-in is Google-only; admin = a Google login with an allowlisted email.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-ADMIN_EMAILS="${ADMIN_EMAILS:-yny.all@gmail.com}"
+ADMIN_EMAILS="${ADMIN_EMAILS:-yoseph.reuveni@gmail.com,yny.all@gmail.com}"
 
 echo "stopping existing dev processes (if any)..."
 # by port: app server, internal metrics, vite
@@ -19,5 +19,5 @@ pkill -f 'nodemon -L -e ts,json' 2>/dev/null || true
 pkill -f 'tsx src/index.ts' 2>/dev/null || true
 sleep 1
 
-echo "starting dev mode (admin: $ADMIN_EMAILS)..."
-exec env ADMIN_EMAILS="$ADMIN_EMAILS" DEV_ADMIN=1 npm run dev
+echo "starting dev mode (admins: $ADMIN_EMAILS)..."
+exec env ADMIN_EMAILS="$ADMIN_EMAILS" npm run dev
