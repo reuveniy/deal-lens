@@ -1,0 +1,74 @@
+# DealLens droplet stack (spec §6): app (Node server) · caddy (TLS) · prometheus
+# (scraper + rule evaluation, internal-only). Run from the repo root:
+#
+#   docker compose -f ops/docker-compose.yml --env-file ops/.env up -d --build
+#
+# Data stays on the host: ./data is mounted into the app container, never baked
+# into the image; mutable runtime state lives in the named `state` volume.
+
+name: deallens
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      # Caddy terminates TLS; the app serves plain HTTP inside the network.
+      HTTP_ONLY: "1"
+      # Metrics bind to the compose network so prometheus can scrape app:9464.
+      # The port is exposed, never published — unreachable from outside.
+      METRICS_HOST: "0.0.0.0"
+      PUBLIC_URL: ${PUBLIC_URL:-https://localhost}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-yoseph.reuveni@gmail.com,yny.all@gmail.com}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in ops/.env}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      # Seed key for first boot only — rotatable at runtime from /admin (§6).
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    volumes:
+      - ../data:/data # raw datasets (rw: admin-triggered fetches write here)
+      - state:/state # LLM key, scraper flags, sessions — survives redeploys
+    expose:
+      - "3000"
+      - "9464"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      # Real domain => automatic Let's Encrypt; default localhost => internal CA.
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:9090" # UI via SSH tunnel only — never public
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prom_data:/prometheus
+
+volumes:
+  state:
+  caddy_data:
+  caddy_config:
+  prom_data:

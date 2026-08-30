@@ -1,0 +1,8 @@
+# TLS termination + compression for the DealLens app container (spec §6).
+# SITE_ADDRESS comes from compose: a real domain gets automatic Let's Encrypt
+# certificates; the localhost default uses Caddy's internal CA.
+
+{$SITE_ADDRESS:localhost} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}

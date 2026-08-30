@@ -1,0 +1,76 @@
+# SLA alert rules (spec §6 Observability). Metric names/labels match
+# packages/server/src/metrics/index.ts — route classes are static|engine|admin.
+# Delivery: a free webhook receiver (ntfy/Telegram) chosen at deploy; no
+# Alertmanager container in Phase 1, so rules are visible in the Prometheus UI.
+
+groups:
+  - name: deallens-sla
+    rules:
+      - alert: SiteDown
+        expr: up{job="app"} == 0
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "App target down — site unreachable"
+
+      - alert: ErrorRateHigh
+        expr: >
+          sum(rate(http_requests_total{status=~"5.."}[5m]))
+            / sum(rate(http_requests_total[5m])) > 0.01
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "5xx ratio above 1% over 5m"
+
+      - alert: LatencySLABreach
+        expr: >
+          histogram_quantile(0.95, sum by (le) (
+            rate(http_request_duration_seconds_bucket{route=~"static|engine"}[10m])
+          )) > 0.3
+        for: 10m
+        labels:
+          severity: warn
+        annotations:
+          summary: "static/engine p95 latency above 300ms"
+
+      - alert: LlmDegraded
+        expr: >
+          sum(increase(llm_requests_total{outcome!="ok"}[1h]))
+            / sum(increase(llm_requests_total[1h])) > 0.05
+        for: 10m
+        labels:
+          severity: warn
+        annotations:
+          summary: "LLM non-ok outcome ratio above 5% over 1h"
+
+      - alert: BudgetBurn
+        # 1.5x the ~$13/day Anthropic budget from the §6 cost model.
+        expr: sum(increase(llm_cost_usd_total[1d])) > 20
+        labels:
+          severity: warn
+        annotations:
+          summary: "Daily LLM spend above 1.5x budget"
+
+      - alert: MemoryPressure
+        expr: process_resident_memory_bytes{job="app"} > 0.8 * 1024 * 1024 * 1024
+        for: 10m
+        labels:
+          severity: warn
+        annotations:
+          summary: "App RSS above 80% of a 1GB droplet"
+
+      - alert: DataStale
+        expr: time() - store_swap_timestamp > 45 * 24 * 3600
+        labels:
+          severity: info
+        annotations:
+          summary: "No store swap in 45 days — deals feed stopped"
+
+      - alert: ScraperFlagged
+        expr: increase(scraper_flagged_total[10m]) > 0
+        labels:
+          severity: warn
+        annotations:
+          summary: "A client crossed the anti-scraping threshold (now poisoned)"
