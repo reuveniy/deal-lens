@@ -192,7 +192,29 @@ architecture-session evidence (constraint: "know what it costs").
 
 ## 8. Working conventions
 
-- TypeScript everywhere; Python scripts were retired in the TS migration.
+### Testing: property-based first
+- Unit/functional tests use **property-based testing with fast-check** (the
+  ecosystem standard — TS-native, actively maintained, ~34M weekly downloads, and
+  the only mainstream JS option with fully **integrated automatic shrinking**,
+  which survives `.map/.chain/.filter`-composed arbitraries; jsverify and
+  testcheck-js also shrink but are unmaintained since ~2018).
+- Runner: **Vitest** via `@fast-check/vitest` (`test.prop`). Failing cases print a
+  seed; reproduce with `fc.assert(..., { seed, path })` — commit the seed in the
+  regression test.
+- **`zod-fast-check`** derives arbitraries from the same zod schemas that validate
+  LLM output (QuerySpec etc.) — one source of truth for shape and generation.
+- Property targets (grow this list): engine invariants (filtered results ⊆ store;
+  aggregates equal a naive recompute; comps are symmetric in distance), parser
+  total-functions (Hebrew floor labels, street splitting, CSV round-trip never
+  throws on arbitrary rows), grounding post-check (every number in a narration
+  appears in its context pack), mortgage math bounds (payment ≤ PTI cap, loan ≤ LTV
+  ceiling for all inputs), atomic store swap (model-based test: readers never
+  observe a mixed dataset).
+- Example-based tests are allowed for fixed known answers (e.g. a specific
+  neighborhood's median from a frozen fixture) — but any bug fix ships with a
+  property or a seeded regression case, not just the one example.
+
+### General
 - React + Storybook for all UI, same-host serving; stories per component.
 - Conventional commits after each completed step; no AI attribution in commits.
 - Temp/scratch files never in the repo.
