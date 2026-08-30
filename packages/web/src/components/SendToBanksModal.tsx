@@ -16,7 +16,7 @@ export function SendToBanksModal({
   budget: number;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const banks = useQuery({ queryKey: ['banks'], queryFn: api.banks, enabled: open });
   const delegation = useQuery({
     queryKey: ['delegation'],
@@ -64,7 +64,7 @@ export function SendToBanksModal({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/40" />
         <Dialog.Content
-          dir="rtl"
+          dir={i18n.dir()}
           className="fixed inset-x-4 top-[5vh] z-50 mx-auto flex max-h-[90vh] max-w-2xl flex-col gap-4 overflow-auto rounded-xl border border-line bg-surface p-5 shadow-2xl focus:outline-none"
         >
           <div className="flex items-center gap-3">
@@ -93,7 +93,10 @@ export function SendToBanksModal({
               {send.data.sent.map((s) => (
                 <div key={s.bankId} className="flex items-center gap-2 text-[13px]">
                   <span>
-                    {banks.data?.banks.find((b) => b.id === s.bankId)?.nameHe ?? s.bankId}
+                    {(() => {
+                      const b = banks.data?.banks.find((x) => x.id === s.bankId);
+                      return b ? (i18n.language === 'en' ? b.nameEn : b.nameHe) : s.bankId;
+                    })()}
                   </span>
                   <span className={s.ok ? 'text-primary-strong' : 'text-danger'}>
                     {s.ok ? '✓' : `✗ ${s.error ?? ''}`}

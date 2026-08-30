@@ -1,9 +1,10 @@
 import type { Bank } from '@deallens/shared';
 import { useTranslation } from 'react-i18next';
+import { BankLogo } from './BankLogo';
 
 /**
- * Brand-colored wordmark badge as a placeholder for a bank logo. Real logos are
- * trademarked and need licensed assets — this is deliberately a stand-in.
+ * A lender's selectable badge: a brand emblem (BankLogo) plus the bank name.
+ * The emblem leads (start side), so it sits left in LTR and right in RTL.
  */
 export function BankBadge({
   bank,
@@ -26,12 +27,7 @@ export function BankBadge({
         selected ? 'border-primary bg-primary-tint' : 'border-line bg-surface'
       } ${interactive ? 'cursor-pointer hover:border-primary-soft' : 'cursor-default'}`}
     >
-      <span
-        className="flex h-9 min-w-9 items-center justify-center rounded-md px-2 font-display text-[12px] font-bold text-white"
-        style={{ background: bank.brandColor }}
-      >
-        {bank.short}
-      </span>
+      <BankLogo bank={bank} />
       <span className="text-[14px] font-medium">{name}</span>
       {interactive ? (
         <span
