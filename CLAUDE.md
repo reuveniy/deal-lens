@@ -167,6 +167,11 @@ interface LlmProvider {
   the context pack, else the response is regenerated once, then rejected.
 - Timeouts: fast tier 8s, quality tier 30s; circuit breaker flips features to
   cached/deterministic mode.
+- **Abuse/budget protection** (public LLM endpoints on a personal budget): per-IP
+  token-bucket rate limit on LLM routes (~10/min, generous for humans), plus a
+  global daily spend breaker — when `llm_cost_usd_total` crosses 2× the daily
+  budget, LLM routes flip to deterministic mode until midnight (BudgetBurn alert
+  fires at 1.5× first, §Observability). Static/engine routes are never limited.
 
 ### Cost model @ 10k requests/day (assumptions in parentheses)
 | Route | Share | Tokens/req (in uncached + cached / out) | Anthropic/day | OpenAI/day |
@@ -259,6 +264,13 @@ in Phase 1):
 - Example-based tests are allowed for fixed known answers (e.g. a specific
   neighborhood's median from a frozen fixture) — but any bug fix ships with a
   property or a seeded regression case, not just the one example.
+- **LLM prompt behavior**: CI never calls a live model — it runs the full pipeline
+  (compile → validate → engine → narrate → grounding post-check) against recorded
+  provider responses via the mock adapter (deterministic, free). Separately, a
+  versioned **eval set** (~30 questions across the 7 locales with expected
+  QuerySpecs) runs against the live model manually before releases that touch
+  prompts/models; results are committed alongside the set so drift is visible in
+  git history.
 
 ### Repo structure & tooling (decided)
 - **npm workspaces monorepo**: `packages/server` (Fastify, engine, LLM adapter,
@@ -266,6 +278,10 @@ in Phase 1):
   schemas, deal model, types — single source of truth for server, web, and
   test-arbitrary generation), `packages/pipeline` (the existing fetch/convert
   scripts move here). One lockfile; typed imports across packages.
+- **Styling**: Tailwind v4, logical properties only (`ms-*/me-*`, `start/end`) so
+  RTL⇄LTR flips are free across all 7 locales; design tokens in Tailwind config.
+- **Components**: Radix primitives (headless, a11y- and RTL-aware) styled with our
+  Tailwind system; every component ships a Storybook story (rendered RTL + LTR).
 - **Lint/format**: Biome (one tool, one config, one CI step).
 - **UI copy / i18n**: react-i18next with **7 locales** — the 5 most-spoken
   languages worldwide (English, Mandarin Chinese, Hindi, Spanish, French) plus the
@@ -298,8 +314,10 @@ in Phase 1):
     quality-tier generation cost — see cost model).
 - **E2E**: a Playwright smoke pack (~5 RTL flows: one per persona, admin gate,
   LLM-down fallback banner) runs in CI against the built container image.
-- **CI/CD**: GitHub Actions on every push — typecheck, Biome, property tests,
-  docker build, Playwright smoke; **green main auto-deploys** to the droplet
+- **Branching**: short-lived branches + PRs into main; CI must be green on the PR
+  before merge. Nothing pushes straight to main — merge is the deploy trigger.
+- **CI/CD**: GitHub Actions — typecheck, Biome, property tests, docker build,
+  Playwright smoke on every PR; **green main auto-deploys** to the droplet
   (ssh + compose pull/up). Rollback = revert commit (redeploys prior image) or
   `compose up` the previous tag manually.
 
