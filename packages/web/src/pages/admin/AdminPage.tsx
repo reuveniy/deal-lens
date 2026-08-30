@@ -116,6 +116,7 @@ export function AdminPage() {
                 source={s}
                 busy={recompute.state === 'running'}
                 open={openSource === s.id}
+                quality={s.id === 'madlan' ? o.madlanQuality : undefined}
                 onUpdate={(id) => updateSource.mutate(id)}
                 onToggle={(id) => setOpenSource(openSource === id ? null : id)}
               />
@@ -169,35 +170,20 @@ export function AdminPage() {
         />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Panel title={t('admin.quality.title')} hint={t('admin.quality.hint')}>
-          {o.madlanQuality.length === 0 ? (
-            <div className="py-2 text-[13px] text-faint">{t('admin.quality.clean')}</div>
-          ) : (
-            <div className="flex flex-col gap-1.5">
-              {o.madlanQuality.map((q) => (
-                <div
-                  key={q.id}
-                  className="flex items-center gap-3 rounded-lg border border-line-soft px-3 py-2"
-                >
-                  <span className="grow text-[13px]">{q.label}</span>
-                  <span className="rounded-full bg-danger-tint px-2.5 py-0.5 font-display text-[13px] font-bold text-danger">
-                    {q.count.toLocaleString('he-IL')}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </Panel>
-
-        <Panel title={t('admin.scraper.title')}>
-          <FlagsTable flags={flags.data?.flags ?? []} onUnflag={(id) => unflag.mutate(id)} />
-        </Panel>
-      </div>
+      <Panel title={t('admin.scraper.title')}>
+        <FlagsTable flags={flags.data?.flags ?? []} onUnflag={(id) => unflag.mutate(id)} />
+      </Panel>
 
       <SourcePreviewDialog
         sourceId={openSource}
-        sourceLabel={o.sources.find((s) => s.id === openSource)?.label ?? null}
+        sourceLabel={
+          openSource
+            ? t(
+                `admin.sources.labels.${openSource}`,
+                o.sources.find((s) => s.id === openSource)?.label ?? '',
+              )
+            : null
+        }
         onClose={() => setOpenSource(null)}
         fetchPreview={api.sourcePreview}
       />

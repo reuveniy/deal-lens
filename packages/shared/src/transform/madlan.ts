@@ -137,13 +137,20 @@ export function madlanRowsToDeals(
 
 export type YeshuvimRow = Record<string, string | undefined>;
 
-/** yeshuvim.csv rows -> (settlement id -> name) and (normalized name -> code). */
+/**
+ * yeshuvim.csv rows -> (settlement id -> name), (normalized name -> code), and
+ * (normalized Hebrew city -> official Latin name).
+ */
 export function settlementLookups(rows: YeshuvimRow[]): {
   idToName: Map<string, string>;
   cityToCode: Map<string, number>;
+  cityEn: Map<string, string>;
 } {
   const idToName = new Map<string, string>();
   const cityToCode = new Map<string, number>();
+  const cityEn = new Map<string, string>();
+  const titleCase = (s: string): string =>
+    s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
   for (const row of rows) {
     const sid = (row['סמל_ישוב'] ?? '').trim();
     const name = (row['שם_ישוב'] ?? '').trim();
@@ -152,6 +159,8 @@ export function settlementLookups(rows: YeshuvimRow[]): {
     const normalized = normalizeCity(name);
     const code = Number(sid);
     if (normalized !== null && Number.isFinite(code)) cityToCode.set(normalized, code);
+    const latin = (row['שם_ישוב_לועזי'] ?? '').trim();
+    if (normalized !== null && latin) cityEn.set(normalized, titleCase(latin));
   }
-  return { idToName, cityToCode };
+  return { idToName, cityToCode, cityEn };
 }

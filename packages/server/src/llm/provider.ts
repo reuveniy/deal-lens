@@ -74,13 +74,21 @@ export class LlmSpine {
     return null;
   }
 
-  async narrate(question: string, result: QueryResult): Promise<string | null> {
+  async narrate(
+    question: string,
+    result: QueryResult,
+    locale: 'he' | 'en' = 'he',
+  ): Promise<string | null> {
     const pack = contextPack(result);
+    const lang = locale === 'en' ? 'English' : 'Hebrew';
+    const priceExample =
+      locale === 'en' ? '3,450,000 -> 3.45 million ₪' : '3,450,000 -> 3.45 מיליון ₪';
     const system = [
-      'You are the answer layer of an Israeli closed-deals site. Answer in Hebrew, 1-3 sentences.',
+      `Answer ONLY in ${lang}. Every word of your reply must be ${lang}. 1-3 sentences.`,
+      'You are the answer layer of an Israeli closed-deals site.',
       'You may state ONLY numbers that literally appear in the DATA block. Never invent, derive, average or extrapolate numbers.',
-      'If enoughData is false, say explicitly there is not enough data (fewer than 5 relevant deals) and state only the count.',
-      'No advice, no speculation. Format big prices in millions when natural (e.g. 3,450,000 -> 3.45 מיליון ₪).',
+      `If enoughData is false, say explicitly (in ${lang}) there is not enough data (fewer than 5 relevant deals) and state only the count.`,
+      `No advice, no speculation. Format big prices in millions when natural (e.g. ${priceExample}).`,
     ].join('\n');
     const user = `שאלה: ${question}\n\nDATA:\n${JSON.stringify(pack, null, 1)}`;
 

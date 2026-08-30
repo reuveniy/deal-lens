@@ -6,6 +6,7 @@ import type {
   Overview,
   ScraperFlag,
 } from '@deallens/shared';
+import i18n from '../i18n';
 
 class ApiError extends Error {
   constructor(
@@ -15,6 +16,9 @@ class ApiError extends Error {
     super(`API ${status}`);
   }
 }
+
+const withLocale = (url: string): string =>
+  url + (url.includes('?') ? '&' : '?') + `locale=${i18n.language}`;
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -29,9 +33,13 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   ask: (question: string) =>
-    request<AskResponse>('/api/ask', { method: 'POST', body: JSON.stringify({ question }) }),
-  nearby: () => request<Nearby>('/api/nearby'),
-  onePager: (city: string) => request<OnePager>(`/api/onepager/${encodeURIComponent(city)}`),
+    request<AskResponse>(withLocale('/api/ask'), {
+      method: 'POST',
+      body: JSON.stringify({ question }),
+    }),
+  nearby: () => request<Nearby>(withLocale('/api/nearby')),
+  onePager: (city: string) =>
+    request<OnePager>(withLocale(`/api/onepager/${encodeURIComponent(city)}`)),
   me: () => request<{ email: string | null; isAdmin: boolean }>('/api/auth/me'),
   devLogin: () => request<{ email: string }>('/api/auth/dev-login', { method: 'POST', body: '{}' }),
   overview: () => request<Overview>('/api/admin/overview'),
@@ -39,7 +47,7 @@ export const api = {
     request<{ started: boolean }>(`/api/admin/sources/${id}/update`, { method: 'POST' }),
   sourcePreview: (id: string, offset = 0) =>
     request<import('../components/SourcePreview').SourcePreviewData>(
-      `/api/admin/sources/${id}/preview?limit=100&offset=${offset}`,
+      withLocale(`/api/admin/sources/${id}/preview?limit=100&offset=${offset}`),
     ),
   llmKey: () => request<LlmKeyStatus>('/api/admin/llm-key'),
   rotateLlmKey: (provider: string, apiKey: string, workspaceId?: string) =>

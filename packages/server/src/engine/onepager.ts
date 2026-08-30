@@ -1,9 +1,14 @@
-import { type OnePager, isPriceable } from '@deallens/shared';
+import { type OnePager, isPriceable, latinCity, transliterate } from '@deallens/shared';
+import type { Locale } from './localize.ts';
 import { median } from './stats.ts';
 import type { DealStore } from './store.ts';
 
 /** Precomputable market brief for one city (buyer neighborhood one-pager, #6). */
-export function buildOnePager(store: DealStore, city: string): OnePager | null {
+export function buildOnePager(
+  store: DealStore,
+  city: string,
+  locale: Locale = 'he',
+): OnePager | null {
   const deals = store.byCity.get(city);
   if (!deals) return null;
   const priceable = deals.filter(isPriceable);
@@ -21,10 +26,19 @@ export function buildOnePager(store: DealStore, city: string): OnePager | null {
 
   const neighborhoods = store.rollups
     .filter((r) => r.city === city && r.neighborhood !== null)
-    .sort((a, b) => b.deals - a.deals);
+    .sort((a, b) => b.deals - a.deals)
+    .map((r) =>
+      locale === 'en'
+        ? {
+            ...r,
+            city: latinCity(r.city, store.cityEn) ?? r.city,
+            neighborhood: transliterate(r.neighborhood),
+          }
+        : r,
+    );
 
   return {
-    city,
+    city: locale === 'en' ? (latinCity(city, store.cityEn) ?? city) : city,
     totalDeals: priceable.length,
     medianPrice: median(priceable.map((d) => d.price_nis as number)),
     medianPpsqm: median(

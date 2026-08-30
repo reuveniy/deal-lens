@@ -34,10 +34,17 @@ export class DealStore {
   readonly builtAt: string;
   /** deal_id -> the pre-transformation source record (for admin previews). */
   readonly rawById: ReadonlyMap<string, unknown>;
+  /** normalized Hebrew city -> official Latin name (for the English UI). */
+  readonly cityEn: ReadonlyMap<string, string>;
 
-  constructor(deals: Deal[], rawById: ReadonlyMap<string, unknown> = new Map()) {
+  constructor(
+    deals: Deal[],
+    rawById: ReadonlyMap<string, unknown> = new Map(),
+    cityEn: ReadonlyMap<string, string> = new Map(),
+  ) {
     this.deals = deals;
     this.rawById = rawById;
+    this.cityEn = cityEn;
     this.builtAt = new Date().toISOString();
 
     const byCity = new Map<string, Deal[]>();
@@ -113,11 +120,13 @@ export function loadStore(dataDir: string): LoadResult {
   // settlements lookup (best-effort — nadlan deals still load without it)
   let idToName = new Map<string, string>();
   let cityToCode = new Map<string, number>();
+  let cityEn = new Map<string, string>();
   const yeshuvimFile = path.join(rawDir, 'data.gov.il', 'yeshuvim.csv');
   try {
     const lookups = settlementLookups(parseCsvFile<YeshuvimRow>(yeshuvimFile));
     idToName = lookups.idToName;
     cityToCode = lookups.cityToCode;
+    cityEn = lookups.cityEn;
     files.push(yeshuvimFile);
   } catch {
     // missing lookup file — cities stay null for nadlan rows
@@ -170,7 +179,7 @@ export function loadStore(dataDir: string): LoadResult {
     seen.add(result.data.deal_id);
     deals.push(result.data);
   }
-  return { store: new DealStore(deals, rawById), files, dropped };
+  return { store: new DealStore(deals, rawById, cityEn), files, dropped };
 }
 
 /** Holds the live store reference; swap() is the single atomic mutation point. */

@@ -34,7 +34,13 @@
       "dealsNote": "Updating deals downloads the most-populous settlement not yet fetched from nadlan.gov.il (up to ~1,000 deals per settlement when logged out; takes a few minutes).",
       "memoryNote": "More rows load into memory than the raw source: each asset's prior deals (prevDeals) become their own rows, and the madlan sample joins in — after cleaning and de-duplication.",
       "phaseDownloading": "Downloading data…",
-      "phaseRecomputing": "Download complete — computing and swapping in memory…"
+      "phaseRecomputing": "Download complete — computing and swapping in memory…",
+      "labels": {
+        "deals": "Deals (nadlan.gov.il)",
+        "madlan": "Madlan sample (challenge file)",
+        "settlements": "Localities (data.gov.il)",
+        "population": "Population (Population Authority)"
+      }
     },
     "llm": {
       "title": "LLM provider",
@@ -78,7 +84,16 @@
     "quality": {
       "title": "Data quality — madlan file (raw)",
       "hint": "Only anomalies actually found are shown; the in-memory cleaning handles them all",
-      "clean": "No anomalies found in the file."
+      "clean": "No anomalies found in the file.",
+      "items": {
+        "empty_deal_id": "Rows with no deal_id",
+        "duplicate_deal_id": "Rows with a duplicate deal_id",
+        "exact_duplicate_rows": "Exact duplicate rows",
+        "empty_city": "Rows with no city",
+        "non_boolean_flags": "Non-boolean values in has_* columns",
+        "unparseable_dates": "Unparseable dates",
+        "unparseable_prices": "Unparseable prices"
+      }
     }
   },
   "common": {

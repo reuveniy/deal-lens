@@ -97,7 +97,15 @@ export function listSources(): SourceInfo[] {
 // ---- source preview (admin): cleaned rows + their pre-transformation records --
 
 import type { DataQualityItem, SourceId } from '@deallens/shared';
-import { type YeshuvimRow, cleanDate, cleanPrice, normalizeCity } from '@deallens/shared';
+import {
+  type YeshuvimRow,
+  cleanDate,
+  cleanPrice,
+  latinCity,
+  normalizeCity,
+  translateEnum,
+  transliterate,
+} from '@deallens/shared';
 import Papa from 'papaparse';
 import type { DealStore } from '../engine/store.ts';
 
@@ -176,6 +184,7 @@ export function buildSourcePreview(
   store: DealStore,
   limit: number,
   offset: number,
+  locale: 'he' | 'en' = 'he',
 ): SourcePreview {
   const rawDir = path.join(config.dataDir, 'raw');
 
@@ -189,10 +198,25 @@ export function buildSourcePreview(
       offset,
       limit,
       columns: DEAL_COLUMNS,
-      rows: wanted.slice(offset, offset + limit).map((d) => ({
-        clean: Object.fromEntries(DEAL_COLUMNS.map((c) => [c, (d as Record<string, unknown>)[c]])),
-        original: dealOriginals(d.deal_id, store.rawById.get(d.deal_id)),
-      })),
+      rows: wanted.slice(offset, offset + limit).map((d) => {
+        const view =
+          locale === 'en'
+            ? {
+                ...d,
+                city: latinCity(d.city, store.cityEn),
+                neighborhood: transliterate(d.neighborhood),
+                street: transliterate(d.street),
+                property_type: translateEnum(d.property_type, 'property_type'),
+                condition: translateEnum(d.condition, 'condition'),
+              }
+            : d;
+        return {
+          clean: Object.fromEntries(
+            DEAL_COLUMNS.map((c) => [c, (view as Record<string, unknown>)[c]]),
+          ),
+          original: dealOriginals(d.deal_id, store.rawById.get(d.deal_id)),
+        };
+      }),
     };
   }
 

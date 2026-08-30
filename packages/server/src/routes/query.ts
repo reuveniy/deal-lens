@@ -4,6 +4,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { poisonResult } from '../antiscrape/poison.ts';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
 import { clientIp, geolocate } from '../engine/geo.ts';
+import { localeOf, localizeResult } from '../engine/localize.ts';
 import { buildOnePager } from '../engine/onepager.ts';
 import { executeQuery } from '../engine/query.ts';
 import type { StoreHolder } from '../engine/store.ts';
@@ -27,21 +28,23 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
   const askCache = new AskCache();
 
   const guard = (request: FastifyRequest): string => {
-    const clientId = trackClient(request, tracker);
-    return clientId;
+    return trackClient(request, tracker);
   };
+  const localeFrom = (request: FastifyRequest) =>
+    localeOf((request.query as { locale?: string }).locale ?? request.headers['x-locale']);
 
   app.post('/api/query', async (request, reply) => {
     const clientId = guard(request);
     const parsed = QuerySpecSchema.safeParse(request.body ?? {});
     if (!parsed.success) return reply.code(400).send({ error: 'invalid_spec' });
-    let result = executeQuery(holder.get(), parsed.data);
+    const store = holder.get();
+    let result = executeQuery(store, parsed.data);
     if (tracker.isFlagged(clientId)) {
       result = poisonResult(result, clientId);
       tracker.recordPoisoned(clientId);
       scraperPoisoned.inc();
     }
-    return result;
+    return localizeResult(result, localeFrom(request), store);
   });
 
   app.post('/api/ask', async (request, reply) => {
@@ -54,10 +57,11 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     const store = holder.get();
     const flagged = tracker.isFlagged(clientId);
 
-    // Cache hit: identical question over the same dataset, non-scraper — skip
-    // the LLM entirely. Flagged clients bypass the cache (poison per request).
+    const locale = localeFrom(request);
+    // Cache hit: identical question over the same dataset and locale, non-scraper
+    // — skip the LLM entirely. Flagged clients bypass the cache (poison per request).
     if (!flagged) {
-      const cached = askCache.get(question, store.builtAt);
+      const cached = askCache.get(question, store.builtAt, locale);
       if (cached) return cached;
     }
 
@@ -84,16 +88,16 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
 
     // narration runs on the (possibly poisoned) result — a flagged scraper gets
     // internally consistent fake numbers, never a tell
-    const narration = mode === 'llm' ? await spine.narrate(question, result) : null;
+    const narration = mode === 'llm' ? await spine.narrate(question, result, locale) : null;
 
     const response: AskResponse = {
-      result,
+      result: localizeResult(result, locale, store),
       narration,
       mode,
       citedDealIds: result.deals.slice(0, 5).map((d) => d.deal_id),
     };
-    // cache only genuine (non-poisoned) answers
-    if (!flagged) askCache.set(question, store.builtAt, response);
+    // cache the fully-localized answer per (question, store, locale)
+    if (!flagged) askCache.set(question, store.builtAt, locale, response);
     return response;
   });
 
@@ -103,12 +107,13 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     const store = holder.get();
     const fallbackCity = store.cities[0] ?? '';
     const geo = await geolocate(clientIp(request), store, fallbackCity);
+    const locale = localeFrom(request);
     const result = executeQuery(store, geo.city ? { city: geo.city, months_back: 12 } : {});
     return {
-      city: geo.city || null,
+      city: geo.city ? (localizeResult(result, locale, store).spec.city ?? geo.city) : null,
       detectedCity: geo.detectedCity,
       detectedCountry: geo.detectedCountry,
-      result,
+      result: localizeResult(result, locale, store),
     };
   });
 
@@ -116,7 +121,7 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
   app.get('/api/onepager/:city', async (request, reply) => {
     guard(request);
     const city = decodeURIComponent((request.params as { city: string }).city);
-    const onePager = buildOnePager(holder.get(), city);
+    const onePager = buildOnePager(holder.get(), city, localeFrom(request));
     if (!onePager) return reply.code(404).send({ error: 'unknown_city' });
     return onePager;
   });

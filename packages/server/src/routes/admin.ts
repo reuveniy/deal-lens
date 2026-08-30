@@ -76,7 +76,8 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
       : 100;
     const offsetRaw = Number(q.offset ?? 0);
     const offset = Number.isFinite(offsetRaw) ? Math.max(Math.trunc(offsetRaw), 0) : 0;
-    return buildSourcePreview(parsed.data, holder.get(), limit, offset);
+    const locale = (request.query as { locale?: string }).locale === 'en' ? 'en' : 'he';
+    return buildSourcePreview(parsed.data, holder.get(), limit, offset, locale);
   });
 
   app.get('/api/admin/llm-key', async () => keys.status());
