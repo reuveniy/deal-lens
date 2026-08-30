@@ -1,10 +1,14 @@
 import type { Bank } from '@deallens/shared';
+import { useState } from 'react';
+
+// Real logo files, served from /banks/. When a file exists the bank's actual
+// logo is shown; otherwise the brand emblem below is the fallback. Two formats
+// are tried (svg then png) so either can be dropped in.
+const LOGO_SOURCES = (id: string) => [`/banks/${id}.svg`, `/banks/${id}.png`];
 
 /**
- * Brand-styled emblem for each lender. These are ORIGINAL geometric marks drawn
- * in each bank's brand color — deliberately not reproductions of the banks'
- * trademarked logos, which need licensed assets to embed. The mark still gives
- * every bank a distinct, recognizable badge in the picker.
+ * Brand-styled emblem fallback for a lender — an ORIGINAL geometric mark in the
+ * bank's brand color, used only when no real logo file is present under /banks/.
  */
 function Glyph({ id }: { id: string }) {
   switch (id) {
@@ -78,6 +82,27 @@ function Glyph({ id }: { id: string }) {
 }
 
 export function BankLogo({ bank, size = 36 }: { bank: Bank; size?: number }) {
+  const sources = LOGO_SOURCES(bank.id);
+  const [attempt, setAttempt] = useState(0);
+
+  // Show the real logo file (white tile so transparent logos read on any bg).
+  if (attempt < sources.length) {
+    return (
+      <span
+        className="flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white"
+        style={{ width: size, height: size }}
+      >
+        <img
+          src={sources[attempt]}
+          alt={bank.nameEn}
+          className="max-h-full max-w-full object-contain p-1"
+          onError={() => setAttempt((a) => a + 1)}
+        />
+      </span>
+    );
+  }
+
+  // Fallback: the brand emblem (no real logo file present).
   return (
     <span
       className="flex shrink-0 items-center justify-center rounded-lg"
