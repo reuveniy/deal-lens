@@ -83,12 +83,25 @@ app.get('/api/health', async () => ({
   swappedAt: holder.swappedAt,
 }));
 
+// One spine for every LLM route: a single response cache and a single global
+// rate-limit bucket — per-route instances would each get their own budget.
+const spine = new LlmSpine(keys);
+
 registerAuthRoutes(app, { googleConfig });
-registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail, googleConfig, contactConfig });
-registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
+registerAdminRoutes(app, {
+  holder,
+  recomputer,
+  keys,
+  tracker,
+  mail,
+  googleConfig,
+  contactConfig,
+  spine,
+});
+registerQueryRoutes(app, { holder, spine, tracker });
 registerAdvisorsRoutes(app, { holder, tracker });
-registerSellerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
-registerBrokerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
+registerSellerRoutes(app, { holder, spine, tracker });
+registerBrokerRoutes(app, { holder, spine, tracker });
 registerInvestRoutes(app, { holder, tracker });
 registerBankRoutes(app, { mail });
 registerCompanyRoutes(app, { holder, mail, contactConfig });

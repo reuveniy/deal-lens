@@ -228,6 +228,10 @@ export const adminOverview: Overview = {
     keyLast4: '8f2k',
     validatedAt: '2026-08-30T09:14:00Z',
     costTodayUsd: 11.2,
+    calls: 6842,
+    tokensIn: 2_612_400,
+    tokensOut: 981_300,
+    burstAvailable: 87,
   },
   scraperFlags: 2,
 };

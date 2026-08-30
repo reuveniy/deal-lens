@@ -12,6 +12,10 @@
     "tiles": {
       "requests": "Requests",
       "llmCost": "LLM cost",
+      "llmCalls": "LLM calls",
+      "llmCallsNote": "{{burst}} left in burst window",
+      "llmTokens": "Tokens",
+      "llmTokensNote": "in {{in}} · out {{out}}",
       "deals": "Deals in memory",
       "cities": "Localities",
       "flags": "Flagged clients"

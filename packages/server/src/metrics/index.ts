@@ -63,6 +63,13 @@ export const llmRequests = new client.Counter({
   registers: [registry],
 });
 
+export const llmTokens = new client.Counter({
+  name: 'llm_tokens_total',
+  help: 'LLM tokens by provider and direction (in/out)',
+  labelNames: ['provider', 'direction'] as const,
+  registers: [registry],
+});
+
 export const llmCacheEvents = new client.Counter({
   name: 'llm_cache_events_total',
   help: 'Ask-response cache hits and misses',

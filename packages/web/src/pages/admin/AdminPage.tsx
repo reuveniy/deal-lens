@@ -93,7 +93,7 @@ export function AdminPage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-6">
       <h1 className="font-display text-2xl font-bold">{t('admin.title')}</h1>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
         <StatTile
           label={t('admin.tiles.deals')}
           value={o.store.dealsLoaded.toLocaleString('he-IL')}
@@ -108,6 +108,20 @@ export function AdminPage() {
           value={`$${o.llm.costTodayUsd.toFixed(2)}`}
           note={o.llm.provider ?? undefined}
           tone="good"
+        />
+        <StatTile
+          label={t('admin.tiles.llmCalls')}
+          value={o.llm.calls.toLocaleString('he-IL')}
+          note={t('admin.tiles.llmCallsNote', { burst: o.llm.burstAvailable })}
+          tone={o.llm.burstAvailable === 0 ? 'danger' : 'default'}
+        />
+        <StatTile
+          label={t('admin.tiles.llmTokens')}
+          value={(o.llm.tokensIn + o.llm.tokensOut).toLocaleString('he-IL')}
+          note={t('admin.tiles.llmTokensNote', {
+            in: o.llm.tokensIn.toLocaleString('he-IL'),
+            out: o.llm.tokensOut.toLocaleString('he-IL'),
+          })}
         />
         <StatTile
           label={t('admin.tiles.flags')}

@@ -12,6 +12,10 @@
     "tiles": {
       "requests": "בקשות",
       "llmCost": "עלות LLM",
+      "llmCalls": "קריאות LLM",
+      "llmCallsNote": "נותרו {{burst}} בחלון הפרץ",
+      "llmTokens": "טוקנים",
+      "llmTokensNote": "קלט {{in}} · פלט {{out}}",
       "deals": "עסקאות בזיכרון",
       "cities": "יישובים",
       "flags": "לקוחות מסומנים"

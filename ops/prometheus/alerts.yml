@@ -45,6 +45,17 @@ groups:
         annotations:
           summary: "LLM non-ok outcome ratio above 5% over 1h"
 
+      - alert: LlmCallVolumeHigh
+        # The server's own token bucket already throttles at this rate (burst
+        # 100); this alert firing means the budget target is actually being hit.
+        expr: >
+          sum(increase(llm_requests_total{outcome!~"cache-hit|rate-limited"}[1d]))
+            > 10000
+        labels:
+          severity: warn
+        annotations:
+          summary: "LLM model calls crossed 10k in 24h (daily budget target)"
+
       - alert: BudgetBurn
         # 1.5x the ~$13/day Anthropic budget from the §6 cost model.
         expr: sum(increase(llm_cost_usd_total[1d])) > 20

@@ -15,6 +15,10 @@ echo "deploying $(git log --oneline -1)"
 
 $COMPOSE up -d --build 2>&1 | tail -5
 
+# Prometheus mounts its config read-only from the repo; a SIGHUP makes it
+# reload rule/scrape changes that arrived with this deploy.
+docker kill -s HUP deallens-prometheus-1 >/dev/null 2>&1 || true
+
 # Wait for the app to come back healthy before declaring success.
 for _ in $(seq 1 30); do
   if docker exec deallens-app-1 wget -qO- http://127.0.0.1:3000/api/health 2>/dev/null; then

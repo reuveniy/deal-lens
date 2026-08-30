@@ -6,8 +6,9 @@ import {
   type QuerySpec,
   QuerySpecSchema,
 } from '@deallens/shared';
-import { llmCostUsd, llmRequests } from '../metrics/index.ts';
+import { llmCostUsd, llmRequests, llmTokens } from '../metrics/index.ts';
 import type { LlmKeyManager } from './keys.ts';
+import { LlmRateLimiter } from './rateLimit.ts';
 
 /**
  * The spine's LLM side. Two calls only:
@@ -43,7 +44,11 @@ interface LlmTurn {
 }
 
 export class LlmSpine {
-  constructor(private readonly keys: LlmKeyManager) {}
+  readonly limiter: LlmRateLimiter;
+
+  constructor(private readonly keys: LlmKeyManager, limiter?: LlmRateLimiter) {
+    this.limiter = limiter ?? new LlmRateLimiter();
+  }
 
   available(): boolean {
     return this.keys.hasKey();
@@ -298,6 +303,12 @@ export class LlmSpine {
       llmRequests.inc({ stage, outcome: 'cache-hit' });
       return cached;
     }
+    // Global budget bucket (10k calls/day, burst 100): when it runs dry the
+    // deterministic fallbacks answer instead — never an error to the user.
+    if (!this.limiter.tryTake()) {
+      llmRequests.inc({ stage, outcome: 'rate-limited' });
+      return null;
+    }
     try {
       const text =
         key.provider === 'anthropic'
@@ -373,6 +384,8 @@ function stripAuth(headers: Record<string, string>): Record<string, string> {
 function meter(model: string, inTok: number, outTok: number, provider: string): void {
   const [inPrice, outPrice] = PRICING[model] ?? [0, 0];
   llmCostUsd.inc({ provider }, (inTok * inPrice + outTok * outPrice) / 1_000_000);
+  llmTokens.inc({ provider, direction: 'in' }, inTok);
+  llmTokens.inc({ provider, direction: 'out' }, outTok);
 }
 
 function safeJson(text: string): unknown {

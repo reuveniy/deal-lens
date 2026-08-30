@@ -69,6 +69,12 @@ export const OverviewSchema = z.object({
     keyLast4: z.string().nullable(),
     validatedAt: z.string().nullable(),
     costTodayUsd: z.number().nonnegative(),
+    /** model calls actually made (excludes cache hits and rate-limited skips) */
+    calls: z.number().int().nonnegative(),
+    tokensIn: z.number().int().nonnegative(),
+    tokensOut: z.number().int().nonnegative(),
+    /** whole tokens left in the burst bucket (cap 100, refills at 10k/day) */
+    burstAvailable: z.number().int().nonnegative(),
   }),
   scraperFlags: z.number().int().nonnegative(),
 });

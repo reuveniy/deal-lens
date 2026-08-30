@@ -6,6 +6,7 @@ import type { GoogleConfigManager } from '../auth/googleConfig.ts';
 import { requireAdmin } from '../auth/session.ts';
 import type { StoreHolder } from '../engine/store.ts';
 import type { LlmKeyManager } from '../llm/keys.ts';
+import type { LlmSpine } from '../llm/provider.ts';
 import type { MailSender } from '../mail/sender.ts';
 import { registry } from '../metrics/index.ts';
 import type { Recomputer } from '../pipeline/recompute.ts';
@@ -20,10 +21,11 @@ export interface AdminDeps {
   mail: MailSender;
   googleConfig: GoogleConfigManager;
   contactConfig: ContactConfig;
+  spine: LlmSpine;
 }
 
 export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void {
-  const { holder, recomputer, keys, tracker, mail, googleConfig, contactConfig } = deps;
+  const { holder, recomputer, keys, tracker, mail, googleConfig, contactConfig, spine } = deps;
 
   // every admin route is gated
   app.addHook('onRequest', async (request, reply) => {
@@ -34,11 +36,21 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
   app.get('/api/admin/overview', async (): Promise<Overview> => {
     const store = holder.get();
     const metrics = await registry.getMetricsAsJSON();
-    const counterTotal = (name: string): number => {
+    const counterTotal = (
+      name: string,
+      match?: (labels: Record<string, string>) => boolean,
+    ): number => {
       const m = metrics.find((x) => x.name === name);
       if (!m || !('values' in m)) return 0;
-      return (m.values as { value: number }[]).reduce((a, v) => a + v.value, 0);
+      const values = m.values as { value: number; labels?: Record<string, string> }[];
+      return values.reduce((a, v) => (match && !match(v.labels ?? {}) ? a : a + v.value), 0);
     };
+    // Actual model calls = every metered outcome except cache hits (free) and
+    // rate-limited skips (never sent).
+    const modelCalls = counterTotal(
+      'llm_requests_total',
+      (l) => l.outcome !== 'cache-hit' && l.outcome !== 'rate-limited',
+    );
     const keyStatus = keys.status();
     return {
       store: {
@@ -55,6 +67,10 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
         keyLast4: keyStatus.keyLast4,
         validatedAt: keyStatus.validatedAt,
         costTodayUsd: counterTotal('llm_cost_usd_total'),
+        calls: Math.round(modelCalls),
+        tokensIn: Math.round(counterTotal('llm_tokens_total', (l) => l.direction === 'in')),
+        tokensOut: Math.round(counterTotal('llm_tokens_total', (l) => l.direction === 'out')),
+        burstAvailable: spine.limiter.available(),
       },
       scraperFlags: tracker.list().length,
     };
