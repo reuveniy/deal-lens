@@ -9,17 +9,17 @@
  * by design; the structure, feature set and printed sections match.
  */
 import { readFileSync } from 'node:fs';
-import Papa from 'papaparse';
 import { RandomForestRegression } from 'ml-random-forest';
+import Papa from 'papaparse';
 import { clean } from './paths.ts';
 
 const CSV = clean('madlan', 'madlan_deals_clean.csv');
 
 const CONDITION_RANK: Record<string, number> = {
   'דורש שיפוץ': 0,
-  'שמור': 1,
+  שמור: 1,
   'במצב טוב': 2,
-  'משופץ': 3,
+  משופץ: 3,
   'חדש מקבלן': 4,
 };
 
@@ -28,7 +28,7 @@ const CONDITION_RANK: Record<string, number> = {
 /** numpy-style linear-interpolation quantile of a numeric array. */
 function quantile(values: number[], q: number): number {
   const a = values.filter((v) => Number.isFinite(v)).sort((x, y) => x - y);
-  if (a.length === 0) return NaN;
+  if (a.length === 0) return Number.NaN;
   if (a.length === 1) return a[0];
   const pos = q * (a.length - 1);
   const lo = Math.floor(pos);
@@ -40,7 +40,7 @@ function quantile(values: number[], q: number): number {
 const median = (values: number[]): number => quantile(values, 0.5);
 const mean = (values: number[]): number => {
   const a = values.filter((v) => Number.isFinite(v));
-  return a.length ? a.reduce((s, v) => s + v, 0) / a.length : NaN;
+  return a.length ? a.reduce((s, v) => s + v, 0) / a.length : Number.NaN;
 };
 
 /** deterministic 32-bit PRNG (mulberry32) for reproducible shuffles. */
@@ -93,12 +93,12 @@ interface Row {
 }
 
 const num = (v: unknown): number => {
-  if (v === null || v === undefined || v === '') return NaN;
+  if (v === null || v === undefined || v === '') return Number.NaN;
   const n = Number(v);
-  return Number.isNaN(n) ? NaN : n;
+  return Number.isNaN(n) ? Number.NaN : n;
 };
 const bool01 = (v: unknown): number =>
-  v === 'True' || v === true ? 1 : v === 'False' || v === false ? 0 : NaN;
+  v === 'True' || v === true ? 1 : v === 'False' || v === false ? 0 : Number.NaN;
 
 function load(): Row[] {
   const text = readFileSync(CSV, 'utf8').replace(/^﻿/, '');
@@ -124,8 +124,8 @@ function load(): Row[] {
       has_safe_room: bool01(r.has_safe_room),
       price_nis: num(r.price_nis),
       price_per_sqm_calc: num(r.price_per_sqm_calc),
-      deal_year: dm ? Number(dm[1]) : NaN,
-      deal_month: dm ? Number(dm[2]) : NaN,
+      deal_year: dm ? Number(dm[1]) : Number.NaN,
+      deal_month: dm ? Number(dm[2]) : Number.NaN,
       deal_date: dm ? `${dm[1]}-${dm[2]}-${dm[3]}` : (r.deal_date ?? ''),
     };
   });
@@ -170,13 +170,16 @@ function looPpsqm(df: Row[], key: (r: Row) => string): number[] {
   const cnt = new Map<string, number>();
   for (const r of df) {
     const k = key(r);
-    sum.set(k, (sum.get(k) ?? 0) + (Number.isFinite(r.price_per_sqm_calc) ? r.price_per_sqm_calc : 0));
+    sum.set(
+      k,
+      (sum.get(k) ?? 0) + (Number.isFinite(r.price_per_sqm_calc) ? r.price_per_sqm_calc : 0),
+    );
     cnt.set(k, (cnt.get(k) ?? 0) + 1);
   }
   return df.map((r) => {
     const k = key(r);
     const n = cnt.get(k) ?? 0;
-    if (n <= 1) return NaN;
+    if (n <= 1) return Number.NaN;
     return ((sum.get(k) ?? 0) - r.price_per_sqm_calc) / (n - 1);
   });
 }
@@ -197,9 +200,9 @@ function featurize(df: Row[]): number[][] {
     r.rooms,
     r.floor,
     r.total_floors,
-    r.total_floors === 0 ? NaN : r.floor / r.total_floors,
+    r.total_floors === 0 ? Number.NaN : r.floor / r.total_floors,
     r.deal_year - r.year_built,
-    r.condition in CONDITION_RANK ? CONDITION_RANK[r.condition] : NaN,
+    r.condition in CONDITION_RANK ? CONDITION_RANK[r.condition] : Number.NaN,
     r.has_elevator,
     r.has_parking,
     r.has_balcony,
@@ -219,9 +222,7 @@ function featurize(df: Row[]): number[][] {
  */
 function imputeColumnMeans(X: number[][]): number[][] {
   const nCols = FEATURES.length;
-  const means = Array.from({ length: nCols }, (_, c) =>
-    mean(X.map((row) => row[c])),
-  );
+  const means = Array.from({ length: nCols }, (_, c) => mean(X.map((row) => row[c])));
   return X.map((row) =>
     row.map((v, c) => (Number.isFinite(v) ? v : Number.isFinite(means[c]) ? means[c] : 0)),
   );
@@ -276,9 +277,8 @@ function main(): void {
   const qLo = quantile(resid, 0.1);
   const qHi = quantile(resid, 0.9);
   const coverage =
-    actual.filter(
-      (a, i) => a >= Math.exp(pred[i] + qLo) && a <= Math.exp(pred[i] + qHi),
-    ).length / n;
+    actual.filter((a, i) => a >= Math.exp(pred[i] + qLo) && a <= Math.exp(pred[i] + qHi)).length /
+    n;
 
   console.log('\n--- held-out accuracy (5-fold CV) ---');
   console.log(`median abs error   : ₪${fmtInt(median(absErr))}`);

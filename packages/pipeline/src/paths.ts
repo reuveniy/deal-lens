@@ -1,9 +1,10 @@
 import path from 'node:path';
 
-// Data files are organized as data/<raw|clean>/<source-site>/.
+// Data files are organized as data/<raw|clean>/<source-site>/ at the REPO root.
 //   raw   = exactly as downloaded from the source
 //   clean = normalized/derived by our scripts
-export const ROOT = import.meta.dirname;
+// This file lives at packages/pipeline/src/, so the repo root is three levels up.
+export const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 
 export const SITES = {
   madlan: 'madlan',

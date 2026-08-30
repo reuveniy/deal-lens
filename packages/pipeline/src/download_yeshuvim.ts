@@ -36,7 +36,13 @@ const PAGE_SIZE = 10_000;
 const CODE_FIELD = 'סמל_ישוב';
 // population columns pulled from the residents dataset and appended to each row
 const POPULATION_FIELDS = [
-  'סהכ', 'גיל_0_5', 'גיל_6_18', 'גיל_19_45', 'גיל_46_55', 'גיל_56_64', 'גיל_65_פלוס',
+  'סהכ',
+  'גיל_0_5',
+  'גיל_6_18',
+  'גיל_19_45',
+  'גיל_46_55',
+  'גיל_56_64',
+  'גיל_65_פלוס',
 ];
 
 type Record_ = { [key: string]: unknown };
@@ -139,7 +145,7 @@ async function main(): Promise<void> {
       matched += 1;
     }
     for (const col of POPULATION_FIELDS) {
-      row[col] = pop ? pop[col] ?? '' : '';
+      row[col] = pop ? (pop[col] ?? '') : '';
     }
   }
 

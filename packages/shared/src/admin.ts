@@ -1,0 +1,70 @@
+import { z } from 'zod';
+
+// Contracts for the /api/admin/* endpoints. The server validates responses it
+// builds and requests it receives against these; the web client reuses the types.
+
+export const SourceIdSchema = z.enum(['deals', 'settlements', 'population']);
+export type SourceId = z.infer<typeof SourceIdSchema>;
+
+export const SourceInfoSchema = z.object({
+  id: SourceIdSchema,
+  label: z.string(),
+  rows: z.number().int().nonnegative(),
+  files: z.number().int().nonnegative(),
+  fetchedAt: z.string().nullable(), // ISO time of newest underlying file
+});
+export type SourceInfo = z.infer<typeof SourceInfoSchema>;
+
+export const RecomputeStatusSchema = z.object({
+  state: z.enum(['idle', 'running', 'ok', 'failed']),
+  startedAt: z.string().nullable(),
+  finishedAt: z.string().nullable(),
+  error: z.string().nullable(),
+  trigger: z.string().nullable(), // which source triggered it
+});
+export type RecomputeStatus = z.infer<typeof RecomputeStatusSchema>;
+
+export const StoreInfoSchema = z.object({
+  dealsLoaded: z.number().int().nonnegative(),
+  cities: z.array(z.string()),
+  swappedAt: z.string().nullable(),
+});
+export type StoreInfo = z.infer<typeof StoreInfoSchema>;
+
+export const OverviewSchema = z.object({
+  store: StoreInfoSchema,
+  recompute: RecomputeStatusSchema,
+  sources: z.array(SourceInfoSchema),
+  requestsToday: z.number().int().nonnegative(),
+  llm: z.object({
+    provider: z.string().nullable(),
+    keyLast4: z.string().nullable(),
+    validatedAt: z.string().nullable(),
+    costTodayUsd: z.number().nonnegative(),
+  }),
+  scraperFlags: z.number().int().nonnegative(),
+});
+export type Overview = z.infer<typeof OverviewSchema>;
+
+export const ScraperFlagSchema = z.object({
+  clientId: z.string(),
+  requestsLastHour: z.number().int().nonnegative(),
+  pattern: z.string(),
+  flaggedAt: z.string(),
+  poisonedResponses: z.number().int().nonnegative(),
+});
+export type ScraperFlag = z.infer<typeof ScraperFlagSchema>;
+
+export const LlmKeyUpdateSchema = z.object({
+  provider: z.enum(['anthropic', 'openai']),
+  apiKey: z.string().min(8).max(400),
+});
+export type LlmKeyUpdate = z.infer<typeof LlmKeyUpdateSchema>;
+
+export const LlmKeyStatusSchema = z.object({
+  provider: z.string().nullable(),
+  keyLast4: z.string().nullable(),
+  validatedAt: z.string().nullable(),
+  valid: z.boolean().nullable(),
+});
+export type LlmKeyStatus = z.infer<typeof LlmKeyStatusSchema>;

@@ -5,7 +5,7 @@ site built on Israeli closed-deal data, with dedicated sections for buyers, sell
 brokers, and system admins. Built for the Madlan senior tech-lead challenge
 (`madlan_tech_lead_challenge.md`) but specced as a full product with a phased MVP.
 
-Status: **spec phase**. No application code yet. Next step after this spec: UX design.
+Status: **development**. Spec + UX prototype done; the admin interface is the first built vertical (monorepo scaffold, server engine, /admin UI). This file remains the binding spec.
 
 ## 1. Hard constraints (from the challenge — non-negotiable)
 
@@ -217,13 +217,18 @@ users get higher quotas plus:
   (ask-the-deals, memos, comps, admin) are the React SPA, which fetches via
   **TanStack Query** (stale-while-error keeps last good data visible in degraded
   mode).
-- **In-memory data store — no database, external or embedded.** On startup (and on
-  data update) the server parses `data/clean/**` into plain typed structures inside
-  the Node process: a deals array plus precomputed indexes (by city/neighborhood,
-  sorted price and date arrays, per-(city, neighborhood) stat rollups). Rationale:
-  the full dataset is a few thousand rows / a few MB — it trivially fits in memory,
-  and in-process lookups beat any DB round-trip. All query features (filters,
-  aggregates, comps, AVM) are pure TypeScript over these structures.
+- **In-memory data store — no database, external or embedded.** **Only RAW data
+  lives on the filesystem** (`data/raw/<site>/` — exactly as downloaded); every
+  cleanup/transformation (nadlan→unified schema incl. prevDeals expansion, the
+  messy-sample cleaning, city normalization, dedup) runs **in memory** at load
+  time via pure functions in `packages/shared/src/transform/`. No cleaned
+  artifacts are persisted. The result is plain typed structures inside the Node
+  process: a deals array plus precomputed indexes (by city/neighborhood, per-area
+  stat rollups). Rationale: the dataset is thousands of rows / a few MB — it
+  trivially fits in memory, in-process lookups beat any DB round-trip, and a
+  single transform path means clean data can never go stale on disk. All query
+  features (filters, aggregates, comps, AVM) are pure TypeScript over these
+  structures.
 - **Data updates**: updating any source dataset from /admin (deals, settlements,
   population, …) reruns the full pipeline — convert → clean → derived stats —
   then re-parses everything into a fresh store and atomically swaps the
@@ -364,13 +369,13 @@ in Phase 1):
 
 ## 7. Data layer (already built — reuse, don't rewrite)
 
-- `data/raw/<site>/` = as downloaded; `data/clean/<site>/` = normalized. Both tracked.
+- `data/raw/<site>/` = as downloaded — the ONLY persisted data. Cleaned data exists in memory only (shared transform functions), never on disk.
 - Pipeline scripts (all TypeScript): `fetch_nadlan_deals.ts` (headless-Chrome fetch,
   no-arg = most-populous undownloaded settlement), `convert_nadlan.ts` (nadlan →
   madlan schema incl. prior-sale rows `-P1/-P2`), `analyze.ts` (clean + report),
   `avm.ts` (hedonic AVM prototype), `nadlan_settlements.ts` (settlement list +
   population), `download_yeshuvim.ts`, shared `paths.ts`.
-- Unified deal schema = `data/clean/madlan/madlan_deals_clean.csv` columns.
+- Unified deal schema = the `Deal` zod schema in `packages/shared/src/deal.ts`.
   nadlan rows lack condition/amenities (NA) — features must degrade per-column.
 - Known data truths: source-reported prices skew ~₪300K above tax-authority;
   ~520-row sample makes n<5 cells common; nadlan captures cap at ~1000 deals per
@@ -416,7 +421,7 @@ in Phase 1):
 ├── docs/                           # UX_DESIGN.md, ai-work-log.md, decisions
 ├── data/
 │   ├── raw/<source-site>/          # as downloaded (nadlan.gov.il, data.gov.il, madlan)
-│   └── clean/<source-site>/        # normalized by pipeline
+│                                   # (no clean/ tree — transforms are in-memory only)
 ├── packages/
 │   ├── shared/src/                 # zod schemas (QuerySpec, Deal, api), deal model,
 │   │                               # mortgage rules, i18n types — imported everywhere

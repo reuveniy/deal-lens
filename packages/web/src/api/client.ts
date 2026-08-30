@@ -1,0 +1,44 @@
+import type { LlmKeyStatus, Overview, ScraperFlag } from '@deallens/shared';
+
+class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly body: unknown,
+  ) {
+    super(`API ${status}`);
+  }
+}
+
+async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(url, {
+    credentials: 'same-origin',
+    headers: init?.body ? { 'Content-Type': 'application/json' } : undefined,
+    ...init,
+  });
+  const body: unknown = res.status === 204 ? null : await res.json().catch(() => null);
+  if (!res.ok) throw new ApiError(res.status, body);
+  return body as T;
+}
+
+export const api = {
+  me: () => request<{ email: string | null; isAdmin: boolean }>('/api/auth/me'),
+  devLogin: () => request<{ email: string }>('/api/auth/dev-login', { method: 'POST', body: '{}' }),
+  overview: () => request<Overview>('/api/admin/overview'),
+  updateSource: (id: string) =>
+    request<{ started: boolean }>(`/api/admin/sources/${id}/update`, { method: 'POST' }),
+  llmKey: () => request<LlmKeyStatus>('/api/admin/llm-key'),
+  rotateLlmKey: (provider: string, apiKey: string) =>
+    request<LlmKeyStatus>('/api/admin/llm-key', {
+      method: 'POST',
+      body: JSON.stringify({ provider, apiKey }),
+    }),
+  scraperFlags: () => request<{ flags: ScraperFlag[] }>('/api/admin/scraper-flags'),
+  unflag: (clientId: string) =>
+    request<{ removed: boolean }>('/api/admin/scraper-flags/unflag', {
+      method: 'POST',
+      body: JSON.stringify({ clientId }),
+    }),
+  reload: () => request<{ dealsLoaded: number }>('/api/admin/reload', { method: 'POST' }),
+};
+
+export { ApiError };

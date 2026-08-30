@@ -1,0 +1,127 @@
+import { spawn } from 'node:child_process';
+
+import type { RecomputeStatus, SourceId } from '@deallens/shared';
+import { z } from 'zod';
+import { REPO_ROOT, config } from '../config.ts';
+import { type StoreHolder, loadStore } from '../engine/store.ts';
+import { dealsLoaded, recomputeRuns, storeSwapTimestamp } from '../metrics/index.ts';
+import { JsonState } from '../state/jsonState.ts';
+
+const StatusSchema = z.object({
+  state: z.enum(['idle', 'running', 'ok', 'failed']),
+  startedAt: z.string().nullable(),
+  finishedAt: z.string().nullable(),
+  error: z.string().nullable(),
+  trigger: z.string().nullable(),
+});
+
+// Which pipeline steps a source update requires, in order. These only refresh
+// RAW files on disk — every cleanup/transform happens in memory when the store
+// reloads at the end of the run (spec: raw on the filesystem, transforms in
+// memory only). A 'deals' update just re-reads the raw captures already there.
+const STEPS: Record<SourceId, string[][]> = {
+  deals: [],
+  settlements: [['settlements', '--refresh']],
+  population: [['download-yeshuvim'], ['settlements', '--refresh']],
+};
+
+/**
+ * Source update → full pipeline recompute → atomic in-memory swap.
+ * Single-flight: one recompute at a time. On any failure the previous store
+ * keeps serving and the error is surfaced to /admin.
+ */
+export class Recomputer {
+  private readonly state: JsonState<typeof StatusSchema>;
+  private status: RecomputeStatus;
+  private running: Promise<void> | null = null;
+
+  constructor(private readonly holder: StoreHolder) {
+    this.state = new JsonState(config.stateDir, 'recompute', StatusSchema, {
+      state: 'idle',
+      startedAt: null,
+      finishedAt: null,
+      error: null,
+      trigger: null,
+    });
+    const loaded = this.state.load();
+    // A 'running' state from a previous process means we crashed mid-run.
+    this.status =
+      loaded.state === 'running'
+        ? { ...loaded, state: 'failed', error: 'interrupted by restart' }
+        : loaded;
+  }
+
+  getStatus(): RecomputeStatus {
+    return this.status;
+  }
+
+  /** Kick off a recompute for one source; rejects if one is already running. */
+  trigger(source: SourceId): { started: boolean } {
+    if (this.running) return { started: false };
+    this.setStatus({
+      state: 'running',
+      startedAt: new Date().toISOString(),
+      finishedAt: null,
+      error: null,
+      trigger: source,
+    });
+    this.running = this.run(source)
+      .then(() => {
+        this.setStatus({ ...this.status, state: 'ok', finishedAt: new Date().toISOString() });
+        recomputeRuns.inc({ outcome: 'ok' });
+      })
+      .catch((err: unknown) => {
+        this.setStatus({
+          ...this.status,
+          state: 'failed',
+          finishedAt: new Date().toISOString(),
+          error: err instanceof Error ? err.message : String(err),
+        });
+        recomputeRuns.inc({ outcome: 'failed' });
+      })
+      .finally(() => {
+        this.running = null;
+      });
+    return { started: true };
+  }
+
+  reloadStore(): void {
+    const { store } = loadStore(config.dataDir);
+    this.holder.swap(store);
+    dealsLoaded.set(store.deals.length);
+    storeSwapTimestamp.set(Date.now() / 1000);
+  }
+
+  private async run(source: SourceId): Promise<void> {
+    for (const args of STEPS[source]) {
+      await runPipelineScript(args);
+    }
+    // Build the fresh store fully BEFORE swapping — the atomic-swap guarantee.
+    this.reloadStore();
+  }
+
+  private setStatus(status: RecomputeStatus): void {
+    this.status = status;
+    this.state.save(status);
+  }
+}
+
+function runPipelineScript(args: string[]): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const [script, ...rest] = args as [string, ...string[]];
+    const child = spawn('npm', ['run', script, '-w', '@deallens/pipeline', '--', ...rest], {
+      cwd: REPO_ROOT,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: process.env,
+    });
+    let stderr = '';
+    child.stderr?.on('data', (d: Buffer) => {
+      stderr += d.toString();
+    });
+    child.on('error', reject);
+    child.on('exit', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`pipeline step "${script}" exited ${code}: ${stderr.slice(-500)}`));
+    });
+  });
+}

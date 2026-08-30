@@ -1,0 +1,89 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import fastifyCookie from '@fastify/cookie';
+import fastifyStatic from '@fastify/static';
+import Fastify from 'fastify';
+import { ScraperTracker } from './antiscrape/tracker.ts';
+import { REPO_ROOT, config } from './config.ts';
+import { StoreHolder, loadStore } from './engine/store.ts';
+import { LlmKeyManager } from './llm/keys.ts';
+import {
+  dealsLoaded,
+  httpDuration,
+  httpRequests,
+  registry,
+  storeSwapTimestamp,
+} from './metrics/index.ts';
+import { Recomputer } from './pipeline/recompute.ts';
+import { registerAdminRoutes } from './routes/admin.ts';
+import { registerAuthRoutes } from './routes/auth.ts';
+
+// ---- load data before accepting traffic --------------------------------------
+const { store, files, dropped } = loadStore(config.dataDir);
+const holder = new StoreHolder(store);
+dealsLoaded.set(store.deals.length);
+storeSwapTimestamp.set(Date.now() / 1000);
+
+const keys = new LlmKeyManager(config.stateDir, {
+  provider: config.llmProviderSeed,
+  apiKey: config.llmKeySeed,
+});
+const tracker = new ScraperTracker(config.stateDir);
+const recomputer = new Recomputer(holder);
+
+// ---- app server ---------------------------------------------------------------
+const app = Fastify({ logger: true });
+await app.register(fastifyCookie);
+
+// route-class instrumentation
+app.addHook('onResponse', async (request, reply) => {
+  const route = request.url.startsWith('/api/admin')
+    ? 'admin'
+    : request.url.startsWith('/api')
+      ? 'engine'
+      : 'static';
+  httpRequests.inc({ route, method: request.method, status: String(reply.statusCode) });
+  httpDuration.observe({ route }, reply.elapsedTime / 1000);
+});
+
+app.get('/api/health', async () => ({
+  ok: true,
+  dealsLoaded: holder.get().deals.length,
+  swappedAt: holder.swappedAt,
+}));
+
+registerAuthRoutes(app);
+registerAdminRoutes(app, { holder, recomputer, keys, tracker });
+
+// Built web app + storybook, served same-host (project rule). In dev, the web
+// app runs via Vite on its own port proxying /api here; the built assets are
+// what production serves.
+const webDist = path.join(REPO_ROOT, 'packages', 'web', 'dist');
+const storybookDist = path.join(REPO_ROOT, 'packages', 'web', 'storybook-static');
+if (existsSync(webDist)) {
+  await app.register(fastifyStatic, { root: webDist, prefix: '/' });
+  app.setNotFoundHandler((request, reply) => {
+    if (request.url.startsWith('/api')) return reply.code(404).send({ error: 'not_found' });
+    return reply.sendFile('index.html');
+  });
+}
+if (existsSync(storybookDist)) {
+  await app.register(fastifyStatic, {
+    root: storybookDist,
+    prefix: '/storybook/',
+    decorateReply: false,
+  });
+}
+
+// ---- internal metrics server (never public) -----------------------------------
+const metricsApp = Fastify();
+metricsApp.get('/metrics', async (_req, reply) => {
+  reply.header('Content-Type', registry.contentType);
+  return registry.metrics();
+});
+
+await app.listen({ port: config.port, host: config.host });
+await metricsApp.listen({ port: config.metricsPort, host: config.metricsHost });
+app.log.info(
+  `deals=${store.deals.length} files=${files.length} dropped=${dropped} · metrics on ${config.metricsHost}:${config.metricsPort}`,
+);

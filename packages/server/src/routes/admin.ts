@@ -1,0 +1,92 @@
+import { LlmKeyUpdateSchema, type Overview, SourceIdSchema } from '@deallens/shared';
+import type { FastifyInstance } from 'fastify';
+import type { ScraperTracker } from '../antiscrape/tracker.ts';
+import { requireAdmin } from '../auth/session.ts';
+import type { StoreHolder } from '../engine/store.ts';
+import type { LlmKeyManager } from '../llm/keys.ts';
+import { registry } from '../metrics/index.ts';
+import type { Recomputer } from '../pipeline/recompute.ts';
+import { listSources } from '../pipeline/sources.ts';
+
+export interface AdminDeps {
+  holder: StoreHolder;
+  recomputer: Recomputer;
+  keys: LlmKeyManager;
+  tracker: ScraperTracker;
+}
+
+export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void {
+  const { holder, recomputer, keys, tracker } = deps;
+
+  // every admin route is gated
+  app.addHook('onRequest', async (request, reply) => {
+    if (!request.url.startsWith('/api/admin/')) return;
+    if (!requireAdmin(request, reply)) return reply;
+  });
+
+  app.get('/api/admin/overview', async (): Promise<Overview> => {
+    const store = holder.get();
+    const metrics = await registry.getMetricsAsJSON();
+    const counterTotal = (name: string): number => {
+      const m = metrics.find((x) => x.name === name);
+      if (!m || !('values' in m)) return 0;
+      return (m.values as { value: number }[]).reduce((a, v) => a + v.value, 0);
+    };
+    const keyStatus = keys.status();
+    return {
+      store: {
+        dealsLoaded: store.deals.length,
+        cities: store.cities,
+        swappedAt: holder.swappedAt,
+      },
+      recompute: recomputer.getStatus(),
+      sources: listSources(),
+      requestsToday: counterTotal('http_requests_total'),
+      llm: {
+        provider: keyStatus.provider,
+        keyLast4: keyStatus.keyLast4,
+        validatedAt: keyStatus.validatedAt,
+        costTodayUsd: counterTotal('llm_cost_usd_total'),
+      },
+      scraperFlags: tracker.list().length,
+    };
+  });
+
+  app.get('/api/admin/sources', async () => ({
+    sources: listSources(),
+    recompute: recomputer.getStatus(),
+  }));
+
+  app.post('/api/admin/sources/:id/update', async (request, reply) => {
+    const parsed = SourceIdSchema.safeParse((request.params as { id: string }).id);
+    if (!parsed.success) return reply.code(400).send({ error: 'unknown_source' });
+    const { started } = recomputer.trigger(parsed.data);
+    if (!started) return reply.code(409).send({ error: 'recompute_already_running' });
+    return { started: true, recompute: recomputer.getStatus() };
+  });
+
+  app.get('/api/admin/llm-key', async () => keys.status());
+
+  app.post('/api/admin/llm-key', async (request, reply) => {
+    const parsed = LlmKeyUpdateSchema.safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_request' });
+    const status = await keys.rotate(parsed.data.provider, parsed.data.apiKey);
+    if (!status.valid) return reply.code(422).send({ error: 'key_validation_failed', status });
+    return status;
+  });
+
+  app.get('/api/admin/scraper-flags', async () => ({ flags: tracker.list() }));
+
+  app.post('/api/admin/scraper-flags/unflag', async (request, reply) => {
+    const body = request.body as { clientId?: string };
+    if (!body?.clientId) return reply.code(400).send({ error: 'missing_client_id' });
+    const removed = tracker.unflag(body.clientId);
+    return { removed };
+  });
+
+  app.post('/api/admin/reload', async () => {
+    recomputer.reloadStore();
+    const store = holder.get();
+    return { dealsLoaded: store.deals.length, swappedAt: holder.swappedAt };
+  });
+}

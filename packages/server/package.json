@@ -1,0 +1,29 @@
+{
+  "name": "@deallens/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@deallens/shared": "*",
+    "@fastify/cookie": "^11.0.1",
+    "@fastify/static": "^8.0.3",
+    "fastify": "^5.2.0",
+    "papaparse": "^5.4.1",
+    "prom-client": "^15.1.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@fast-check/vitest": "^0.1.4",
+    "@types/node": "^22.10.0",
+    "@types/papaparse": "^5.3.15",
+    "fast-check": "^3.23.1",
+    "tsx": "^4.19.0",
+    "vitest": "^2.1.8"
+  }
+}

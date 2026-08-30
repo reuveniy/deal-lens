@@ -63,7 +63,10 @@ async function fetchPopulation(): Promise<Map<number, Population>> {
   try {
     const res = await fetch(POP_API, { headers: { 'User-Agent': 'Mozilla/5.0' } });
     if (!res.ok) return new Map();
-    const json = (await res.json()) as { success?: boolean; result?: { records: Record<string, unknown>[] } };
+    const json = (await res.json()) as {
+      success?: boolean;
+      result?: { records: Record<string, unknown>[] };
+    };
     if (!json.success || !json.result) return new Map();
     const byCode = new Map<number, Population>();
     for (const r of json.result.records) {
@@ -71,8 +74,12 @@ async function fetchPopulation(): Promise<Map<number, Population>> {
       if (!code) continue;
       byCode.set(code, {
         population: num(r['סהכ']),
-        age_0_5: num(r['גיל_0_5']), age_6_18: num(r['גיל_6_18']), age_19_45: num(r['גיל_19_45']),
-        age_46_55: num(r['גיל_46_55']), age_56_64: num(r['גיל_56_64']), age_65_plus: num(r['גיל_65_פלוס']),
+        age_0_5: num(r['גיל_0_5']),
+        age_6_18: num(r['גיל_6_18']),
+        age_19_45: num(r['גיל_19_45']),
+        age_46_55: num(r['גיל_46_55']),
+        age_56_64: num(r['גיל_56_64']),
+        age_65_plus: num(r['גיל_65_פלוס']),
       });
     }
     return byCode;
@@ -84,8 +91,12 @@ async function fetchPopulation(): Promise<Map<number, Population>> {
 async function download(): Promise<Settlement[]> {
   const res = await fetch(API, { headers: { 'User-Agent': 'Mozilla/5.0' } });
   if (!res.ok) throw new Error(`data.gov.il returned HTTP ${res.status}`);
-  const json = (await res.json()) as { success?: boolean; result?: { records: Record<string, unknown>[] } };
-  if (!json.success || !json.result) throw new Error('data.gov.il datastore_search returned success=false');
+  const json = (await res.json()) as {
+    success?: boolean;
+    result?: { records: Record<string, unknown>[] };
+  };
+  if (!json.success || !json.result)
+    throw new Error('data.gov.il datastore_search returned success=false');
   const pop = await fetchPopulation(); // best-effort; empty map if it fails
   return json.result.records
     .map((r): Settlement => {
@@ -103,7 +114,9 @@ async function download(): Promise<Settlement[]> {
 }
 
 /** Return the settlements list, from local cache unless forceRefresh. */
-export async function loadSettlements({ forceRefresh = false }: { forceRefresh?: boolean } = {}): Promise<Settlement[]> {
+export async function loadSettlements({
+  forceRefresh = false,
+}: { forceRefresh?: boolean } = {}): Promise<Settlement[]> {
   if (!forceRefresh && fs.existsSync(CACHE)) {
     try {
       return JSON.parse(fs.readFileSync(CACHE, 'utf8')) as Settlement[];
@@ -131,16 +144,31 @@ export function resolve(query: string, settlements: Settlement[]): ResolveResult
   const q = clean(query);
   if (/^\d+$/.test(q)) {
     const code = Number(q);
-    return { match: settlements.find((s) => s.code === code) ?? { code, name: '(unknown)' }, candidates: [] };
+    return {
+      match: settlements.find((s) => s.code === code) ?? { code, name: '(unknown)' },
+      candidates: [],
+    };
   }
-  const norm = (s: string): string => s.replace(/["'׳״]/g, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  const norm = (s: string): string =>
+    s
+      .replace(/["'׳״]/g, '')
+      .replace(/-/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
   const nq = norm(q);
-  const exact = settlements.filter((s) => norm(s.name) === nq || (s.name_en && norm(s.name_en) === nq));
+  const exact = settlements.filter(
+    (s) => norm(s.name) === nq || (s.name_en && norm(s.name_en) === nq),
+  );
   if (exact.length === 1) return { match: exact[0]!, candidates: [] };
   if (exact.length > 1) return { match: null, candidates: exact };
-  const starts = settlements.filter((s) => norm(s.name).startsWith(nq) || (s.name_en && norm(s.name_en).startsWith(nq)));
+  const starts = settlements.filter(
+    (s) => norm(s.name).startsWith(nq) || (s.name_en && norm(s.name_en).startsWith(nq)),
+  );
   if (starts.length === 1) return { match: starts[0]!, candidates: [] };
-  const includes = settlements.filter((s) => norm(s.name).includes(nq) || (s.name_en && norm(s.name_en).toLowerCase().includes(nq)));
+  const includes = settlements.filter(
+    (s) => norm(s.name).includes(nq) || (s.name_en && norm(s.name_en).toLowerCase().includes(nq)),
+  );
   const pool = starts.length ? starts : includes;
   if (pool.length === 1) return { match: pool[0]!, candidates: [] };
   return { match: null, candidates: pool.slice(0, 25) };
@@ -151,7 +179,10 @@ async function cli(): Promise<void> {
   const argv = process.argv.slice(2);
   const forceRefresh = argv.includes('--refresh');
   const resolveOnly = argv.includes('--resolve');
-  const query = argv.filter((a) => a !== '--refresh' && a !== '--resolve').join(' ').trim();
+  const query = argv
+    .filter((a) => a !== '--refresh' && a !== '--resolve')
+    .join(' ')
+    .trim();
 
   const settlements = await loadSettlements({ forceRefresh });
   if (forceRefresh) console.error(`Cached ${settlements.length} settlements -> ${CACHE}`);
@@ -162,8 +193,11 @@ async function cli(): Promise<void> {
   if (!query) {
     if (!resolveOnly) {
       settlements.sort((a, b) => a.code - b.code);
-      for (const s of settlements) console.log(`${String(s.code).padStart(6)}  ${s.name}${popLabel(s)}`);
-      console.error(`\n${settlements.length} settlements. Search: npx tsx nadlan_settlements.ts <name>`);
+      for (const s of settlements)
+        console.log(`${String(s.code).padStart(6)}  ${s.name}${popLabel(s)}`);
+      console.error(
+        `\n${settlements.length} settlements. Search: npx tsx nadlan_settlements.ts <name>`,
+      );
     }
     return;
   }
@@ -174,11 +208,17 @@ async function cli(): Promise<void> {
       console.log(match.code);
       process.exit(0);
     }
-    console.error(candidates.length ? `Ambiguous "${query}" — ${candidates.length} matches.` : `No match for "${query}".`);
+    console.error(
+      candidates.length
+        ? `Ambiguous "${query}" — ${candidates.length} matches.`
+        : `No match for "${query}".`,
+    );
     process.exit(2);
   }
   if (match && 'name_en' in match) {
-    console.log(`${match.code}\t${match.name}${match.name_en ? '  (' + match.name_en + ')' : ''}${match.district ? '  · ' + match.district : ''}${popLabel(match)}`);
+    console.log(
+      `${match.code}\t${match.name}${match.name_en ? '  (' + match.name_en + ')' : ''}${match.district ? '  · ' + match.district : ''}${popLabel(match)}`,
+    );
   } else if (match) {
     console.log(`${match.code}\t${match.name}`);
   } else if (candidates.length) {

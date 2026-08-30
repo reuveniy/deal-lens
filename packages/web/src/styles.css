@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* DealLens design tokens — docs/UX_DESIGN.md */
+@theme {
+  --color-ink: #1b2a41;
+  --color-muted: #5d6b7a;
+  --color-faint: #8a97a5;
+  --color-ground: #fafaf7;
+  --color-surface: #ffffff;
+  --color-line: #e7e5df;
+  --color-line-soft: #f1f0ea;
+  --color-primary: #0e9a6c;
+  --color-primary-strong: #0b7f59;
+  --color-primary-tint: #e6f4ee;
+  --color-primary-soft: #bfe5d5;
+  --color-secondary: #3e6fd9;
+  --color-secondary-tint: #e9effb;
+  --color-premium: #c98a0a;
+  --color-premium-tint: #fff9ee;
+  --color-premium-line: #ead9b0;
+  --color-danger: #c43d3d;
+  --color-danger-tint: #fdf1f1;
+  --color-danger-line: #f0d5d5;
+
+  --font-display: Rubik, Heebo, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-body: Heebo, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
