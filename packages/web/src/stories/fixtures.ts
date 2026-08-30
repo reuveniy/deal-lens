@@ -6,6 +6,7 @@ import type {
   Nearby,
   OnePager,
   Overview,
+  Pulse,
 } from '@deallens/shared';
 
 export const sampleDeals: Deal[] = [
@@ -197,6 +198,12 @@ export const adminOverview: Overview = {
     costTodayUsd: 11.2,
   },
   scraperFlags: 2,
+};
+
+export const pulse: Pulse = {
+  deals: 8717,
+  cities: 63,
+  lastRefresh: '2026-08-30T03:12:00Z',
 };
 
 /** Stub window.fetch for page stories, routing by URL to a fixture. */
