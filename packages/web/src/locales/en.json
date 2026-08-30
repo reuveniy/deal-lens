@@ -95,6 +95,22 @@
         "non_boolean_flags": "Non-boolean values in has_* columns",
         "unparseable_dates": "Unparseable dates",
         "unparseable_prices": "Unparseable prices"
+      },
+      "explain": {
+        "class": {
+          "error": "Error",
+          "plausible_edge_case": "Plausible edge case",
+          "needs_human": "Needs review"
+        },
+        "items": {
+          "empty_deal_id": "A row with no deal_id can't be keyed or deduplicated — it may be a real transfer missing its id. A human should check the source before deciding.",
+          "duplicate_deal_id": "The same deal_id appears on more than one row — a data defect. The in-memory cleaning removes duplicates on load, so the store keeps one record per id.",
+          "exact_duplicate_rows": "Byte-identical rows — a duplication in the source export. Cleaning drops exact duplicates on load, so they don't affect the statistics.",
+          "empty_city": "Some rows have no city. This can be legitimate (a partial source record) or a conversion error — worth a human check before attributing it to any city.",
+          "non_boolean_flags": "has_* columns hold non-boolean markers (yes/no, blank, nan). The source uses free-form values; load-time coercion maps them to boolean or null, so no action is needed.",
+          "unparseable_dates": "Some dates don't parse in the expected format — usually blanks or an alternate format. Load-time cleaning leaves them null and degrades only that field for the row.",
+          "unparseable_prices": "Some prices don't parse. Certain transfers (gifts, inheritances, splits) legitimately report no price — a valid missing value; cleaning leaves them null and excludes them from medians."
+        }
       }
     },
     "mail": {

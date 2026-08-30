@@ -158,8 +158,30 @@ export const adminOverview: Overview = {
     swappedAt: '2026-08-30T03:12:00Z',
   },
   madlanQuality: [
-    { id: 'duplicate_deal_id', label: 'שורות עם deal_id כפול', count: 10 },
-    { id: 'exact_duplicate_rows', label: 'שורות כפולות במדויק', count: 6 },
+    {
+      id: 'duplicate_deal_id',
+      label: 'שורות עם deal_id כפול',
+      count: 10,
+      classification: 'error',
+      reasoning:
+        'אותו deal_id מופיע ביותר משורה אחת — שגיאת נתונים. שכבת הניקוי בזיכרון מסירה את הכפילויות בטעינה, כך שהחנות שומרת רשומה אחת בלבד לכל מזהה.',
+    },
+    {
+      id: 'unparseable_prices',
+      label: 'מחירים שלא ניתן לפענח',
+      count: 4,
+      classification: 'plausible_edge_case',
+      reasoning:
+        'חלק מהמחירים אינם ניתנים לפענוח. חלק מההעברות (מתנות, ירושות, פיצולים) מדווחות ללא מחיר — ערך חסר לגיטימי; הטעינה מותירה אותם כ-null ולא כולל אותם בחציונים.',
+    },
+    {
+      id: 'empty_city',
+      label: 'שורות ללא עיר',
+      count: 2,
+      classification: 'needs_human',
+      reasoning:
+        'חלק מהשורות חסרות עיר. ייתכן שזה לגיטימי (רשומה חלקית מהמקור) וייתכן שזו שגיאת המרה — שווה בדיקה אנושית לפני שמייחסים לעיר כלשהי.',
+    },
   ],
   recompute: {
     state: 'ok',

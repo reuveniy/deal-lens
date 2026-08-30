@@ -108,6 +108,7 @@ import {
 } from '@deallens/shared';
 import Papa from 'papaparse';
 import type { DealStore } from '../engine/store.ts';
+import { explainAnomaly } from './anomalyExplainer.ts';
 
 export interface SourcePreview {
   source: SourceId;
@@ -346,7 +347,9 @@ export function madlanQuality(): DataQualityItem[] {
 
   const items: DataQualityItem[] = [];
   const add = (id: string, label: string, count: number): void => {
-    if (count > 0) items.push({ id, label, count });
+    // Anomaly explainer (#5): attach the deterministic classification + rationale
+    // for every flagged type — no LLM call, the verdict of a known rule is fixed.
+    if (count > 0) items.push({ id, label, count, ...explainAnomaly(id, count) });
   };
   add('empty_deal_id', 'שורות ללא deal_id', emptyDealId);
   add('duplicate_deal_id', 'שורות עם deal_id כפול', duplicateIds);

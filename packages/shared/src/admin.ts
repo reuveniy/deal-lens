@@ -36,10 +36,24 @@ export const StoreInfoSchema = z.object({
 });
 export type StoreInfo = z.infer<typeof StoreInfoSchema>;
 
+// Anomaly explainer (#5): each data-quality anomaly TYPE the auditor flags gets a
+// deterministic, templated classification — no LLM. The class of a known rule is
+// fixed, so it is a static mapping (see server anomalyExplainer.ts), never a token
+// spend. 'error' = a defect the pipeline already resolves; 'plausible_edge_case' =
+// a real-world value the source legitimately carries; 'needs_human' = ambiguous,
+// a person should look.
+export const AnomalyClassificationSchema = z.enum(['error', 'plausible_edge_case', 'needs_human']);
+export type AnomalyClassification = z.infer<typeof AnomalyClassificationSchema>;
+
 export const DataQualityItemSchema = z.object({
   id: z.string(),
   label: z.string(),
   count: z.number().int().positive(), // only non-zero anomalies are reported
+  // anomaly-explainer verdict for this anomaly type (deterministic, §admin #5)
+  classification: AnomalyClassificationSchema,
+  // short Hebrew rationale + suggested handling; the UI localizes via i18n and
+  // falls back to this canonical string (matches the label-fallback pattern)
+  reasoning: z.string(),
 });
 export type DataQualityItem = z.infer<typeof DataQualityItemSchema>;
 
