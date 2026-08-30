@@ -27,15 +27,19 @@ export function MarkdownLite({ text, className }: { text: string; className?: st
     <div className={className ?? 'flex flex-col gap-1.5 text-[15px] leading-relaxed'}>
       {lines.map((line, i) => {
         const trimmed = line.trim();
+        // The rendered text is immutable per render — line index is a stable key.
+        // biome-ignore lint/suspicious/noArrayIndexKey: static text lines, never reordered
         if (trimmed === '') return <div key={i} className="h-1" />;
         const bullet = /^([-•*])\s+/.test(trimmed);
         const content = bullet ? trimmed.replace(/^([-•*])\s+/, '') : trimmed;
         return bullet ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: static text lines, never reordered
           <div key={i} className="flex gap-2">
             <span className="text-primary">•</span>
             <span>{renderInline(content)}</span>
           </div>
         ) : (
+          // biome-ignore lint/suspicious/noArrayIndexKey: static text lines, never reordered
           <div key={i}>{renderInline(content)}</div>
         );
       })}

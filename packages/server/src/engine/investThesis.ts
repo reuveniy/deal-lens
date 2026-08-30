@@ -36,8 +36,8 @@ export function flipThesis(o: FlipOpportunity, locale: 'he' | 'en'): string {
   // 2) Renovate-to-resale logic.
   lines.push(
     he
-      ? `• לאחר שיפוץ בעלות מוערכת ${nis(o.renovationCost, locale)}, שווי המכירה המוערך הוא ${nis(o.estResaleValue, locale)} (יעד ${ppsqm(o.targetPpsqm, locale)}${o.renovatedMedianPpsqm ? `, לפי חציון הנכסים המשופצים באזור` : ``}).`
-      : `• After an estimated ${nis(o.renovationCost, locale)} renovation, the estimated resale value is ${nis(o.estResaleValue, locale)} (target ${ppsqm(o.targetPpsqm, locale)}${o.renovatedMedianPpsqm ? `, from the area's renovated-cohort median` : ``}).`,
+      ? `• לאחר שיפוץ בעלות מוערכת ${nis(o.renovationCost, locale)}, שווי המכירה המוערך הוא ${nis(o.estResaleValue, locale)} (יעד ${ppsqm(o.targetPpsqm, locale)}${o.renovatedMedianPpsqm ? ', לפי חציון הנכסים המשופצים באזור' : ''}).`
+      : `• After an estimated ${nis(o.renovationCost, locale)} renovation, the estimated resale value is ${nis(o.estResaleValue, locale)} (target ${ppsqm(o.targetPpsqm, locale)}${o.renovatedMedianPpsqm ? `, from the area's renovated-cohort median` : ''}).`,
   );
 
   // 3) Profit / ROI line, tone by ROI band.
@@ -72,10 +72,10 @@ export function flipThesis(o: FlipOpportunity, locale: 'he' | 'en'): string {
     he
       ? deep
         ? `• סיכון עיקרי: ההנחה חריגה (${o.discountPct}%) — ודאו שאין מצב מיוחד (מכירה חלקית, מצב פיזי, זכויות) שמסביר את המחיר.`
-        : `• סיכון עיקרי: עלות שיפוץ בפועל ומחיר המכירה תלויים בשוק בעת המכירה; המספרים הם הערכה מחציוני האזור, לא הבטחה.`
+        : '• סיכון עיקרי: עלות שיפוץ בפועל ומחיר המכירה תלויים בשוק בעת המכירה; המספרים הם הערכה מחציוני האזור, לא הבטחה.'
       : deep
         ? `• Main risk: the discount is unusually deep (${o.discountPct}%) — check for a special situation (partial sale, condition, rights) behind the price.`
-        : `• Main risk: actual renovation cost and resale price depend on the market at exit; the figures are estimates from area medians, not a promise.`,
+        : '• Main risk: actual renovation cost and resale price depend on the market at exit; the figures are estimates from area medians, not a promise.',
   );
 
   return lines.join('\n');
@@ -138,8 +138,8 @@ export function equityThesis(lead: EquityLead, locale: 'he' | 'en'): string {
   // 4) Honesty boundary — the estimate is not a valuation.
   lines.push(
     he
-      ? `• סיכון עיקרי: השווי הנוכחי הוא הערכה מחציון האזור, לא שומה; מצב הנכס, קומה וזכויות בנייה עשויים לשנות אותו מהותית.`
-      : `• Main risk: the current value is an estimate from the area median, not an appraisal; condition, floor and building rights can shift it materially.`,
+      ? '• סיכון עיקרי: השווי הנוכחי הוא הערכה מחציון האזור, לא שומה; מצב הנכס, קומה וזכויות בנייה עשויים לשנות אותו מהותית.'
+      : '• Main risk: the current value is an estimate from the area median, not an appraisal; condition, floor and building rights can shift it materially.',
   );
 
   return lines.join('\n');

@@ -101,7 +101,11 @@ export function NegotiationPage() {
           <DealsTable deals={r.fairDeal.compSample} total={r.fairDeal.comps} />
         </div>
       ) : null}
-      <style>{`.ninp{width:100%;border:1px solid var(--color-line);border-radius:8px;padding:8px 12px;font-size:15px}`}</style>
+      <style>
+        {
+          '.ninp{width:100%;border:1px solid var(--color-line);border-radius:8px;padding:8px 12px;font-size:15px}'
+        }
+      </style>
     </div>
   );
 }

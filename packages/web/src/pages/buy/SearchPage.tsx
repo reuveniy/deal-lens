@@ -147,7 +147,11 @@ export function SearchPage() {
         </div>
       ) : null}
 
-      <style>{`.inp{width:100%;border:1px solid var(--color-line);border-radius:8px;padding:8px 12px;font-size:15px}`}</style>
+      <style>
+        {
+          '.inp{width:100%;border:1px solid var(--color-line);border-radius:8px;padding:8px 12px;font-size:15px}'
+        }
+      </style>
     </div>
   );
 }

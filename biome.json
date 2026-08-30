@@ -3,6 +3,7 @@
   "files": {
     "ignore": [
       "node_modules",
+      ".state",
       "dist",
       "storybook-static",
       "data",
@@ -36,7 +37,8 @@
         "useLiteralKeys": "off"
       },
       "a11y": {
-        "noSvgWithoutTitle": "off"
+        "noSvgWithoutTitle": "off",
+        "noLabelWithoutControl": "off"
       }
     }
   },

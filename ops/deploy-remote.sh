@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Droplet-side deploy: sync to origin/main, rebuild, restart, verify.
+# This is the forced command for the CI deploy key (authorized_keys), so that
+# key can deploy and nothing else. Also runnable directly over a normal SSH
+# session for a manual deploy.
+set -euo pipefail
+
+REPO=/opt/deal-lens
+COMPOSE="docker compose -f $REPO/ops/docker-compose.yml --env-file $REPO/ops/.env"
+
+cd "$REPO"
+git fetch -q origin main
+git reset -q --hard origin/main
+echo "deploying $(git log --oneline -1)"
+
+$COMPOSE up -d --build 2>&1 | tail -5
+
+# Wait for the app to come back healthy before declaring success.
+for _ in $(seq 1 30); do
+  if docker exec deallens-app-1 wget -qO- http://127.0.0.1:3000/api/health 2>/dev/null; then
+    echo
+    echo "deploy OK"
+    exit 0
+  fi
+  sleep 5
+done
+
+echo "deploy FAILED: app not healthy after 150s" >&2
+docker logs deallens-app-1 2>&1 | tail -20 >&2
+exit 1

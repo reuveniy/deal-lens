@@ -73,13 +73,13 @@ export function MortgagePage() {
   // signed in, restore is already done via the saved snapshot — recompute and
   // reopen the modal once the result lands.
   const returnedSignedIn = me.data?.email != null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: must fire once on sign-in return only — submit reads current form state
   useEffect(() => {
     if (!returnedSignedIn) return;
     if (sessionStorage.getItem(REOPEN_KEY) !== '1') return;
     sessionStorage.removeItem(REOPEN_KEY);
     reopenPending.current = true;
     submit();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [returnedSignedIn]);
 
   // "Send to bank" requires a signed-in user: gate the click behind Google login.

@@ -86,7 +86,7 @@ export function BuyPage() {
           <AnswerCard response={response} />
           <DealsTable deals={response.result.deals} total={response.result.totalMatches} />
         </div>
-      ) : nearby.data && nearby.data.city ? (
+      ) : nearby.data?.city ? (
         <section className="flex flex-col gap-3">
           <div className="flex items-baseline gap-2">
             <h2 className="font-display text-xl font-semibold">{t('buy.nearbyTitle')}</h2>

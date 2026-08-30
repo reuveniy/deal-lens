@@ -83,7 +83,11 @@ export function FairDealPage() {
         </div>
       ) : null}
 
-      <style>{`.input{width:100%;border:1px solid var(--color-line);border-radius:8px;padding:8px 12px;font-size:15px}`}</style>
+      <style>
+        {
+          '.input{width:100%;border:1px solid var(--color-line);border-radius:8px;padding:8px 12px;font-size:15px}'
+        }
+      </style>
     </div>
   );
 }

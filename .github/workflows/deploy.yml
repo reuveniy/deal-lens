@@ -1,0 +1,41 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits rather than racing the droplet.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to droplet
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # Pinned host key — no TOFU in CI.
+          echo 'deal-lens.yosephreuveni.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL79Cd/XXQBVJmzul4pHuFpazy58yXImPc8H9gS0aSWz' > ~/.ssh/known_hosts
+          # The key's forced command runs ops/deploy-remote.sh on the droplet.
+          ssh -i ~/.ssh/id_ed25519 root@deal-lens.yosephreuveni.com deploy
