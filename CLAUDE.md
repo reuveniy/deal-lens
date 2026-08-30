@@ -41,8 +41,8 @@ Time budget for Phase 1: ~5 focused hours.
   compile/verdict calls, "quality" for long-form generation). Cost model carries
   Anthropic and OpenAI side by side; the provider is chosen at deploy time by env var.
 - **UI**: React + Storybook, both served from the same host/port as the API
-  (hard project rule — no separate Storybook port). Hebrew-first, RTL layout;
-  English only in code/docs.
+  (hard project rule — no separate Storybook port). Hebrew-first and RTL-native,
+  with 7 UI locales (he/en/ar/zh/hi/es/fr — see §8 i18n); code/docs in English.
 
 ## 3. The shared spine (one architecture, every feature)
 
@@ -267,8 +267,22 @@ in Phase 1):
   test-arbitrary generation), `packages/pipeline` (the existing fetch/convert
   scripts move here). One lockfile; typed imports across packages.
 - **Lint/format**: Biome (one tool, one config, one CI step).
-- **UI copy**: Hebrew via an i18n library (react-i18next), `he` the only locale
-  shipped; typed keys, strings in locale files — no inline literals in components.
+- **UI copy / i18n**: react-i18next with **7 locales** — the 5 most-spoken
+  languages worldwide (English, Mandarin Chinese, Hindi, Spanish, French) plus the
+  required Hebrew and Arabic: `he` (default), `en`, `ar`, `zh`, `hi`, `es`, `fr`.
+  Typed keys, strings in locale files — no inline literals in components.
+  - **Direction**: `he` and `ar` are RTL, the rest LTR — `dir`/`lang` set per
+    locale on `<html>`; layout must be direction-agnostic (logical CSS properties,
+    RTL-safe components; Storybook renders each story in RTL and LTR).
+  - **Formatting**: numbers/dates/currency via `Intl` per locale; prices always ₪.
+  - **Data stays Hebrew**: deal records (cities, streets, types) are Hebrew at the
+    source. Non-Hebrew UIs show Hebrew place names with transliterated/English
+    settlement names alongside where we have them (`name_en` in settlements data).
+  - **LLM output language** follows the UI locale (a locale parameter in narrate/
+    generate prompts). Hebrew remains the product's native, challenge-graded path.
+  - **SSG × locales**: content pages are pre-generated in `he` only; other locales
+    render on demand and cache forever until the next data swap (avoids ×7-ing the
+    quality-tier generation cost — see cost model).
 - **E2E**: a Playwright smoke pack (~5 RTL flows: one per persona, admin gate,
   LLM-down fallback banner) runs in CI against the built container image.
 - **CI/CD**: GitHub Actions on every push — typecheck, Biome, property tests,
