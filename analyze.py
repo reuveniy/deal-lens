@@ -99,6 +99,16 @@ if len(conflict_ids):
         ["deal_id", "city", "property_type", "size_sqm", "deal_date", "price_nis"]].to_string(index=False))
 c = c.drop_duplicates(subset="deal_id", keep="first")
 
+OUT_CSV = CSV.replace("madlan_deals_sample.csv", "madlan_deals_clean.csv")
+export = c.copy()
+export["deal_date"] = export.deal_date.dt.strftime("%Y-%m-%d")
+export["price_per_sqm_calc"] = export.price_per_sqm_calc.round(0).astype("Int64")
+export["price_nis"] = export.price_nis.astype("Int64")
+for col in ["size_sqm", "floor", "year_built", "price_per_sqm"]:
+    export[col] = export[col].astype("Int64")
+export.to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
+print(f"\nnormalized data written to {OUT_CSV} ({len(export)} rows)")
+
 print("\n" + "=" * 70)
 print("3. AFTER CLEANING")
 print("=" * 70)
