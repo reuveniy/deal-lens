@@ -1,5 +1,13 @@
-import type { DataQualityItem, SourceInfo } from '@deallens/shared';
+import type { AnomalyClassification, DataQualityItem, SourceInfo } from '@deallens/shared';
 import { useTranslation } from 'react-i18next';
+
+// Anomaly-explainer badge tone per classification (#5): error = danger,
+// plausible_edge_case = neutral/muted, needs_human = warning (premium amber).
+const CLASS_BADGE: Record<AnomalyClassification, string> = {
+  error: 'bg-danger-tint text-danger',
+  plausible_edge_case: 'bg-line-soft text-muted',
+  needs_human: 'bg-premium-tint text-premium',
+};
 
 interface SourceRowProps {
   source: SourceInfo;
@@ -74,17 +82,25 @@ export function SourceRow({
         )}
       </div>
       {quality.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-line-soft pt-2">
+        <div className="flex flex-col gap-2 border-t border-line-soft pt-2">
           <span className="text-[11px] text-faint">{t('admin.quality.title')}:</span>
           {quality.map((q) => (
-            <span
-              key={q.id}
-              className="inline-flex items-center gap-1 rounded-full bg-danger-tint px-2 py-0.5 text-[11.5px] text-danger"
-              title={t(`admin.quality.items.${q.id}`, q.label)}
-            >
-              <b>{q.count.toLocaleString('he-IL')}</b>
-              {t(`admin.quality.items.${q.id}`, q.label)}
-            </span>
+            <div key={q.id} className="flex flex-col gap-1 rounded-md bg-ground px-2 py-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full bg-danger-tint px-2 py-0.5 text-[11.5px] text-danger">
+                  <b>{q.count.toLocaleString('he-IL')}</b>
+                  {t(`admin.quality.items.${q.id}`, q.label)}
+                </span>
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${CLASS_BADGE[q.classification]}`}
+                >
+                  {t(`admin.quality.explain.class.${q.classification}`)}
+                </span>
+              </div>
+              <p className="text-[11px] leading-snug text-muted">
+                {t(`admin.quality.explain.items.${q.id}`, q.reasoning)}
+              </p>
+            </div>
           ))}
         </div>
       ) : null}
