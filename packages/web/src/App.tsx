@@ -9,6 +9,7 @@ import { FairDealPage } from './pages/buy/FairDealPage';
 import { MortgagePage } from './pages/buy/MortgagePage';
 import { OnePagerPage } from './pages/buy/OnePagerPage';
 import { SafeRoomPage } from './pages/buy/SafeRoomPage';
+import { SearchPage } from './pages/buy/SearchPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/buy/mortgage" element={<MortgagePage />} />
           <Route path="/buy/fair-deal" element={<FairDealPage />} />
           <Route path="/buy/safe-room" element={<SafeRoomPage />} />
+          <Route path="/buy/search" element={<SearchPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>

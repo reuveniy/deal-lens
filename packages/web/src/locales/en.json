@@ -213,7 +213,8 @@
       "onepager": "Neighborhood pages",
       "mortgage": "Mortgage advisor",
       "fairDeal": "Fair-deal check",
-      "safeRoom": "Safe-room premium"
+      "safeRoom": "Safe-room premium",
+      "search": "Browse deals"
     },
     "comingSoon": "Coming soon"
   },
@@ -229,5 +230,25 @@
     "deals": "{{count}} deals",
     "notEnough": "Not enough deals on both sides to compute a reliable premium (need 5+ each).",
     "note": "Safe rooms became critical post-2023 and few price them — this figure is deals-only."
+  },
+  "search": {
+    "title": "Browse deals",
+    "subtitle": "Filter by city, rooms, price and features",
+    "city": "City",
+    "anyCity": "Any city",
+    "roomsMin": "Rooms (from)",
+    "roomsMax": "Rooms (to)",
+    "priceMax": "Max price (₪)",
+    "monthsBack": "Time range",
+    "anyTime": "All time",
+    "last12": "Last 12 months",
+    "last24": "Last 24 months",
+    "amenities": "Features",
+    "safeRoom": "Safe room",
+    "elevator": "Elevator",
+    "parking": "Parking",
+    "apply": "Apply",
+    "heatmap": "Heatmap — ₪/sqm by neighborhood",
+    "results": "{{total}} matching deals"
   }
 }

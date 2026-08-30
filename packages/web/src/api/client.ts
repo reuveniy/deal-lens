@@ -8,6 +8,8 @@ import type {
   Nearby,
   OnePager,
   Overview,
+  QueryResult,
+  QuerySpec,
   SafeRoomPremium,
   ScraperFlag,
 } from '@deallens/shared';
@@ -44,6 +46,8 @@ export const api = {
     }),
   nearby: () => request<Nearby>(withLocale('/api/nearby')),
   cities: () => request<{ cities: { value: string; label: string }[] }>(withLocale('/api/cities')),
+  query: (spec: QuerySpec) =>
+    request<QueryResult>(withLocale('/api/query'), { method: 'POST', body: JSON.stringify(spec) }),
   onePager: (city: string) =>
     request<OnePager>(withLocale(`/api/onepager/${encodeURIComponent(city)}`)),
   mortgage: (input: MortgageInput) =>
