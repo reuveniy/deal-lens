@@ -6,8 +6,13 @@
  * (Population & Immigration Authority). Its `סמל_ישוב` (settlement symbol) is
  * the SAME id nadlan.gov.il uses as `settlmentID` — e.g. 3760 = אורנית / Oranit.
  *
- * Source dataset resource:
- *   https://data.gov.il/dataset/citiesandsettelments  (resource id below)
+ * Each settlement is also enriched with `population` (total residents) and a
+ * six-band age breakdown, joined by `סמל_ישוב` from the Authority's "residents
+ * by locality and age group" dataset (resource 64edd0ee-…, continuously updated).
+ *
+ * Source datasets:
+ *   https://data.gov.il/dataset/citiesandsettelments  (names/ids, resource below)
+ *   residents by locality & age group  (population, POP_RESOURCE below)
  *
  * Used as a library by fetch_nadlan_deals.js (--name), and runnable directly:
  *
@@ -25,20 +30,51 @@ const RESOURCE_ID = '5c78e9fa-c2e2-4771-93ff-7f400a12f7ba';
 const API = `https://data.gov.il/api/3/action/datastore_search?resource_id=${RESOURCE_ID}&limit=100000`;
 const CACHE = path.join(__dirname, 'settlements.json');
 
+// Population by settlement — Population & Immigration Authority "residents by
+// locality and age group", same `סמל_ישוב` key, continuously updated.
+const POP_RESOURCE = '64edd0ee-3d5d-43ce-8562-c336c24dbc1f';
+const POP_API = `https://data.gov.il/api/3/action/datastore_search?resource_id=${POP_RESOURCE}&limit=100000`;
+
 const clean = s => (s == null ? '' : String(s).trim());
+const num = v => { const n = Number(clean(v)); return Number.isFinite(n) ? n : null; };
+
+async function fetchPopulation() {
+  try {
+    const res = await fetch(POP_API, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (!res.ok) return new Map();
+    const json = await res.json();
+    if (!json.success) return new Map();
+    const byCode = new Map();
+    for (const r of json.result.records) {
+      const code = num(r['סמל_ישוב']);
+      if (!code) continue;
+      byCode.set(code, {
+        population: num(r['סהכ']),
+        age_0_5: num(r['גיל_0_5']), age_6_18: num(r['גיל_6_18']), age_19_45: num(r['גיל_19_45']),
+        age_46_55: num(r['גיל_46_55']), age_56_64: num(r['גיל_56_64']), age_65_plus: num(r['גיל_65_פלוס']),
+      });
+    }
+    return byCode;
+  } catch { return new Map(); }
+}
 
 async function download() {
   const res = await fetch(API, { headers: { 'User-Agent': 'Mozilla/5.0' } });
   if (!res.ok) throw new Error(`data.gov.il returned HTTP ${res.status}`);
   const json = await res.json();
   if (!json.success) throw new Error('data.gov.il datastore_search returned success=false');
-  const settlements = json.result.records.map(r => ({
-    code: Number(clean(r['סמל_ישוב'])),
-    name: clean(r['שם_ישוב']),
-    name_en: clean(r['שם_ישוב_לועזי']),
-    district: clean(r['שם_נפה']),
-    regional_council: clean(r['שם_מועצה']),
-  })).filter(s => s.code && s.name);
+  const pop = await fetchPopulation(); // best-effort; empty map if it fails
+  const settlements = json.result.records.map(r => {
+    const code = Number(clean(r['סמל_ישוב']));
+    return {
+      code,
+      name: clean(r['שם_ישוב']),
+      name_en: clean(r['שם_ישוב_לועזי']),
+      district: clean(r['שם_נפה']),
+      regional_council: clean(r['שם_מועצה']),
+      ...(pop.get(code) || { population: null }),
+    };
+  }).filter(s => s.code && s.name);
   return settlements;
 }
 
@@ -89,10 +125,11 @@ if (require.main === module) {
     const settlements = await loadSettlements({ forceRefresh });
     if (forceRefresh) console.error(`Cached ${settlements.length} settlements -> ${CACHE}`);
 
+    const pop = s => (s.population != null ? `  pop ${s.population.toLocaleString('en-US')}` : '');
     if (!query) {
       if (!resolveOnly) {
         settlements.sort((a, b) => a.code - b.code);
-        for (const s of settlements) console.log(`${String(s.code).padStart(6)}  ${s.name}`);
+        for (const s of settlements) console.log(`${String(s.code).padStart(6)}  ${s.name}${pop(s)}`);
         console.error(`\n${settlements.length} settlements. Search: node nadlan_settlements.js <name>`);
       }
       return;
@@ -105,7 +142,7 @@ if (require.main === module) {
       process.exit(2);
     }
     if (match) {
-      console.log(`${match.code}\t${match.name}${match.name_en ? '  (' + match.name_en + ')' : ''}${match.district ? '  · ' + match.district : ''}`);
+      console.log(`${match.code}\t${match.name}${match.name_en ? '  (' + match.name_en + ')' : ''}${match.district ? '  · ' + match.district : ''}${pop(match)}`);
     } else if (candidates.length) {
       console.error(`"${query}" is ambiguous — ${candidates.length} matches:`);
       for (const s of candidates) console.log(`${String(s.code).padStart(6)}  ${s.name}`);
