@@ -173,6 +173,32 @@ interface LlmProvider {
   budget, LLM routes flip to deterministic mode until midnight (BudgetBurn alert
   fires at 1.5× first, §Observability). Static/engine routes are never limited.
 
+### Anti-scraping module
+Protects the deal dataset (our moat) on data-bearing routes. Deception, not
+blocking: a flagged scraper keeps getting HTTP 200s so it doesn't adapt.
+- **Tracking**: per-client sliding-window counters in the in-memory store
+  (client = IP + session cookie + UA hash). Signals: request volume on data
+  routes, and enumeration patterns (sequential walking of deal/neighborhood IDs,
+  near-zero inter-request variance).
+- **Thresholds deliberately high** — no human browsing pattern gets near them:
+  flag at >1,000 data-route requests/hour or >5,000/day per client, or a
+  confident enumeration pattern sustained for 10+ minutes.
+- **Action on flag**: data routes return **plausible fake data** — prices and
+  attributes perturbed from realistic distributions, *deterministic per
+  (client, resource)* so repeated fetches stay self-consistent and the poisoning
+  is hard to detect. Flag auto-expires after 24h (re-triggers if behavior
+  persists). Never a 403/429 — the scraper sees a healthy site.
+- **Alert + visibility**: `scraper_flagged_total` / `scraper_poisoned_responses_total`
+  metrics; Prometheus rule `ScraperFlagged` (warn) fires on each new flag via the
+  existing webhook. /admin lists flagged clients (id, window stats, first/last
+  seen) with a manual unflag.
+- **Exemptions — never poisoned**: SSG content pages for verified search-engine
+  bots (reverse-DNS-verified Googlebot/Bingbot — poisoning them is SEO cloaking),
+  `/admin`, health checks, and the (future) keyed broker API. LLM routes are
+  already covered by rate limits — poisoning generated text is pointless spend.
+- **Honesty boundary**: fake responses carry no visible marker but are logged
+  server-side (client, resource, seed) so any dispute can be audited.
+
 ### Cost model @ 10k requests/day (assumptions in parentheses)
 | Route | Share | Tokens/req (in uncached + cached / out) | Anthropic/day | OpenAI/day |
 |---|---|---|---|---|
@@ -226,6 +252,8 @@ in Phase 1):
 - `BudgetBurn`: `increase(llm_cost_usd_total[1d])` > 1.5× daily budget. Warn.
 - `MemoryPressure`: RSS > 80% of droplet RAM, or event-loop lag p99 > 200ms, 10m. Warn.
 - `DataStale`: `time() - store_swap_timestamp` > 45d (deals feed stopped). Info.
+- `ScraperFlagged`: `increase(scraper_flagged_total[10m]) > 0` — a client crossed
+  the anti-scraping threshold and is now served fake data (§ Anti-scraping). Warn.
 
 ## 7. Data layer (already built — reuse, don't rewrite)
 
