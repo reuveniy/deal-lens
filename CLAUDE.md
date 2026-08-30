@@ -50,7 +50,7 @@ All LLM features follow one pattern (idea #1 in `PRODUCT_IDEAS.md`):
 ```
 user input (Hebrew, free text or form)
   → LLM "fast" tier compiles it into a typed QuerySpec (JSON, schema-validated)
-  → deterministic engine executes it on SQLite (filters, aggregates, comps, AVM)
+  → deterministic engine executes it on the in-memory deal store (filters, aggregates, comps, AVM)
   → LLM narrates ONLY the returned rows/numbers, citing deal_ids
   → UI renders narration + the actual data table (the ground truth is always visible)
 ```
@@ -116,8 +116,16 @@ IDs (#n) reference `PRODUCT_IDEAS.md` §4; "P1" marks Phase 1 flagships.
 ### Runtime
 - **One Node/TypeScript server** (Fastify or Express) in one Docker container:
   serves the built React SPA, `/storybook`, `/api/*`, and static pre-generated pages.
-- **SQLite** (better-sqlite3) built from `data/clean/**` at image build; read-only
-  at runtime. Rebuilding data = rebuilding the image (acceptable: data changes rarely).
+- **In-memory data store — no database, external or embedded.** On startup (and on
+  data update) the server parses `data/clean/**` into plain typed structures inside
+  the Node process: a deals array plus precomputed indexes (by city/neighborhood,
+  sorted price and date arrays, per-(city, neighborhood) stat rollups). Rationale:
+  the full dataset is a few thousand rows / a few MB — it trivially fits in memory,
+  and in-process lookups beat any DB round-trip. All query features (filters,
+  aggregates, comps, AVM) are pure TypeScript over these structures.
+- **Data updates**: an admin-triggered (or pipeline-triggered) reload re-parses the
+  files into a fresh store and atomically swaps the reference — no restart, no
+  partial reads. Derived caches (one-pagers, stat rollups) rebuild on swap.
 - **Caddy** sidecar (or host process) for TLS + gzip. DNS/domain: TBD (open question).
 
 ### LLM adapter
