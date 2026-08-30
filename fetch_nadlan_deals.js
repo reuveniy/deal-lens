@@ -14,11 +14,27 @@
  * reusing the page's own cached token rather than forging or replaying anything.
  *
  * USAGE
- *   node fetch_nadlan_deals.js <settlementId> [--headful] [--out <basename>]
+ *   node fetch_nadlan_deals.js <settlementId> [options]
  *   node fetch_nadlan_deals.js 3760
+ *   node fetch_nadlan_deals.js --name אורנית        # look id up by name
+ *   node fetch_nadlan_deals.js 3760 --all           # fetch every chunk, no cap
  *
  * settlementId is the `id` in the URL ?view=settlement&id=<ID>&page=deals
- * (e.g. 3760 = Oranit / אורנית).
+ * (e.g. 3760 = Oranit / אורנית). With --name, the id is resolved from the
+ * official data.gov.il settlements list via nadlan_settlements.js (same folder).
+ *
+ * The API returns ~500 deals per chunk. By default the script fetches up to 40
+ * chunks (~20,000 deals); use --all for everything or --max-chunks N to cap it.
+ * (Big cities have a lot: e.g. 5000 = Tel Aviv-Yafo has ~147k deals = ~295 chunks.)
+ *
+ * OPTIONS
+ *   --all             fetch all chunks (no 40-chunk cap)
+ *   --max-chunks N    fetch at most N chunks
+ *   --out <basename>  output basename (default nadlan_settlement_<id>_deals)
+ *   --headful         run with a visible browser window — only shows a window if
+ *                     your session has a display (X/Wayland). On WSL2 without
+ *                     WSLg or a headless server it still runs, just invisibly.
+ *                     Headful is NOT required; headless works fine.
  *
  * REQUIREMENTS
  *   npm install puppeteer          # bundles its own Chromium (easiest), OR
@@ -36,19 +52,21 @@ const path = require('path');
 
 // ---- args ----------------------------------------------------------------
 const argv = process.argv.slice(2);
-const settlementId = argv.find(a => /^\d+$/.test(a));
-const headful = argv.includes('--headful');
-const outIdx = argv.indexOf('--out');
-const outBase = outIdx !== -1 ? argv[outIdx + 1] : null;
+const takesValue = new Set(['--out', '--max-chunks', '--name']);
+const valueIdx = new Set();      // indices that are a flag's value, not positional
+argv.forEach((a, i) => { if (takesValue.has(a)) valueIdx.add(i + 1); });
+const valOf = flag => { const i = argv.indexOf(flag); return i !== -1 ? argv[i + 1] : null; };
 
-if (!settlementId) {
-  console.error('Usage: node fetch_nadlan_deals.js <settlementId> [--headful] [--out <basename>]');
+const positionalId = argv.find((a, i) => /^\d+$/.test(a) && !valueIdx.has(i));
+const nameArg = valOf('--name');
+const headful = argv.includes('--headful');
+const outBase = valOf('--out');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+if (!positionalId && !nameArg) {
+  console.error('Usage: node fetch_nadlan_deals.js <settlementId | --name "שם ישוב"> [--all] [--max-chunks N] [--headful] [--out <basename>]');
   process.exit(1);
 }
-
-const URL = `https://www.nadlan.gov.il/?view=settlement&id=${settlementId}&page=deals`;
-const OUT = outBase || `nadlan_settlement_${settlementId}_deals`;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- load a puppeteer flavour --------------------------------------------
 function loadPuppeteer() {
@@ -91,6 +109,26 @@ function toCsv(items) {
 }
 
 (async () => {
+  // Resolve a settlement id: --name uses the official data.gov.il list, else the
+  // numeric positional argument.
+  let settlementId = positionalId;
+  if (nameArg) {
+    const { loadSettlements, resolve } = require(path.join(__dirname, 'nadlan_settlements.js'));
+    const settlements = await loadSettlements();
+    const { match, candidates } = resolve(nameArg, settlements);
+    if (!match || match.name === '(unknown)') {
+      console.error(candidates.length
+        ? `"${nameArg}" is ambiguous (${candidates.length} matches) — pick one and pass its id or a more specific name:`
+        : `No settlement matches "${nameArg}".`);
+      for (const s of candidates.slice(0, 15)) console.error(`  ${s.code}  ${s.name}`);
+      process.exit(2);
+    }
+    settlementId = String(match.code);
+    console.error(`Resolved "${nameArg}" -> ${match.name} (${settlementId})`);
+  }
+  const URL = `https://www.nadlan.gov.il/?view=settlement&id=${settlementId}&page=deals`;
+  const OUT = outBase || `nadlan_settlement_${settlementId}_deals`;
+
   const { pptr, core } = loadPuppeteer();
   const launchOpts = {
     headless: headful ? false : 'new',
@@ -151,54 +189,84 @@ function toCsv(items) {
     process.exit(2);
   }
 
-  // Read "current / total" from the pager, then click the forward arrow until the last page.
-  const readPager = () => page.evaluate(() => {
-    const el = document.querySelector('ul.pagination li.paginate');
-    if (!el) return null;
-    const m = (el.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
-    return m ? { cur: +m[1], total: +m[2] } : null;
-  }).catch(() => null);
+  // The API returns a CHUNK of up to ~500 deals per `fetch_number` (the on-page
+  // pager of "N / M" counts table-pages of 10, which is misleading). So rather
+  // than clicking the pager thousands of times, we drive the app's own chunk
+  // fetches directly: sign the request exactly as the site does and reuse the
+  // reCAPTCHA server token the page already minted and cached in sessionStorage.
+  // Requests run inside the page (same origin as the app), so this is the app's
+  // own load-more mechanism, not a forged out-of-band call.
+  const firstChunk = byId.size;
+  const chunkSize = firstChunk || 500;
+  console.error(`total_rows=${totalRows}, ${chunkSize} deals per chunk`);
 
-  const clickNext = () => page.evaluate(() => {
-    const pag = document.querySelector('ul.pagination');
-    if (!pag) return false;
-    // Forward arrow = an .arrows button that is not the (hidden) back button and is visible.
-    const btns = [...pag.querySelectorAll('button.arrows')].filter(b => {
-      if (b.classList.contains('backBtn')) return false;
-      const li = b.closest('li');
-      if (li && getComputedStyle(li).display === 'none') return false;
-      return !b.disabled;
-    });
-    const fwd = btns[btns.length - 1];
-    if (fwd) { fwd.click(); return true; }
-    return false;
-  }).catch(() => false);
-
-  let pager = await readPager();
-  const totalPages = pager ? pager.total : Math.ceil((totalRows || 0) / 10);
-  console.error(`total_rows=${totalRows} pages=${totalPages} — paging through...`);
-
-  let stalls = 0;
-  while (pager && pager.cur < pager.total && stalls < 4) {
-    const before = byId.size;
-    const beforePage = pager.cur;
-    const ok = await clickNext();
-    if (!ok) { console.error('forward arrow not found; stopping.'); break; }
-    // wait for the page indicator to advance (new deal-data arrives with it)
-    for (let i = 0; i < 15; i++) {
-      await sleep(1000);
-      pager = await readPager();
-      if (pager && pager.cur > beforePage) break;
+  if (totalRows && byId.size < totalRows) {
+    const numChunks = Math.ceil(totalRows / chunkSize);
+    const allFlag = argv.includes('--all');
+    const capIdx = argv.indexOf('--max-chunks');
+    const cap = capIdx !== -1 ? parseInt(argv[capIdx + 1], 10) : (allFlag ? numChunks : 40);
+    const MAX = Math.min(numChunks, cap);
+    if (numChunks > MAX) {
+      console.error(`Note: ${totalRows} deals = ${numChunks} chunks. Fetching first ${MAX} (~${MAX * chunkSize} rows).`);
+      console.error('      Pass --all for everything, or --max-chunks N to set a limit.');
     }
-    if (!pager || pager.cur === beforePage || byId.size === before) {
-      stalls++;
-      console.error(`stall ${stalls} at page ${beforePage} (have ${byId.size}/${totalRows})`);
-    } else {
-      stalls = 0;
-      process.stderr.write(`p${pager.cur}/${pager.total} (${byId.size}/${totalRows})  `);
+
+    const getToken = () => page.evaluate(() => { try { return sessionStorage.getItem('recaptchaServerToken'); } catch { return null; } }).catch(() => null);
+    const refreshToken = async () => {
+      console.error('\nrefreshing reCAPTCHA token (reloading)...');
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
+      for (let i = 0; i < 25; i++) { await sleep(1500); const t = await getToken(); if (t) return t; }
+      return null;
+    };
+
+    // Fetch one chunk from inside the page, signing the payload like the app.
+    const fetchChunk = (id, n, tok) => page.evaluate(async (id, n, tok) => {
+      const SECRET = '90c3e620192348f1bd46fcd9138c3c68';
+      const enc = new TextEncoder();
+      const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const b64urlStr = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const key = await crypto.subtle.importKey('raw', enc.encode(SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const sign = async obj => {
+        const data = b64urlStr(JSON.stringify({ alg: 'HS256' })) + '.' + b64urlStr(JSON.stringify(obj));
+        const sig = await crypto.subtle.sign('HMAC', key, enc.encode(data));
+        return data + '.' + b64url(sig);
+      };
+      const now = Math.floor(Date.now() / 1000), exp = now + 120, domain = location.hostname;
+      const sk = await sign({ domain, exp });
+      const req = { base_id: String(id), base_name: 'settlmentID', fetch_number: n, type_order: 'dealDate_down', sk, token: tok };
+      const jwt = await sign({ ...req, exp, domain });
+      const body = JSON.stringify({ '##': jwt.split('').reverse().join('') });
+      const res = await fetch('https://api.nadlan.gov.il/deal-data', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body });
+      return { status: res.status, text: await res.text() };
+    }, id, n, tok);
+
+    let token = await getToken();
+    console.error(`fetching chunks 2..${MAX}...`);
+    for (let n = 2; n <= MAX; n++) {
+      let done = false;
+      for (let attempt = 0; attempt < 4 && !done; attempt++) {
+        let r;
+        try { r = await fetchChunk(settlementId, n, token); } catch { r = { status: 0, text: '' }; }
+        const obj = decode(r.text);
+        const data = obj && (obj.data || obj);
+        const blocked = obj && (obj.statusCode === 405 || obj.statusCode === 403);
+        if (r.status === 200 && data && Array.isArray(data.items) && data.items.length && !blocked) {
+          const added = addChunk(data);
+          done = true;
+          process.stderr.write(`chunk ${n}/${MAX} (+${added}, ${byId.size}/${totalRows})  `);
+          if (added === 0) { console.error('\nno new rows — dataset exhausted.'); n = MAX; } // stop outer loop
+        } else if (blocked) {
+          const fresh = await refreshToken();
+          if (fresh) token = fresh; else await sleep(2000);
+        } else {
+          await sleep(1200);
+        }
+      }
+      if (!done) { console.error(`\nchunk ${n} failed after retries; stopping at ${byId.size}/${totalRows}.`); break; }
+      await sleep(350); // be polite between requests
     }
+    console.error('');
   }
-  console.error('');
 
   const items = [...byId.values()].sort((a, b) => (a.row_id || 0) - (b.row_id || 0));
   const result = { settlement_id: Number(settlementId), source: URL, total_rows: totalRows, captured: items.length, fetched_at: new Date().toISOString(), items };

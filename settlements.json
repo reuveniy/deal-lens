@@ -1,0 +1,9172 @@
+[
+  {
+    "code": 3777,
+    "name": "סנסנה",
+    "name_en": "",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 3400,
+    "name": "חברון",
+    "name_en": "",
+    "district": "חברון",
+    "regional_council": ""
+  },
+  {
+    "code": 1347,
+    "name": "קצר א-סר",
+    "name_en": "",
+    "district": "באר שבע",
+    "regional_council": "נווה מדבר"
+  },
+  {
+    "code": 1331,
+    "name": "כמאנה",
+    "name_en": "",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 963,
+    "name": "אעצם (שבט)",
+    "name_en": "A'SAM",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1220,
+    "name": "אבירים",
+    "name_en": "ABBIRIM",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 958,
+    "name": "אבו עבדון (שבט)",
+    "name_en": "ABU ABDUN",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1042,
+    "name": "אבו עמאר (שבט)",
+    "name_en": "ABU AMMAR",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 932,
+    "name": "אבו עמרה (שבט)",
+    "name_en": "ABU AMRE",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 472,
+    "name": "אבו גוש",
+    "name_en": "ABU GHOSH",
+    "district": "ירושלים",
+    "regional_council": ""
+  },
+  {
+    "code": 967,
+    "name": "אבו ג'ווייעד (שבט)",
+    "name_en": "ABU JUWEI'ID",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 968,
+    "name": "אבו קורינאת (שבט)",
+    "name_en": "ABU QUREINAT",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1342,
+    "name": "אבו קרינאת (יישוב)",
+    "name_en": "ABU QUREINAT",
+    "district": "באר שבע",
+    "regional_council": "נווה מדבר"
+  },
+  {
+    "code": 966,
+    "name": "אבו רובייעה (שבט)",
+    "name_en": "ABU RUBEI'A",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 961,
+    "name": "אבו רוקייק (שבט)",
+    "name_en": "ABU RUQAYYEQ",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 473,
+    "name": "אבו סנאן",
+    "name_en": "ABU SINAN",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 935,
+    "name": "אבו סריחאן (שבט)",
+    "name_en": "ABU SUREIHAN",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1375,
+    "name": "אבו תלול",
+    "name_en": "ABU TULUL",
+    "district": "באר שבע",
+    "regional_council": "נווה מדבר"
+  },
+  {
+    "code": 1068,
+    "name": "אדמית",
+    "name_en": "ADAMIT",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 2035,
+    "name": "עדנים",
+    "name_en": "ADANIM",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1123,
+    "name": "אדרת",
+    "name_en": "ADDERET",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 113,
+    "name": "אדירים",
+    "name_en": "ADDIRIM",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 3874,
+    "name": "עדי עד",
+    "name_en": "ADE AD",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1199,
+    "name": "עדי",
+    "name_en": "ADI",
+    "district": "עכו",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 3759,
+    "name": "אדורה",
+    "name_en": "ADORA",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 3987,
+    "name": "אדוריים",
+    "name_en": "ADORAYIM",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 959,
+    "name": "אפיניש (שבט)",
+    "name_en": "AFEINISH",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 313,
+    "name": "אפק",
+    "name_en": "AFEQ",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 4301,
+    "name": "אפיק",
+    "name_en": "AFIQ",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 176,
+    "name": "אפיקים",
+    "name_en": "AFIQIM",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 7700,
+    "name": "עפולה",
+    "name_en": "AFULA",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 794,
+    "name": "עגור",
+    "name_en": "AGUR",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1157,
+    "name": "אחווה",
+    "name_en": "AHAWA",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 797,
+    "name": "אחיעזר",
+    "name_en": "AHI'EZER",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 785,
+    "name": "אחיהוד",
+    "name_en": "AHIHUD",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 804,
+    "name": "אחיסמך",
+    "name_en": "AHISAMAKH",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 850,
+    "name": "אחיטוב",
+    "name_en": "AHITUV",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 3875,
+    "name": "אחיה",
+    "name_en": "AHIYA",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 821,
+    "name": "אחוזם",
+    "name_en": "AHUZZAM",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 1330,
+    "name": "אחוזת ברק",
+    "name_en": "AHUZZAT BARAQ",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 7600,
+    "name": "עכו",
+    "name_en": "AKKO",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 1359,
+    "name": "אל סייד",
+    "name_en": "AL SAYYID",
+    "district": "באר שבע",
+    "regional_council": "אל קסום"
+  },
+  {
+    "code": 1316,
+    "name": "אל-עריאן",
+    "name_en": "AL-ARYAN",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 1339,
+    "name": "אל-עזי",
+    "name_en": "AL-AZY",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 3727,
+    "name": "עלי זהב",
+    "name_en": "ALE ZAHAV",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 3750,
+    "name": "אלפי מנשה",
+    "name_en": "ALFE MENASHE",
+    "district": "טול כרם",
+    "regional_council": ""
+  },
+  {
+    "code": 3898,
+    "name": "אלון",
+    "name_en": "ALLON",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1182,
+    "name": "אלון הגליל",
+    "name_en": "ALLON HAGALIL",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 3604,
+    "name": "אלון שבות",
+    "name_en": "ALLON SHEVUT",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 429,
+    "name": "אלוני אבא",
+    "name_en": "ALLONE ABBA",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 4017,
+    "name": "אלוני הבשן",
+    "name_en": "ALLONE HABASHAN",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 868,
+    "name": "אלוני יצחק",
+    "name_en": "ALLONE YIZHAQ",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 285,
+    "name": "אלונים",
+    "name_en": "ALLONIM",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 688,
+    "name": "עלמה",
+    "name_en": "ALMA",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 1125,
+    "name": "אלמגור",
+    "name_en": "ALMAGOR",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 3556,
+    "name": "אלמוג",
+    "name_en": "ALMOG",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מגילות ים המלח"
+  },
+  {
+    "code": 3715,
+    "name": "עלמון",
+    "name_en": "ALMON",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1146,
+    "name": "עלומים",
+    "name_en": "ALUMIM",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 1145,
+    "name": "אלומה",
+    "name_en": "ALUMMA",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 330,
+    "name": "אלומות",
+    "name_en": "ALUMMOT",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 23,
+    "name": "אמציה",
+    "name_en": "AMAZYA",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 319,
+    "name": "עמיר",
+    "name_en": "AMIR",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 1064,
+    "name": "אמירים",
+    "name_en": "AMIRIM",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 385,
+    "name": "עמיעד",
+    "name_en": "AMMI'AD",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 318,
+    "name": "עמיעוז",
+    "name_en": "AMMI'OZ",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 3824,
+    "name": "עמיחי",
+    "name_en": "AMMIHAY",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 779,
+    "name": "עמינדב",
+    "name_en": "AMMINADAV",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 773,
+    "name": "עמיקם",
+    "name_en": "AMMIQAM",
+    "district": "חדרה",
+    "regional_council": "אלונה"
+  },
+  {
+    "code": 1253,
+    "name": "אמנון",
+    "name_en": "AMNUN",
+    "district": "כנרת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 708,
+    "name": "עמקה",
+    "name_en": "AMQA",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1212,
+    "name": "עמוקה",
+    "name_en": "AMUQQA",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 4012,
+    "name": "אניעם",
+    "name_en": "ANI'AM",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 637,
+    "name": "ערערה",
+    "name_en": "AR'ARA",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 1192,
+    "name": "ערערה-בנגב",
+    "name_en": "AR'ARA-BANEGEV",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 2560,
+    "name": "ערד",
+    "name_en": "ARAD",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1246,
+    "name": "עראמשה",
+    "name_en": "ARAMSHA",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 701,
+    "name": "ארבל",
+    "name_en": "ARBEL",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 3598,
+    "name": "ארגמן",
+    "name_en": "ARGAMAN",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 3570,
+    "name": "אריאל",
+    "name_en": "ARI'EL",
+    "district": "טול כרם",
+    "regional_council": ""
+  },
+  {
+    "code": 1335,
+    "name": "ערב אל נעים",
+    "name_en": "ARRAB AL NAIM",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 531,
+    "name": "עראבה",
+    "name_en": "ARRABE",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 1324,
+    "name": "ארסוף",
+    "name_en": "ARSUF",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 593,
+    "name": "ערוגות",
+    "name_en": "ARUGOT",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 3861,
+    "name": "עשהאל",
+    "name_en": "ASA'EL",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 960,
+    "name": "אסד (שבט)",
+    "name_en": "ASAD",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 3754,
+    "name": "אספר",
+    "name_en": "ASEFAR",
+    "district": "חברון",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 591,
+    "name": "עשרת",
+    "name_en": "ASERET",
+    "district": "רחובות",
+    "regional_council": "גדרות"
+  },
+  {
+    "code": 1152,
+    "name": "אשלים",
+    "name_en": "ASHALIM",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 70,
+    "name": "אשדוד",
+    "name_en": "ASHDOD",
+    "district": "אשקלון",
+    "regional_council": ""
+  },
+  {
+    "code": 199,
+    "name": "אשדות יעקב (איחוד)",
+    "name_en": "ASHDOT YA'AQOV(IHUD)",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 188,
+    "name": "אשדות יעקב (מאוחד)",
+    "name_en": "ASHDOT YA'AQOV(ME'UH",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 1256,
+    "name": "אשרת",
+    "name_en": "ASHERAT",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 7100,
+    "name": "אשקלון",
+    "name_en": "ASHQELON",
+    "district": "אשקלון",
+    "regional_council": ""
+  },
+  {
+    "code": 3906,
+    "name": "אסיף",
+    "name_en": "ASIF",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 969,
+    "name": "עטאוונה (שבט)",
+    "name_en": "ATAWNE",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 3658,
+    "name": "עטרת",
+    "name_en": "ATERET",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 53,
+    "name": "עתלית",
+    "name_en": "ATLIT",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 965,
+    "name": "אטרש (שבט)",
+    "name_en": "ATRASH",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 917,
+    "name": "עצמון שגב",
+    "name_en": "ATSMON-SEGEV",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 892,
+    "name": "עבדון",
+    "name_en": "AVDON",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 679,
+    "name": "אביאל",
+    "name_en": "AVI'EL",
+    "district": "חדרה",
+    "regional_council": "אלונה"
+  },
+  {
+    "code": 1070,
+    "name": "אביעזר",
+    "name_en": "AVI'EZER",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3869,
+    "name": "אביגיל",
+    "name_en": "AVIGAYIL",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 819,
+    "name": "אביגדור",
+    "name_en": "AVIGEDOR",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 175,
+    "name": "אביחיל",
+    "name_en": "AVIHAYIL",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 2052,
+    "name": "אביטל",
+    "name_en": "AVITAL",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 1115,
+    "name": "אביבים",
+    "name_en": "AVIVIM",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 3905,
+    "name": "אביה",
+    "name_en": "AVIYA",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 4011,
+    "name": "אבני איתן",
+    "name_en": "AVNE ETAN",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 3793,
+    "name": "אבני חפץ",
+    "name_en": "AVNE HEFEZ",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1311,
+    "name": "אבשלום",
+    "name_en": "AVSHALOM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 1275,
+    "name": "אבטליון",
+    "name_en": "AVTALYON",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 156,
+    "name": "עיינות",
+    "name_en": "AYANOT",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 77,
+    "name": "איילת השחר",
+    "name_en": "AYYELET HASHAHAR",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 711,
+    "name": "עזריה",
+    "name_en": "AZARYA",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 565,
+    "name": "אזור",
+    "name_en": "AZOR",
+    "district": "חולון",
+    "regional_council": ""
+  },
+  {
+    "code": 837,
+    "name": "עזריאל",
+    "name_en": "AZRI'EL",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 817,
+    "name": "עזריקם",
+    "name_en": "AZRIQAM",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 2043,
+    "name": "בחן",
+    "name_en": "BAHAN",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 94,
+    "name": "בלפוריה",
+    "name_en": "BALFURIYYA",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 6000,
+    "name": "באקה אל-גרביה",
+    "name_en": "BAQA AL-GHARBIYYE",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 823,
+    "name": "בר גיורא",
+    "name_en": "BAR GIYYORA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3499,
+    "name": "בר כוכבא",
+    "name_en": "BAR KOKHVA",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 1191,
+    "name": "בר יוחאי",
+    "name_en": "BAR YOHAY",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 667,
+    "name": "ברעם",
+    "name_en": "BAR'AM",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 141,
+    "name": "ברק",
+    "name_en": "BARAQ",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 2038,
+    "name": "ברקת",
+    "name_en": "BAREQET",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 3654,
+    "name": "ברקן",
+    "name_en": "BARQAN",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 617,
+    "name": "ברקאי",
+    "name_en": "BARQAY",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 1326,
+    "name": "בסמה",
+    "name_en": "BASMA",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 944,
+    "name": "בסמת טבעון",
+    "name_en": "BASMAT TAB'UN",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 3794,
+    "name": "בת עין",
+    "name_en": "BAT AYIN",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 1323,
+    "name": "בת הדר",
+    "name_en": "BAT HADAR",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 1319,
+    "name": "בת חפר",
+    "name_en": "BAT HEFER",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1361,
+    "name": "בת חן",
+    "name_en": "BAT HEN",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 33,
+    "name": "בת שלמה",
+    "name_en": "BAT SHELOMO",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 6200,
+    "name": "בת ים",
+    "name_en": "BAT YAM",
+    "district": "חולון",
+    "regional_council": ""
+  },
+  {
+    "code": 389,
+    "name": "בצרה",
+    "name_en": "BAZRA",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 1278,
+    "name": "באר מילכה",
+    "name_en": "BE'ER MILKA",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 21,
+    "name": "באר אורה",
+    "name_en": "BE'ER ORA",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 9000,
+    "name": "באר שבע",
+    "name_en": "BE'ER SHEVA",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 155,
+    "name": "באר טוביה",
+    "name_en": "BE'ER TUVEYA",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 2530,
+    "name": "באר יעקב",
+    "name_en": "BE'ER YA'AQOV",
+    "district": "רמלה",
+    "regional_council": ""
+  },
+  {
+    "code": 399,
+    "name": "בארי",
+    "name_en": "BE'ERI",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 450,
+    "name": "בארות יצחק",
+    "name_en": "BE'EROT YIZHAQ",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 697,
+    "name": "בארותיים",
+    "name_en": "BE'EROTAYIM",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1376,
+    "name": "באר גנים",
+    "name_en": "BEER GANNIM",
+    "district": "באר שבע",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 480,
+    "name": "בית ג'ן",
+    "name_en": "BEIT JANN",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 712,
+    "name": "בן עמי",
+    "name_en": "BEN AMMI",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 2013,
+    "name": "בן שמן (מושב)",
+    "name_en": "BEN SHEMEN (MOSHAV)",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 1084,
+    "name": "בן שמן (כפר נוער)",
+    "name_en": "BEN SHEMEN(K.NO'AR)",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 760,
+    "name": "בן זכאי",
+    "name_en": "BEN ZAKKAY",
+    "district": "רחובות",
+    "regional_council": "חבל יבנה"
+  },
+  {
+    "code": 685,
+    "name": "בניה",
+    "name_en": "BENAYA",
+    "district": "רחובות",
+    "regional_council": "ברנר"
+  },
+  {
+    "code": 448,
+    "name": "בני עטרות",
+    "name_en": "BENE ATAROT",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 1066,
+    "name": "בני עיש",
+    "name_en": "BENE AYISH",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 6100,
+    "name": "בני ברק",
+    "name_en": "BENE BERAQ",
+    "district": "רמת גן",
+    "regional_council": ""
+  },
+  {
+    "code": 592,
+    "name": "בני דרום",
+    "name_en": "BENE DAROM",
+    "district": "רחובות",
+    "regional_council": "חבל יבנה"
+  },
+  {
+    "code": 386,
+    "name": "בני דרור",
+    "name_en": "BENE DEROR",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 1363,
+    "name": "בני נצרים",
+    "name_en": "BENE NEZARIM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 588,
+    "name": "בני ראם",
+    "name_en": "BENE RE'EM",
+    "district": "רחובות",
+    "regional_council": "נחל שורק"
+  },
+  {
+    "code": 4015,
+    "name": "בני יהודה",
+    "name_en": "BENE YEHUDA",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 418,
+    "name": "בני ציון",
+    "name_en": "BENE ZIYYON",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 3612,
+    "name": "בקעות",
+    "name_en": "BEQA'OT",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 864,
+    "name": "בקוע",
+    "name_en": "BEQOA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3710,
+    "name": "ברכה",
+    "name_en": "BERAKHA",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 746,
+    "name": "ברכיה",
+    "name_en": "BEREKHYA",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 428,
+    "name": "ברור חיל",
+    "name_en": "BEROR HAYIL",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 2060,
+    "name": "ברוש",
+    "name_en": "BEROSH",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 95,
+    "name": "בית אלפא",
+    "name_en": "BET ALFA",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 604,
+    "name": "בית עריף",
+    "name_en": "BET ARIF",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 3652,
+    "name": "בית אריה",
+    "name_en": "BET ARYE",
+    "district": "ראמאללה",
+    "regional_council": ""
+  },
+  {
+    "code": 1076,
+    "name": "בית ברל",
+    "name_en": "BET BERL",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 466,
+    "name": "בית דגן",
+    "name_en": "BET DAGAN",
+    "district": "רמלה",
+    "regional_council": ""
+  },
+  {
+    "code": 3574,
+    "name": "בית אל",
+    "name_en": "BET EL",
+    "district": "ראמאללה",
+    "regional_council": ""
+  },
+  {
+    "code": 562,
+    "name": "בית אלעזרי",
+    "name_en": "BET EL'AZARI",
+    "district": "רחובות",
+    "regional_council": "ברנר"
+  },
+  {
+    "code": 756,
+    "name": "בית עזרא",
+    "name_en": "BET EZRA",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 571,
+    "name": "בית גמליאל",
+    "name_en": "BET GAMLI'EL",
+    "district": "רחובות",
+    "regional_council": "חבל יבנה"
+  },
+  {
+    "code": 619,
+    "name": "בית גוברין",
+    "name_en": "BET GUVRIN",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 3645,
+    "name": "בית הערבה",
+    "name_en": "BET HAARAVA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מגילות ים המלח"
+  },
+  {
+    "code": 572,
+    "name": "בית העמק",
+    "name_en": "BET HAEMEQ",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 723,
+    "name": "בית הגדי",
+    "name_en": "BET HAGADDI",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 373,
+    "name": "בית הלוי",
+    "name_en": "BET HALEVI",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 159,
+    "name": "בית חנן",
+    "name_en": "BET HANAN",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 800,
+    "name": "בית חנניה",
+    "name_en": "BET HANANYA",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 242,
+    "name": "בית השיטה",
+    "name_en": "BET HASHITTA",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 1050,
+    "name": "בית חשמונאי",
+    "name_en": "BET HASHMONAY",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 877,
+    "name": "בית חירות",
+    "name_en": "BET HERUT",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 322,
+    "name": "בית הלל",
+    "name_en": "BET HILLEL",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 2033,
+    "name": "בית חלקיה",
+    "name_en": "BET HILQIYYA",
+    "district": "רחובות",
+    "regional_council": "נחל שורק"
+  },
+  {
+    "code": 3864,
+    "name": "בית חוגלה",
+    "name_en": "BET HOGLA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מגילות ים המלח"
+  },
+  {
+    "code": 3575,
+    "name": "בית חורון",
+    "name_en": "BET HORON",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 430,
+    "name": "בית לחם הגלילית",
+    "name_en": "BET LEHEM HAGELILIT",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 751,
+    "name": "בית מאיר",
+    "name_en": "BET ME'IR",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 784,
+    "name": "בית נחמיה",
+    "name_en": "BET NEHEMYA",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 672,
+    "name": "בית נקופה",
+    "name_en": "BET NEQOFA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 16,
+    "name": "בית ניר",
+    "name_en": "BET NIR",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 317,
+    "name": "בית אורן",
+    "name_en": "BET OREN",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 202,
+    "name": "בית עובד",
+    "name_en": "BET OVED",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 598,
+    "name": "בית קמה",
+    "name_en": "BET QAMA",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 365,
+    "name": "בית קשת",
+    "name_en": "BET QESHET",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 848,
+    "name": "בית רבן",
+    "name_en": "BET RABBAN",
+    "district": "רחובות",
+    "regional_council": "חבל יבנה"
+  },
+  {
+    "code": 1162,
+    "name": "בית רימון",
+    "name_en": "BET RIMMON",
+    "district": "עפולה",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 9200,
+    "name": "בית שאן",
+    "name_en": "BET SHE'AN",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 248,
+    "name": "בית שערים",
+    "name_en": "BET SHE'ARIM",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 2610,
+    "name": "בית שמש",
+    "name_en": "BET SHEMESH",
+    "district": "ירושלים",
+    "regional_council": ""
+  },
+  {
+    "code": 747,
+    "name": "בית שקמה",
+    "name_en": "BET SHIQMA",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 301,
+    "name": "בית עוזיאל",
+    "name_en": "BET UZZI'EL",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 200,
+    "name": "בית ינאי",
+    "name_en": "BET YANNAY",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 3745,
+    "name": "בית יתיר",
+    "name_en": "BET YATTIR",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 288,
+    "name": "בית יהושע",
+    "name_en": "BET YEHOSHUA",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 326,
+    "name": "בית יצחק-שער חפר",
+    "name_en": "BET YIZHAQ-SH. HEFER",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 265,
+    "name": "בית יוסף",
+    "name_en": "BET YOSEF",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 710,
+    "name": "בית זית",
+    "name_en": "BET ZAYIT",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 353,
+    "name": "בית זיד",
+    "name_en": "BET ZEID",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 143,
+    "name": "בית זרע",
+    "name_en": "BET ZERA",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 212,
+    "name": "בית צבי",
+    "name_en": "BET ZEVI",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 3780,
+    "name": "ביתר עילית",
+    "name_en": "BETAR ILLIT",
+    "district": "בית לחם",
+    "regional_council": ""
+  },
+  {
+    "code": 589,
+    "name": "בצת",
+    "name_en": "BEZET",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 483,
+    "name": "בענה",
+    "name_en": "BI NE",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 9800,
+    "name": "בנימינה-גבעת עדה",
+    "name_en": "BINYAMINA",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 998,
+    "name": "ביר אל-מכסור",
+    "name_en": "BIR EL-MAKSUR",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 1348,
+    "name": "ביר הדאג'",
+    "name_en": "BIR HADAGE",
+    "district": "באר שבע",
+    "regional_council": "נווה מדבר"
+  },
+  {
+    "code": 368,
+    "name": "ביריה",
+    "name_en": "BIRIYYA",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 252,
+    "name": "ביתן אהרן",
+    "name_en": "BITAN AHARON",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 762,
+    "name": "בטחה",
+    "name_en": "BITHA",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 3897,
+    "name": "בתרון",
+    "name_en": "BITRON",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 234,
+    "name": "ביצרון",
+    "name_en": "BIZZARON",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 1368,
+    "name": "בני דקלים",
+    "name_en": "BNE DKALIM",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 3757,
+    "name": "ברוש הבקעה",
+    "name_en": "BROSH HABIK'A",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 3744,
+    "name": "ברוכין",
+    "name_en": "BRUKHIN",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 482,
+    "name": "בועיינה-נוג'ידאת",
+    "name_en": "BU'EINE-NUJEIDAT",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 4001,
+    "name": "בוקעאתא",
+    "name_en": "BUQ'ATA",
+    "district": "גולן",
+    "regional_council": ""
+  },
+  {
+    "code": 698,
+    "name": "בורגתה",
+    "name_en": "BURGETA",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 559,
+    "name": "בוסתן הגליל",
+    "name_en": "BUSTAN HAGALIL",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 489,
+    "name": "דבוריה",
+    "name_en": "DABBURYE",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 302,
+    "name": "דפנה",
+    "name_en": "DAFNA",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 475,
+    "name": "דחי",
+    "name_en": "DAHI",
+    "district": "עפולה",
+    "regional_council": "בוסתאן אל-מרג'"
+  },
+  {
+    "code": 494,
+    "name": "דאלית אל-כרמל",
+    "name_en": "DALIYAT AL-KARMEL",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 300,
+    "name": "דליה",
+    "name_en": "DALIYYA",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 431,
+    "name": "דלתון",
+    "name_en": "DALTON",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 303,
+    "name": "דן",
+    "name_en": "DAN",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 407,
+    "name": "דברת",
+    "name_en": "DAVERAT",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 62,
+    "name": "דגניה א'",
+    "name_en": "DEGANYA ALEF",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 79,
+    "name": "דגניה ב'",
+    "name_en": "DEGANYA BET",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 490,
+    "name": "דייר אל-אסד",
+    "name_en": "DEIR AL-ASAD",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 492,
+    "name": "דייר חנא",
+    "name_en": "DEIR HANNA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 493,
+    "name": "דייר ראפאת",
+    "name_en": "DEIR RAFAT",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1317,
+    "name": "דמיידה",
+    "name_en": "DEMEIDE",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1241,
+    "name": "דקל",
+    "name_en": "DEQEL",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 1349,
+    "name": "דריג'את",
+    "name_en": "DERIG'AT",
+    "district": "באר שבע",
+    "regional_council": "אל קסום"
+  },
+  {
+    "code": 146,
+    "name": "דבורה",
+    "name_en": "DEVORA",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 2200,
+    "name": "דימונה",
+    "name_en": "DIMONA",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 2063,
+    "name": "דישון",
+    "name_en": "DISHON",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 3747,
+    "name": "דולב",
+    "name_en": "DOLEV",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 738,
+    "name": "דור",
+    "name_en": "DOR",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 336,
+    "name": "דורות",
+    "name_en": "DOROT",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 1067,
+    "name": "דובב",
+    "name_en": "DOVEV",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 849,
+    "name": "דביר",
+    "name_en": "DVIR",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 3650,
+    "name": "אפרת",
+    "name_en": "EFRAT",
+    "district": "בית לחם",
+    "regional_council": ""
+  },
+  {
+    "code": 530,
+    "name": "עיילבון",
+    "name_en": "EILABUN",
+    "district": "כנרת",
+    "regional_council": ""
+  },
+  {
+    "code": 546,
+    "name": "עין אל-אסד",
+    "name_en": "EIN AL-ASAD",
+    "district": "עכו",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 1320,
+    "name": "עין חוד",
+    "name_en": "EIN HOD",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 532,
+    "name": "עין מאהל",
+    "name_en": "EIN MAHEL",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 521,
+    "name": "עין נקובא",
+    "name_en": "EIN NAQQUBA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 4502,
+    "name": "עין קנייא",
+    "name_en": "EIN QINIYYE",
+    "district": "גולן",
+    "regional_council": ""
+  },
+  {
+    "code": 514,
+    "name": "עין ראפה",
+    "name_en": "EIN RAFA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1309,
+    "name": "אלעד",
+    "name_en": "EL'AD",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 3618,
+    "name": "אלעזר",
+    "name_en": "EL'AZAR",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 4003,
+    "name": "אל-רום",
+    "name_en": "EL-ROM",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 2600,
+    "name": "אילת",
+    "name_en": "ELAT",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 3765,
+    "name": "עלי",
+    "name_en": "ELI",
+    "district": "שכם",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 4002,
+    "name": "אלי-עד",
+    "name_en": "ELI-AD",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 1365,
+    "name": "אליאב",
+    "name_en": "ELIAV",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 1248,
+    "name": "אליפז",
+    "name_en": "ELIFAZ",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 730,
+    "name": "אליפלט",
+    "name_en": "ELIFELET",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 841,
+    "name": "אלישמע",
+    "name_en": "ELISHAMA",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 294,
+    "name": "אילון",
+    "name_en": "ELON",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 3579,
+    "name": "אלון מורה",
+    "name_en": "ELON MORE",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1126,
+    "name": "אילות",
+    "name_en": "ELOT",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 3560,
+    "name": "אלקנה",
+    "name_en": "ELQANA",
+    "district": "טול כרם",
+    "regional_council": ""
+  },
+  {
+    "code": 603,
+    "name": "אלקוש",
+    "name_en": "ELQOSH",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 41,
+    "name": "אליכין",
+    "name_en": "ELYAKHIN",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 682,
+    "name": "אליקים",
+    "name_en": "ELYAQIM",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 204,
+    "name": "אלישיב",
+    "name_en": "ELYASHIV",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 772,
+    "name": "אמונים",
+    "name_en": "EMUNIM",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 687,
+    "name": "עין איילה",
+    "name_en": "EN AYYALA",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 436,
+    "name": "עין דור",
+    "name_en": "EN DOR",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 2042,
+    "name": "עין גדי",
+    "name_en": "EN GEDI",
+    "district": "באר שבע",
+    "regional_council": "תמר"
+  },
+  {
+    "code": 273,
+    "name": "עין גב",
+    "name_en": "EN GEV",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 1240,
+    "name": "עין הבשור",
+    "name_en": "EN HABESOR",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 367,
+    "name": "עין העמק",
+    "name_en": "EN HAEMEQ",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 167,
+    "name": "עין החורש",
+    "name_en": "EN HAHORESH",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 289,
+    "name": "עין המפרץ",
+    "name_en": "EN HAMIFRAZ",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 383,
+    "name": "עין הנציב",
+    "name_en": "EN HANAZIV",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 89,
+    "name": "עין חרוד (איחוד)",
+    "name_en": "EN HAROD (IHUD)",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 82,
+    "name": "עין חרוד (מאוחד)",
+    "name_en": "EN HAROD(ME'UHAD)",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 676,
+    "name": "עין השלושה",
+    "name_en": "EN HASHELOSHA",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 270,
+    "name": "עין השופט",
+    "name_en": "EN HASHOFET",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 1053,
+    "name": "עין חצבה",
+    "name_en": "EN HAZEVA",
+    "district": "באר שבע",
+    "regional_council": "תמר"
+  },
+  {
+    "code": 74,
+    "name": "עין הוד",
+    "name_en": "EN HOD",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 223,
+    "name": "עין עירון",
+    "name_en": "EN IRON",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 1056,
+    "name": "עין כרם-ביס חקלאי",
+    "name_en": "EN KAREM-B.S.HAQLA'I",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 426,
+    "name": "עין כרמל",
+    "name_en": "EN KARMEL",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 880,
+    "name": "עין שריד",
+    "name_en": "EN SARID",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 139,
+    "name": "עין שמר",
+    "name_en": "EN SHEMER",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 1251,
+    "name": "עין תמר",
+    "name_en": "EN TAMAR",
+    "district": "באר שבע",
+    "regional_council": "תמר"
+  },
+  {
+    "code": 157,
+    "name": "עין ורד",
+    "name_en": "EN WERED",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 813,
+    "name": "עין יעקב",
+    "name_en": "EN YA'AQOV",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 806,
+    "name": "עין יהב",
+    "name_en": "EN YAHAV",
+    "district": "באר שבע",
+    "regional_council": "הערבה התיכונה"
+  },
+  {
+    "code": 3904,
+    "name": "עין ייטב",
+    "name_en": "EN YITAV",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 4503,
+    "name": "עין זיוון",
+    "name_en": "EN ZIWAN",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 622,
+    "name": "עין צורים",
+    "name_en": "EN ZURIM",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 871,
+    "name": "עינת",
+    "name_en": "ENAT",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 3712,
+    "name": "ענב",
+    "name_en": "ENAV",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 714,
+    "name": "ארז",
+    "name_en": "EREZ",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 71,
+    "name": "אשבול",
+    "name_en": "ESHBOL",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 2021,
+    "name": "אשל הנשיא",
+    "name_en": "ESHEL HANASI",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 1188,
+    "name": "אשחר",
+    "name_en": "ESHHAR",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 3722,
+    "name": "אשכולות",
+    "name_en": "ESHKOLOT",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 740,
+    "name": "אשתאול",
+    "name_en": "ESHTA'OL",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 37,
+    "name": "איתן",
+    "name_en": "ETAN",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 886,
+    "name": "איתנים",
+    "name_en": "ETANIM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1298,
+    "name": "אתגר",
+    "name_en": "ETGAR",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 3880,
+    "name": "עיבל",
+    "name_en": "EVAL",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1081,
+    "name": "אבן מנחם",
+    "name_en": "EVEN MENAHEM",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 783,
+    "name": "אבן ספיר",
+    "name_en": "EVEN SAPPIR",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 400,
+    "name": "אבן שמואל",
+    "name_en": "EVEN SHEMU'EL",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 182,
+    "name": "אבן יהודה",
+    "name_en": "EVEN YEHUDA",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 369,
+    "name": "גלעד (אבן יצחק)",
+    "name_en": "EVEN YIZHAQ(GAL'ED)",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 376,
+    "name": "עברון",
+    "name_en": "EVRON",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 716,
+    "name": "אייל",
+    "name_en": "EYAL",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1149,
+    "name": "עזר",
+    "name_en": "EZER",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 328,
+    "name": "עזוז",
+    "name_en": "EZUZ",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 535,
+    "name": "פסוטה",
+    "name_en": "FASSUTA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 537,
+    "name": "פוריידיס",
+    "name_en": "FUREIDIS",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 842,
+    "name": "געש",
+    "name_en": "GA'ASH",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 463,
+    "name": "געתון",
+    "name_en": "GA'TON",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 145,
+    "name": "גדיש",
+    "name_en": "GADISH",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 35,
+    "name": "גדות",
+    "name_en": "GADOT",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 393,
+    "name": "גלאון",
+    "name_en": "GAL'ON",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 1072,
+    "name": "גן הדרום",
+    "name_en": "GAN HADAROM",
+    "district": "רחובות",
+    "regional_council": "גדרות"
+  },
+  {
+    "code": 225,
+    "name": "גן השומרון",
+    "name_en": "GAN HASHOMERON",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 239,
+    "name": "גן חיים",
+    "name_en": "GAN HAYYIM",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1274,
+    "name": "גן נר",
+    "name_en": "GAN NER",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 144,
+    "name": "גן שלמה",
+    "name_en": "GAN SHELOMO",
+    "district": "רחובות",
+    "regional_council": "ברנר"
+  },
+  {
+    "code": 72,
+    "name": "גן שמואל",
+    "name_en": "GAN SHEMU'EL",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 311,
+    "name": "גן שורק",
+    "name_en": "GAN SOREQ",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 166,
+    "name": "גן יבנה",
+    "name_en": "GAN YAVNE",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 734,
+    "name": "גן יאשיה",
+    "name_en": "GAN YOSHIYYA",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 218,
+    "name": "גני עם",
+    "name_en": "GANNE AM",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1103,
+    "name": "גני הדר",
+    "name_en": "GANNE HADAR",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 3823,
+    "name": "גני מודיעין",
+    "name_en": "GANNE MODIIN",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1371,
+    "name": "גני טל",
+    "name_en": "GANNE TAL",
+    "district": "רחובות",
+    "regional_council": "נחל שורק"
+  },
+  {
+    "code": 229,
+    "name": "גני תקווה",
+    "name_en": "GANNE TIQWA",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 862,
+    "name": "גני יוחנן",
+    "name_en": "GANNE YOHANAN",
+    "district": "רחובות",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 3758,
+    "name": "גנים",
+    "name_en": "GANNIM",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 836,
+    "name": "גנות",
+    "name_en": "GANNOT",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 549,
+    "name": "גנות הדר",
+    "name_en": "GANNOT HADAR",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 128,
+    "name": "גת רימון",
+    "name_en": "GAT RIMMON",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 340,
+    "name": "גת (קיבוץ)",
+    "name_en": "GAT(QIBBUZ)",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 457,
+    "name": "גזית",
+    "name_en": "GAZIT",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 706,
+    "name": "גיאה",
+    "name_en": "GE'A",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 853,
+    "name": "גאליה",
+    "name_en": "GE'ALYA",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 872,
+    "name": "גאולי תימן",
+    "name_en": "GE'ULE TEMAN",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 379,
+    "name": "גאולים",
+    "name_en": "GE'ULIM",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 2550,
+    "name": "גדרה",
+    "name_en": "GEDERA",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 39,
+    "name": "גפן",
+    "name_en": "GEFEN",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 346,
+    "name": "גליל ים",
+    "name_en": "GELIL YAM",
+    "district": "תל אביב",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 1129,
+    "name": "גרופית",
+    "name_en": "GEROFIT",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 305,
+    "name": "גשר",
+    "name_en": "GESHER",
+    "district": "כנרת",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 574,
+    "name": "גשר הזיו",
+    "name_en": "GESHER HAZIW",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 4022,
+    "name": "גשור",
+    "name_en": "GESHUR",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 86,
+    "name": "גבע",
+    "name_en": "GEVA",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 683,
+    "name": "גבע כרמל",
+    "name_en": "GEVA KARMEL",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 3763,
+    "name": "גבע בנימין",
+    "name_en": "GEVA BINYAMIN",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1344,
+    "name": "גבעות בר",
+    "name_en": "GEVA'OT BAR",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 342,
+    "name": "גברעם",
+    "name_en": "GEVAR'AM",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 133,
+    "name": "גבת",
+    "name_en": "GEVAT",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 424,
+    "name": "גבים",
+    "name_en": "GEVIM",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 352,
+    "name": "גבולות",
+    "name_en": "GEVULOT",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 370,
+    "name": "גזר",
+    "name_en": "GEZER",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 4501,
+    "name": "ע'ג'ר",
+    "name_en": "GHAJAR",
+    "district": "גולן",
+    "regional_council": ""
+  },
+  {
+    "code": 196,
+    "name": "גיבתון",
+    "name_en": "GIBBETON",
+    "district": "רחובות",
+    "regional_council": "ברנר"
+  },
+  {
+    "code": 442,
+    "name": "גדעונה",
+    "name_en": "GID'ONA",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 736,
+    "name": "גילת",
+    "name_en": "GILAT",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 3606,
+    "name": "גלגל",
+    "name_en": "GILGAL",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 1204,
+    "name": "גילון",
+    "name_en": "GILON",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 745,
+    "name": "גמזו",
+    "name_en": "GIMZO",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 863,
+    "name": "גינתון",
+    "name_en": "GINNATON",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 92,
+    "name": "גיניגר",
+    "name_en": "GINNEGAR",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 262,
+    "name": "גינוסר",
+    "name_en": "GINNOSAR",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 1206,
+    "name": "גיתה",
+    "name_en": "GITTA",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 3613,
+    "name": "גיתית",
+    "name_en": "GITTIT",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 1293,
+    "name": "גבעת אבני",
+    "name_en": "GIV'AT AVNI",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 147,
+    "name": "גבעת ברנר",
+    "name_en": "GIV'AT BRENNER",
+    "district": "רחובות",
+    "regional_council": "ברנר"
+  },
+  {
+    "code": 1288,
+    "name": "גבעת אלה",
+    "name_en": "GIV'AT ELA",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 870,
+    "name": "גבעת השלושה",
+    "name_en": "GIV'AT HASHELOSHA",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 2018,
+    "name": "גבעת חיים (איחוד)",
+    "name_en": "GIV'AT HAYYIM (IHUD)",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 173,
+    "name": "גבעת חיים (מאוחד)",
+    "name_en": "GIV'AT HAYYIM(ME'UHA",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 207,
+    "name": "גבעת חן",
+    "name_en": "GIV'AT HEN",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 802,
+    "name": "גבעת כח",
+    "name_en": "GIV'AT KOAH",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 360,
+    "name": "גבעת נילי",
+    "name_en": "GIV'AT NILI",
+    "district": "חדרה",
+    "regional_council": "אלונה"
+  },
+  {
+    "code": 703,
+    "name": "גבעת עוז",
+    "name_en": "GIV'AT OZ",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 1077,
+    "name": "גבעת שפירא",
+    "name_en": "GIV'AT SHAPPIRA",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 566,
+    "name": "גבעת שמש",
+    "name_en": "GIV'AT SHEMESH",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 681,
+    "name": "גבעת שמואל",
+    "name_en": "GIV'AT SHEMU'EL",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 787,
+    "name": "גבעת יערים",
+    "name_en": "GIV'AT YE'ARIM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 919,
+    "name": "גבעת ישעיהו",
+    "name_en": "GIV'AT YESHA'YAHU",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 4021,
+    "name": "גבעת יואב",
+    "name_en": "GIV'AT YO'AV",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 3730,
+    "name": "גבעת זאב",
+    "name_en": "GIV'AT ZE'EV",
+    "district": "ראמאללה",
+    "regional_council": ""
+  },
+  {
+    "code": 6300,
+    "name": "גבעתיים",
+    "name_en": "GIV'ATAYIM",
+    "district": "רמת גן",
+    "regional_council": ""
+  },
+  {
+    "code": 793,
+    "name": "גבעתי",
+    "name_en": "GIV'ATI",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 2014,
+    "name": "גבעולים",
+    "name_en": "GIV'OLIM",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 3644,
+    "name": "גבעון החדשה",
+    "name_en": "GIV'ON HAHADASHA",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1362,
+    "name": "גבעות עדן",
+    "name_en": "GIV'OT EDEN",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3862,
+    "name": "גבעות הרואה",
+    "name_en": "GIV'OT HARO'E",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1043,
+    "name": "גיזו",
+    "name_en": "GIZO",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3893,
+    "name": "גודר",
+    "name_en": "GODER",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 852,
+    "name": "גונן",
+    "name_en": "GONEN",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 755,
+    "name": "גורן",
+    "name_en": "GOREN",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 1219,
+    "name": "גורנות הגליל",
+    "name_en": "GORNOT HAGALIL",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 3783,
+    "name": "גבעות",
+    "name_en": "GVA'OT",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 675,
+    "name": "הבונים",
+    "name_en": "HABONIM",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 4026,
+    "name": "חד-נס",
+    "name_en": "HAD-NES",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 191,
+    "name": "הדר עם",
+    "name_en": "HADAR AM",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 6500,
+    "name": "חדרה",
+    "name_en": "HADERA",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 618,
+    "name": "חדיד",
+    "name_en": "HADID",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 363,
+    "name": "חפץ חיים",
+    "name_en": "HAFEZ HAYYIM",
+    "district": "רחובות",
+    "regional_council": "נחל שורק"
+  },
+  {
+    "code": 3764,
+    "name": "חגי",
+    "name_en": "HAGGAI",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 717,
+    "name": "חגור",
+    "name_en": "HAGOR",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 356,
+    "name": "הגושרים",
+    "name_en": "HAGOSHERIM",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 434,
+    "name": "החותרים",
+    "name_en": "HAHOTERIM",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 4000,
+    "name": "חיפה",
+    "name_en": "HAIFA",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 1272,
+    "name": "חלוץ",
+    "name_en": "HALUZ",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 377,
+    "name": "המעפיל",
+    "name_en": "HAMA'PIL",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 343,
+    "name": "חמדיה",
+    "name_en": "HAMADYA",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 993,
+    "name": "חמאם",
+    "name_en": "HAMAM",
+    "district": "כנרת",
+    "regional_council": "אל-בטוף"
+  },
+  {
+    "code": 3609,
+    "name": "חמרה",
+    "name_en": "HAMRA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 280,
+    "name": "חניתה",
+    "name_en": "HANITA",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1257,
+    "name": "חנתון",
+    "name_en": "HANNATON",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 807,
+    "name": "חניאל",
+    "name_en": "HANNI'EL",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 423,
+    "name": "העוגן",
+    "name_en": "HAOGEN",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 702,
+    "name": "האון",
+    "name_en": "HAON",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 3769,
+    "name": "הר אדר",
+    "name_en": "HAR ADAR",
+    "district": "ראמאללה",
+    "regional_council": ""
+  },
+  {
+    "code": 1261,
+    "name": "הר עמשא",
+    "name_en": "HAR AMASA",
+    "district": "באר שבע",
+    "regional_council": "תמר"
+  },
+  {
+    "code": 3603,
+    "name": "הר גילה",
+    "name_en": "HAR GILLO",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 464,
+    "name": "הראל",
+    "name_en": "HAR'EL",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1203,
+    "name": "הררית",
+    "name_en": "HARARIT",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1209,
+    "name": "חרשים",
+    "name_en": "HARASHIM",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1249,
+    "name": "הרדוף",
+    "name_en": "HARDUF",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 3870,
+    "name": "חרשה",
+    "name_en": "HARESHA",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1247,
+    "name": "חריש",
+    "name_en": "HARISH",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 1024,
+    "name": "חרוצים",
+    "name_en": "HARUZIM",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 3770,
+    "name": "חשמונאים",
+    "name_en": "HASHMONA'IM",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 677,
+    "name": "הסוללים",
+    "name_en": "HASOLELIM",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 4005,
+    "name": "חספין",
+    "name_en": "HASPIN",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 235,
+    "name": "חבצלת השרון",
+    "name_en": "HAVAZZELET HASHARON",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1169,
+    "name": "הוואשלה (שבט)",
+    "name_en": "HAWASHLA",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 684,
+    "name": "היוגב",
+    "name_en": "HAYOGEV",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 700,
+    "name": "חצב",
+    "name_en": "HAZAV",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 397,
+    "name": "חצרים",
+    "name_en": "HAZERIM",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 13,
+    "name": "חצבה",
+    "name_en": "HAZEVA",
+    "district": "באר שבע",
+    "regional_council": "הערבה התיכונה"
+  },
+  {
+    "code": 1047,
+    "name": "חזון",
+    "name_en": "HAZON",
+    "district": "כנרת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 2034,
+    "name": "חצור הגלילית",
+    "name_en": "HAZOR HAGELILIT",
+    "district": "צפת",
+    "regional_council": ""
+  },
+  {
+    "code": 406,
+    "name": "חצור-אשדוד",
+    "name_en": "HAZOR-ASHDOD",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 307,
+    "name": "הזורעים",
+    "name_en": "HAZORE'IM",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 250,
+    "name": "הזורע",
+    "name_en": "HAZOREA",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 90,
+    "name": "חפצי-בה",
+    "name_en": "HEFZI-BAH",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 820,
+    "name": "חלץ",
+    "name_en": "HELEZ",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 801,
+    "name": "חמד",
+    "name_en": "HEMED",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 422,
+    "name": "חרב לאת",
+    "name_en": "HEREV LE'ET",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 3717,
+    "name": "חרמש",
+    "name_en": "HERMESH",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 162,
+    "name": "חירות",
+    "name_en": "HERUT",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 6400,
+    "name": "הרצליה",
+    "name_en": "HERZELIYYA",
+    "district": "תל אביב",
+    "regional_council": ""
+  },
+  {
+    "code": 1110,
+    "name": "חבר",
+    "name_en": "HEVER",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 219,
+    "name": "חיבת ציון",
+    "name_en": "HIBBAT ZIYYON",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1208,
+    "name": "הילה",
+    "name_en": "HILLA",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 3643,
+    "name": "חיננית",
+    "name_en": "HINNANIT",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 9700,
+    "name": "הוד השרון",
+    "name_en": "HOD HASHARON",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 1322,
+    "name": "הודיות",
+    "name_en": "HODAYOT",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 726,
+    "name": "הודיה",
+    "name_en": "HODIYYA",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 115,
+    "name": "חופית",
+    "name_en": "HOFIT",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 205,
+    "name": "חגלה",
+    "name_en": "HOGLA",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1239,
+    "name": "חולית",
+    "name_en": "HOLIT",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 6600,
+    "name": "חולון",
+    "name_en": "HOLON",
+    "district": "חולון",
+    "regional_council": ""
+  },
+  {
+    "code": 3642,
+    "name": "חומש",
+    "name_en": "HOMESH",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 355,
+    "name": "חורשים",
+    "name_en": "HORESHIM",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 662,
+    "name": "חוסן",
+    "name_en": "HOSEN",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 1186,
+    "name": "הושעיה",
+    "name_en": "HOSHA'AYA",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 948,
+    "name": "חוג'ייראת (ד'הרה)",
+    "name_en": "HUJEIRAT (DAHRA)",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 253,
+    "name": "חולתה",
+    "name_en": "HULATA",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 160,
+    "name": "חולדה",
+    "name_en": "HULDA",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 374,
+    "name": "חוקוק",
+    "name_en": "HUQOQ",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 1303,
+    "name": "חורה",
+    "name_en": "HURA",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 496,
+    "name": "חורפיש",
+    "name_en": "HURFEISH",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 1332,
+    "name": "חוסנייה",
+    "name_en": "HUSSNIYYA",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 956,
+    "name": "הוזייל (שבט)",
+    "name_en": "HUZAYYEL",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 529,
+    "name": "אעבלין",
+    "name_en": "I'BILLIN",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 3891,
+    "name": "איבי הנחל",
+    "name_en": "IBBE HANAHAL",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 338,
+    "name": "איבים",
+    "name_en": "IBBIM",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 652,
+    "name": "אבטין",
+    "name_en": "IBTIN",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 1175,
+    "name": "עידן",
+    "name_en": "IDDAN",
+    "district": "באר שבע",
+    "regional_council": "הערבה התיכונה"
+  },
+  {
+    "code": 478,
+    "name": "אכסאל",
+    "name_en": "IKSAL",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 49,
+    "name": "אילניה",
+    "name_en": "ILANIYYA",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 511,
+    "name": "עילוט",
+    "name_en": "ILUT",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 3660,
+    "name": "עמנואל",
+    "name_en": "IMMANU'EL",
+    "district": "טול כרם",
+    "regional_council": ""
+  },
+  {
+    "code": 1187,
+    "name": "עיר אובות",
+    "name_en": "IR OVOT",
+    "district": "באר שבע",
+    "regional_council": "הערבה התיכונה"
+  },
+  {
+    "code": 1336,
+    "name": "אירוס",
+    "name_en": "IRUS",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 534,
+    "name": "עספיא",
+    "name_en": "ISIFYA",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 3762,
+    "name": "איתמר",
+    "name_en": "ITAMAR",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 628,
+    "name": "ג'ת",
+    "name_en": "JAAT",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 627,
+    "name": "ג'לג'וליה",
+    "name_en": "JALJULYE",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 3000,
+    "name": "ירושלים",
+    "name_en": "JERUSALEM",
+    "district": "ירושלים",
+    "regional_council": ""
+  },
+  {
+    "code": 487,
+    "name": "ג'ש (גוש חלב)",
+    "name_en": "JISH(GUSH HALAV)",
+    "district": "צפת",
+    "regional_council": ""
+  },
+  {
+    "code": 541,
+    "name": "ג'סר א-זרקא",
+    "name_en": "JISR AZ-ZARQA",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 1292,
+    "name": "ג'דיידה-מכר",
+    "name_en": "JUDEIDE-MAKER",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 485,
+    "name": "ג'ולס",
+    "name_en": "JULIS",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 976,
+    "name": "ג'נאביב (שבט)",
+    "name_en": "JUNNABIB",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 978,
+    "name": "כעביה-טבאש-חג'אג'רה",
+    "name_en": "KA'ABIYYE-TABBASH-HA",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 576,
+    "name": "כברי",
+    "name_en": "KABRI",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 504,
+    "name": "כאבול",
+    "name_en": "KABUL",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 3729,
+    "name": "כדים",
+    "name_en": "KADDIM",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1338,
+    "name": "כדיתה",
+    "name_en": "KADDITA",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 371,
+    "name": "כדורי",
+    "name_en": "KADOORIE",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 633,
+    "name": "כפר ברא",
+    "name_en": "KAFAR BARA",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 508,
+    "name": "כפר כמא",
+    "name_en": "KAFAR KAMA",
+    "district": "כנרת",
+    "regional_council": ""
+  },
+  {
+    "code": 509,
+    "name": "כפר כנא",
+    "name_en": "KAFAR KANNA",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 510,
+    "name": "כפר מנדא",
+    "name_en": "KAFAR MANDA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 512,
+    "name": "כפר מצר",
+    "name_en": "KAFAR MISR",
+    "district": "נצרת",
+    "regional_council": "בוסתאן אל-מרג'"
+  },
+  {
+    "code": 654,
+    "name": "כפר קרע",
+    "name_en": "KAFAR QARA",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 634,
+    "name": "כפר קאסם",
+    "name_en": "KAFAR QASEM",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 507,
+    "name": "כפר יאסיף",
+    "name_en": "KAFAR YASIF",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 1210,
+    "name": "כחל",
+    "name_en": "KAHAL",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 1229,
+    "name": "כלנית",
+    "name_en": "KALLANIT",
+    "district": "כנרת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 1201,
+    "name": "כמון",
+    "name_en": "KAMMON",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 4028,
+    "name": "כנף",
+    "name_en": "KANAF",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 3902,
+    "name": "כנפי שחר",
+    "name_en": "KANFE SHAHAR",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 2006,
+    "name": "כנות",
+    "name_en": "KANNOT",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 505,
+    "name": "כאוכב אבו אל-היג'א",
+    "name_en": "KAOKAB ABU AL-HIJA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 1285,
+    "name": "כרכום",
+    "name_en": "KARKOM",
+    "district": "כנרת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 1374,
+    "name": "כרמי קטיף",
+    "name_en": "KARME QATIF",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 1264,
+    "name": "כרמי יוסף",
+    "name_en": "KARME YOSEF",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 3766,
+    "name": "כרמי צור",
+    "name_en": "KARME ZUR",
+    "district": "חברון",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 3656,
+    "name": "כרמל",
+    "name_en": "KARMEL",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 1139,
+    "name": "כרמיאל",
+    "name_en": "KARMI'EL",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 768,
+    "name": "כרמיה",
+    "name_en": "KARMIYYA",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 3895,
+    "name": "קדם ערבה",
+    "name_en": "KEDEM ARAVA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מגילות ים המלח"
+  },
+  {
+    "code": 3638,
+    "name": "כפר אדומים",
+    "name_en": "KEFAR ADUMMIM",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 690,
+    "name": "כפר אחים",
+    "name_en": "KEFAR AHIM",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 857,
+    "name": "כפר אביב",
+    "name_en": "KEFAR AVIV",
+    "district": "רחובות",
+    "regional_council": "גדרות"
+  },
+  {
+    "code": 875,
+    "name": "כפר עבודה",
+    "name_en": "KEFAR AVODA",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 845,
+    "name": "כפר עזה",
+    "name_en": "KEFAR AZZA",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 132,
+    "name": "כפר ברוך",
+    "name_en": "KEFAR BARUKH",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 220,
+    "name": "כפר ביאליק",
+    "name_en": "KEFAR BIALIK",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 177,
+    "name": "כפר בילו",
+    "name_en": "KEFAR BILU",
+    "district": "רחובות",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 2010,
+    "name": "כפר בן נון",
+    "name_en": "KEFAR BIN NUN",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 357,
+    "name": "כפר בלום",
+    "name_en": "KEFAR BLUM",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 707,
+    "name": "כפר דניאל",
+    "name_en": "KEFAR DANIYYEL",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 3488,
+    "name": "כפר עציון",
+    "name_en": "KEFAR EZYON",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 427,
+    "name": "כפר גלים",
+    "name_en": "KEFAR GALLIM",
+    "district": "חיפה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 106,
+    "name": "כפר גדעון",
+    "name_en": "KEFAR GID'ON",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 76,
+    "name": "כפר גלעדי",
+    "name_en": "KEFAR GIL'ADI",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 310,
+    "name": "כפר גליקסון",
+    "name_en": "KEFAR GLIKSON",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 696,
+    "name": "כפר חבד",
+    "name_en": "KEFAR HABAD",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 192,
+    "name": "כפר החורש",
+    "name_en": "KEFAR HAHORESH",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 254,
+    "name": "כפר המכבי",
+    "name_en": "KEFAR HAMAKKABI",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 582,
+    "name": "כפר הנגיד",
+    "name_en": "KEFAR HANAGID",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 1297,
+    "name": "כפר חנניה",
+    "name_en": "KEFAR HANANYA",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 443,
+    "name": "כפר הנשיא",
+    "name_en": "KEFAR HANASI",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 890,
+    "name": "כפר הנוער הדתי",
+    "name_en": "KEFAR HANO'AR HADATI",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 3796,
+    "name": "כפר האורנים",
+    "name_en": "KEFAR HAORANIM",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 888,
+    "name": "כפר הריף",
+    "name_en": "KEFAR HARIF",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 217,
+    "name": "כפר הראה",
+    "name_en": "KEFAR HARO'E",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 4004,
+    "name": "כפר חרוב",
+    "name_en": "KEFAR HARUV",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 112,
+    "name": "כפר חסידים א'",
+    "name_en": "KEFAR HASIDIM ALEF",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 889,
+    "name": "כפר חסידים ב'",
+    "name_en": "KEFAR HASIDIM BET",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 193,
+    "name": "כפר חיים",
+    "name_en": "KEFAR HAYYIM",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 187,
+    "name": "כפר הס",
+    "name_en": "KEFAR HESS",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 255,
+    "name": "כפר חיטים",
+    "name_en": "KEFAR HITTIM",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 609,
+    "name": "כפר חושן",
+    "name_en": "KEFAR HOSHEN",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 388,
+    "name": "כפר קיש",
+    "name_en": "KEFAR KISH",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 98,
+    "name": "כפר מלל",
+    "name_en": "KEFAR MALAL",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 297,
+    "name": "כפר מסריק",
+    "name_en": "KEFAR MASARYK",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1095,
+    "name": "כפר מימון",
+    "name_en": "KEFAR MAYMON",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 274,
+    "name": "כפר מנחם",
+    "name_en": "KEFAR MENAHEM",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 387,
+    "name": "כפר מונש",
+    "name_en": "KEFAR MONASH",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 764,
+    "name": "כפר מרדכי",
+    "name_en": "KEFAR MORDEKHAY",
+    "district": "רחובות",
+    "regional_council": "גדרות"
+  },
+  {
+    "code": 316,
+    "name": "כפר נטר",
+    "name_en": "KEFAR NETTER",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 189,
+    "name": "כפר פינס",
+    "name_en": "KEFAR PINES",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 579,
+    "name": "כפר ראש הנקרה",
+    "name_en": "KEFAR ROSH HANIQRA",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1130,
+    "name": "כפר רוזנואלד (זרעית)",
+    "name_en": "KEFAR ROZENWALD(ZAR.",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 295,
+    "name": "כפר רופין",
+    "name_en": "KEFAR RUPPIN",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 1166,
+    "name": "כפר רות",
+    "name_en": "KEFAR RUT",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 6900,
+    "name": "כפר סבא",
+    "name_en": "KEFAR SAVA",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 605,
+    "name": "כפר שמאי",
+    "name_en": "KEFAR SHAMMAY",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 267,
+    "name": "כפר שמריהו",
+    "name_en": "KEFAR SHEMARYAHU",
+    "district": "תל אביב",
+    "regional_council": ""
+  },
+  {
+    "code": 743,
+    "name": "כפר שמואל",
+    "name_en": "KEFAR SHEMU'EL",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 107,
+    "name": "כפר סילבר",
+    "name_en": "KEFAR SILVER",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 249,
+    "name": "כפר סירקין",
+    "name_en": "KEFAR SIRKIN",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 345,
+    "name": "כפר סאלד",
+    "name_en": "KEFAR SZOLD",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 3572,
+    "name": "כפר תפוח",
+    "name_en": "KEFAR TAPPUAH",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 47,
+    "name": "כפר תבור",
+    "name_en": "KEFAR TAVOR",
+    "district": "כנרת",
+    "regional_council": ""
+  },
+  {
+    "code": 673,
+    "name": "כפר טרומן",
+    "name_en": "KEFAR TRUMAN",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 364,
+    "name": "כפר אוריה",
+    "name_en": "KEFAR URIYYA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 190,
+    "name": "כפר ויתקין",
+    "name_en": "KEFAR VITKIN",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 320,
+    "name": "כפר ורבורג",
+    "name_en": "KEFAR WARBURG",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 1263,
+    "name": "כפר ורדים",
+    "name_en": "KEFAR WERADIM",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 170,
+    "name": "כפר יעבץ",
+    "name_en": "KEFAR YA'BEZ",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 85,
+    "name": "כפר יחזקאל",
+    "name_en": "KEFAR YEHEZQEL",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 140,
+    "name": "כפר יהושע",
+    "name_en": "KEFAR YEHOSHUA",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 168,
+    "name": "כפר יונה",
+    "name_en": "KEFAR YONA",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 786,
+    "name": "כפר זיתים",
+    "name_en": "KEFAR ZETIM",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 1325,
+    "name": "כפר זוהרים",
+    "name_en": "KEFAR ZOHARIM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1183,
+    "name": "כליל",
+    "name_en": "KELIL",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1291,
+    "name": "כמהין",
+    "name_en": "KEMEHIN",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 1198,
+    "name": "כרמים",
+    "name_en": "KERAMIM",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 88,
+    "name": "כרם בן שמן",
+    "name_en": "KEREM BEN SHEMEN",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 664,
+    "name": "כרם בן זמרה",
+    "name_en": "KEREM BEN ZIMRA",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 1094,
+    "name": "כרם ביבנה (ישיבה)",
+    "name_en": "KEREM BEYAVNE",
+    "district": "רחובות",
+    "regional_council": "חבל יבנה"
+  },
+  {
+    "code": 580,
+    "name": "כרם מהרל",
+    "name_en": "KEREM MAHARAL",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 3889,
+    "name": "כרם רעים",
+    "name_en": "KEREM RE'IM",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1085,
+    "name": "כרם שלום",
+    "name_en": "KEREM SHALOM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 859,
+    "name": "כסלון",
+    "name_en": "KESALON",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 986,
+    "name": "ח'ואלד (שבט)",
+    "name_en": "KHAWALED",
+    "district": "נצרת",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 1321,
+    "name": "ח'ואלד",
+    "name_en": "KHAWALED",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 63,
+    "name": "כנרת (מושבה)",
+    "name_en": "KINNERET(MOSHAVA)",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 57,
+    "name": "כנרת (קבוצה)",
+    "name_en": "KINNERET(QEVUZA)",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 1153,
+    "name": "כישור",
+    "name_en": "KISHOR",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1296,
+    "name": "כסרא-סמיע",
+    "name_en": "KISRA-SUMEI",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 840,
+    "name": "כיסופים",
+    "name_en": "KISSUFIM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 1224,
+    "name": "כוכב יאיר-צור יגאל",
+    "name_en": "KOCHAV YAIR TSUR YI",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 1367,
+    "name": "כחלה",
+    "name_en": "KOCHLEA",
+    "district": "באר שבע",
+    "regional_council": "אל קסום"
+  },
+  {
+    "code": 3564,
+    "name": "כוכב השחר",
+    "name_en": "KOKHAV HASHAHAR",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 824,
+    "name": "כוכב מיכאל",
+    "name_en": "KOKHAV MIKHA'EL",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 3779,
+    "name": "כוכב יעקב",
+    "name_en": "KOKHAV YA'AQOV",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1252,
+    "name": "כורזים",
+    "name_en": "KORAZIM",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 1059,
+    "name": "כסיפה",
+    "name_en": "KUSEIFE",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 2023,
+    "name": "להב",
+    "name_en": "LAHAV",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 380,
+    "name": "להבות הבשן",
+    "name_en": "LAHAVOT HABASHAN",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 715,
+    "name": "להבות חביבה",
+    "name_en": "LAHAVOT HAVIVA",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 24,
+    "name": "לכיש",
+    "name_en": "LAKHISH",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 1310,
+    "name": "לפיד",
+    "name_en": "LAPPID",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 1173,
+    "name": "לפידות",
+    "name_en": "LAPPIDOT",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 1060,
+    "name": "לקיה",
+    "name_en": "LAQYE",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 585,
+    "name": "לביא",
+    "name_en": "LAVI",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 1207,
+    "name": "לבון",
+    "name_en": "LAVON",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1271,
+    "name": "להבים",
+    "name_en": "LEHAVIM",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 3901,
+    "name": "לחי",
+    "name_en": "LEHI",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 3892,
+    "name": "לשם",
+    "name_en": "LESHEM",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1114,
+    "name": "שריגים (לי-און)",
+    "name_en": "LI-ON",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 674,
+    "name": "לימן",
+    "name_en": "LIMAN",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1230,
+    "name": "לבנים",
+    "name_en": "LIVNIM",
+    "district": "כנרת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 7000,
+    "name": "לוד",
+    "name_en": "LOD",
+    "district": "רמלה",
+    "regional_council": ""
+  },
+  {
+    "code": 595,
+    "name": "לוחמי הגיטאות",
+    "name_en": "LOHAME HAGETA'OT",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1255,
+    "name": "לוטן",
+    "name_en": "LOTAN",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 1171,
+    "name": "לוטם",
+    "name_en": "LOTEM",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 52,
+    "name": "לוזית",
+    "name_en": "LUZIT",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 678,
+    "name": "מעגן",
+    "name_en": "MA'AGAN",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 694,
+    "name": "מעגן מיכאל",
+    "name_en": "MA'AGAN MIKHA'EL",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 3616,
+    "name": "מעלה אדומים",
+    "name_en": "MA'ALE ADUMMIM",
+    "district": "בית לחם",
+    "regional_council": ""
+  },
+  {
+    "code": 3653,
+    "name": "מעלה עמוס",
+    "name_en": "MA'ALE AMOS",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 3608,
+    "name": "מעלה אפרים",
+    "name_en": "MA'ALE EFRAYIM",
+    "district": "ירדן )יריחו(",
+    "regional_council": ""
+  },
+  {
+    "code": 4008,
+    "name": "מעלה גמלא",
+    "name_en": "MA'ALE GAMLA",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 1127,
+    "name": "מעלה גלבוע",
+    "name_en": "MA'ALE GILBOA",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 286,
+    "name": "מעלה החמישה",
+    "name_en": "MA'ALE HAHAMISHA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1327,
+    "name": "מעלה עירון",
+    "name_en": "MA'ALE IRON",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 3752,
+    "name": "מעלה לבונה",
+    "name_en": "MA'ALE LEVONA",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 3651,
+    "name": "מעלה מכמש",
+    "name_en": "MA'ALE MIKHMAS",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1063,
+    "name": "מעלות-תרשיחא",
+    "name_en": "MA'ALOT-TARSHIHA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 344,
+    "name": "מענית",
+    "name_en": "MA'ANIT",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 230,
+    "name": "מעש",
+    "name_en": "MA'AS",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 197,
+    "name": "מעברות",
+    "name_en": "MA'BAROT",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1082,
+    "name": "מעגלים",
+    "name_en": "MA'GALIM",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 3657,
+    "name": "מעון",
+    "name_en": "MA'ON",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 2055,
+    "name": "מאור",
+    "name_en": "MA'OR",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 3879,
+    "name": "מעוז",
+    "name_en": "MA'OZ",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 272,
+    "name": "מעוז חיים",
+    "name_en": "MA'OZ HAYYIM",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 416,
+    "name": "מעין ברוך",
+    "name_en": "MA'YAN BARUKH",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 290,
+    "name": "מעין צבי",
+    "name_en": "MA'YAN ZEVI",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 1080,
+    "name": "מבועים",
+    "name_en": "MABBU'IM",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 695,
+    "name": "מגן",
+    "name_en": "MAGEN",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 1155,
+    "name": "מגן שאול",
+    "name_en": "MAGEN SHA'UL",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 375,
+    "name": "מגל",
+    "name_en": "MAGGAL",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 722,
+    "name": "מגשימים",
+    "name_en": "MAGSHIMIM",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 308,
+    "name": "מחניים",
+    "name_en": "MAHANAYIM",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 1262,
+    "name": "צוקים",
+    "name_en": "MAHANE BILDAD",
+    "district": "באר שבע",
+    "regional_council": "הערבה התיכונה"
+  },
+  {
+    "code": 1411,
+    "name": "מחנה הילה",
+    "name_en": "MAHANE HILLA",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 1414,
+    "name": "מחנה מרים",
+    "name_en": "MAHANE MIRYAM",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 1418,
+    "name": "מחנה טלי",
+    "name_en": "MAHANE TALI",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 1412,
+    "name": "מחנה תל נוף",
+    "name_en": "MAHANE TEL NOF",
+    "district": "רחובות",
+    "regional_council": "ברנר"
+  },
+  {
+    "code": 1415,
+    "name": "מחנה יפה",
+    "name_en": "MAHANE YAFA",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 1196,
+    "name": "מחנה יתיר",
+    "name_en": "MAHANE YATTIR",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1413,
+    "name": "מחנה יהודית",
+    "name_en": "MAHANE YEHUDIT",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 1416,
+    "name": "מחנה יוכבד",
+    "name_en": "MAHANE YOKHVED",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 776,
+    "name": "מחסיה",
+    "name_en": "MAHSEYA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 516,
+    "name": "מג'ד אל-כרום",
+    "name_en": "MAJD AL-KURUM",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 4201,
+    "name": "מג'דל שמס",
+    "name_en": "MAJDAL SHAMS",
+    "district": "גולן",
+    "regional_council": ""
+  },
+  {
+    "code": 1343,
+    "name": "מכחול",
+    "name_en": "MAKCHUL",
+    "district": "באר שבע",
+    "regional_council": "אל קסום"
+  },
+  {
+    "code": 3863,
+    "name": "מלאכי השלום",
+    "name_en": "MAL'AKHE HASHLOM",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 596,
+    "name": "מלכיה",
+    "name_en": "MALKIYYA",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 1174,
+    "name": "מנוף",
+    "name_en": "MANOF",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1205,
+    "name": "מנות",
+    "name_en": "MANOT",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 994,
+    "name": "מנשית זבדה",
+    "name_en": "MANSHIYYET ZABDA",
+    "district": "נצרת",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 843,
+    "name": "מרגליות",
+    "name_en": "MARGALIYYOT",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 4203,
+    "name": "מסעדה",
+    "name_en": "MAS'ADE",
+    "district": "גולן",
+    "regional_council": ""
+  },
+  {
+    "code": 939,
+    "name": "מסעודין אל-עזאזמה",
+    "name_en": "MAS'UDIN AL-'AZAZME",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 421,
+    "name": "משאבי שדה",
+    "name_en": "MASH'ABBE SADE",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 791,
+    "name": "משען",
+    "name_en": "MASH'EN",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 3785,
+    "name": "משכיות",
+    "name_en": "MASKIYYOT",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 748,
+    "name": "מסלול",
+    "name_en": "MASLUL",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 1258,
+    "name": "מסד",
+    "name_en": "MASSAD",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 263,
+    "name": "מסדה",
+    "name_en": "MASSADA",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 3605,
+    "name": "משואה",
+    "name_en": "MASSU'A",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 620,
+    "name": "משואות יצחק",
+    "name_en": "MASSUOT YIZHAQ",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 822,
+    "name": "מטע",
+    "name_en": "MATTA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1315,
+    "name": "מתן",
+    "name_en": "MATTAN",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1184,
+    "name": "מתת",
+    "name_en": "MATTAT",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 3648,
+    "name": "מתתיהו",
+    "name_en": "MATTITYAHU",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 573,
+    "name": "מבקיעים",
+    "name_en": "MAVQI'IM",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 28,
+    "name": "מזכרת בתיה",
+    "name_en": "MAZKERET BATYA",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 757,
+    "name": "מצליח",
+    "name_en": "MAZLIAH",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 606,
+    "name": "מזור",
+    "name_en": "MAZOR",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 517,
+    "name": "מזרעה",
+    "name_en": "MAZRA'A",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 325,
+    "name": "מצובה",
+    "name_en": "MAZZUVA",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1128,
+    "name": "מי עמי",
+    "name_en": "ME AMMI",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 102,
+    "name": "מאיר שפיה",
+    "name_en": "ME'IR SHEFEYA",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 570,
+    "name": "מעונה",
+    "name_en": "ME'ONA",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 668,
+    "name": "מפלסים",
+    "name_en": "MEFALLESIM",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 689,
+    "name": "מגדים",
+    "name_en": "MEGADIM",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 586,
+    "name": "מגידו",
+    "name_en": "MEGIDDO",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 3599,
+    "name": "מחולה",
+    "name_en": "MEHOLA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 649,
+    "name": "מייסר",
+    "name_en": "MEISER",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 3614,
+    "name": "מכורה",
+    "name_en": "MEKHORA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 164,
+    "name": "מלאה",
+    "name_en": "MELE'A",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 2044,
+    "name": "מלילות",
+    "name_en": "MELILOT",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 48,
+    "name": "מנחמיה",
+    "name_en": "MENAHEMYA",
+    "district": "כנרת",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 347,
+    "name": "מנרה",
+    "name_en": "MENNARA",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 2030,
+    "name": "מנוחה",
+    "name_en": "MENUHA",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 1282,
+    "name": "מירב",
+    "name_en": "MERAV",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 1340,
+    "name": "מרחב עם",
+    "name_en": "MERHAV AM",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 97,
+    "name": "מרחביה (מושב)",
+    "name_en": "MERHAVYA(MOSHAV)",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 66,
+    "name": "מרחביה (קיבוץ)",
+    "name_en": "MERHAVYA(QIBBUZ)",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 1098,
+    "name": "מרכז שפירא",
+    "name_en": "MERKAZ SHAPPIRA",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 4101,
+    "name": "מרום גולן",
+    "name_en": "MEROM GOLAN",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 607,
+    "name": "מירון",
+    "name_en": "MERON",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 731,
+    "name": "מישר",
+    "name_en": "MESHAR",
+    "district": "רחובות",
+    "regional_council": "גדרות"
+  },
+  {
+    "code": 520,
+    "name": "משהד",
+    "name_en": "MESHHED",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 742,
+    "name": "מסילת ציון",
+    "name_en": "MESILLAT ZIYYON",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 298,
+    "name": "מסילות",
+    "name_en": "MESILLOT",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 1154,
+    "name": "מיטל",
+    "name_en": "METAL",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 1268,
+    "name": "מיתר",
+    "name_en": "METAR",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 2054,
+    "name": "מיטב",
+    "name_en": "METAV",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 3903,
+    "name": "מצוקי ארץ",
+    "name_en": "METSUKE ERETS",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 43,
+    "name": "מטולה",
+    "name_en": "METULA",
+    "district": "צפת",
+    "regional_council": ""
+  },
+  {
+    "code": 1015,
+    "name": "מבשרת ציון",
+    "name_en": "MEVASSERET ZIYYON",
+    "district": "ירושלים",
+    "regional_council": ""
+  },
+  {
+    "code": 771,
+    "name": "מבוא ביתר",
+    "name_en": "MEVO BETAR",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3569,
+    "name": "מבוא דותן",
+    "name_en": "MEVO DOTAN",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 4204,
+    "name": "מבוא חמה",
+    "name_en": "MEVO HAMMA",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 3709,
+    "name": "מבוא חורון",
+    "name_en": "MEVO HORON",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1141,
+    "name": "מבוא מודיעים",
+    "name_en": "MEVO MODI'IM",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 1318,
+    "name": "מבואות ים",
+    "name_en": "MEVO'OT YAM",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 3825,
+    "name": "מבואות יריחו",
+    "name_en": "MEVO'OT YERIHO",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 4019,
+    "name": "מיצר",
+    "name_en": "MEZAR",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 648,
+    "name": "מצר",
+    "name_en": "MEZER",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 518,
+    "name": "מעיליא",
+    "name_en": "MI'ELYA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 2029,
+    "name": "מדרך עוז",
+    "name_en": "MIDRAKH OZ",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 1140,
+    "name": "מדרשת בן גוריון",
+    "name_en": "MIDRESHET BEN GURION",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 897,
+    "name": "מדרשת רופין",
+    "name_en": "MIDRESHET RUPPIN",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 65,
+    "name": "מגדל",
+    "name_en": "MIGDAL",
+    "district": "כנרת",
+    "regional_council": ""
+  },
+  {
+    "code": 874,
+    "name": "מגדל העמק",
+    "name_en": "MIGDAL HAEMEQ",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 3561,
+    "name": "מגדל עוז",
+    "name_en": "MIGDAL OZ",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 3751,
+    "name": "מגדלים",
+    "name_en": "MIGDALIM",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 3871,
+    "name": "מגרון",
+    "name_en": "MIGRON",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1202,
+    "name": "מכמנים",
+    "name_en": "MIKHMANNIM",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 382,
+    "name": "מכמורת",
+    "name_en": "MIKHMORET",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 22,
+    "name": "מקווה ישראל",
+    "name_en": "MIQWE YISRA'EL",
+    "district": "חולון",
+    "regional_council": ""
+  },
+  {
+    "code": 378,
+    "name": "משגב עם",
+    "name_en": "MISGAV AM",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 765,
+    "name": "משגב דב",
+    "name_en": "MISGAV DOV",
+    "district": "רחובות",
+    "regional_council": "גדרות"
+  },
+  {
+    "code": 670,
+    "name": "משמר איילון",
+    "name_en": "MISHMAR AYYALON",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 563,
+    "name": "משמר דוד",
+    "name_en": "MISHMAR DAWID",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 130,
+    "name": "משמר העמק",
+    "name_en": "MISHMAR HAEMEQ",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 395,
+    "name": "משמר הנגב",
+    "name_en": "MISHMAR HANEGEV",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 194,
+    "name": "משמר השרון",
+    "name_en": "MISHMAR HASHARON",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 729,
+    "name": "משמר השבעה",
+    "name_en": "MISHMAR HASHIV'A",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 732,
+    "name": "משמר הירדן",
+    "name_en": "MISHMAR HAYARDEN",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 3865,
+    "name": "משמר יהודה",
+    "name_en": "MISHMAR YEHUDA",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 213,
+    "name": "משמרות",
+    "name_en": "MISHMAROT",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 425,
+    "name": "משמרת",
+    "name_en": "MISHMERET",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 1370,
+    "name": "מצפה אילן",
+    "name_en": "MITSPE ILAN",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 3899,
+    "name": "מצפה זיף",
+    "name_en": "MITSPE ZIF",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 829,
+    "name": "מבטחים",
+    "name_en": "MIVTAHIM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 58,
+    "name": "מצפה",
+    "name_en": "MIZPA",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 1222,
+    "name": "מצפה אביב",
+    "name_en": "MIZPE AVIV",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1190,
+    "name": "מצפה נטופה",
+    "name_en": "MIZPE NETOFA",
+    "district": "עפולה",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 99,
+    "name": "מצפה רמון",
+    "name_en": "MIZPE RAMON",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 3610,
+    "name": "מצפה שלם",
+    "name_en": "MIZPE SHALEM",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מגילות ים המלח"
+  },
+  {
+    "code": 3576,
+    "name": "מצפה יריחו",
+    "name_en": "MIZPE YERIHO",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 104,
+    "name": "מזרע",
+    "name_en": "MIZRA",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 3797,
+    "name": "מודיעין עילית",
+    "name_en": "MODI'IN ILLIT",
+    "district": "ראמאללה",
+    "regional_council": ""
+  },
+  {
+    "code": 1200,
+    "name": "מודיעין-מכבים-רעות",
+    "name_en": "MODI'IN-MAKKABBIM-RE",
+    "district": "רמלה",
+    "regional_council": ""
+  },
+  {
+    "code": 269,
+    "name": "מולדת",
+    "name_en": "MOLEDET",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 1163,
+    "name": "מורן",
+    "name_en": "MORAN",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1178,
+    "name": "מורשת",
+    "name_en": "MORESHET",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 208,
+    "name": "מוצא עילית",
+    "name_en": "MOZA ILLIT",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 481,
+    "name": "מגאר",
+    "name_en": "MUGHAR",
+    "district": "כנרת",
+    "regional_council": ""
+  },
+  {
+    "code": 635,
+    "name": "מוקייבלה",
+    "name_en": "MUQEIBLE",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 3787,
+    "name": "נעלה",
+    "name_en": "NA'ALE",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 158,
+    "name": "נען",
+    "name_en": "NA'AN",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 3620,
+    "name": "נערן",
+    "name_en": "NA'ARAN",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 524,
+    "name": "נאעורה",
+    "name_en": "NA'URA",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 3713,
+    "name": "נעמה",
+    "name_en": "NAAMA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 1276,
+    "name": "אשבל",
+    "name_en": "NAHAL ESHBAL",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 3646,
+    "name": "חמדת",
+    "name_en": "NAHAL HEMDAT",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 844,
+    "name": "נחל עוז",
+    "name_en": "NAHAL OZ",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 1267,
+    "name": "שיטים",
+    "name_en": "NAHAL SHITTIM",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 2045,
+    "name": "נחלה",
+    "name_en": "NAHALA",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 80,
+    "name": "נהלל",
+    "name_en": "NAHALAL",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 3767,
+    "name": "נחליאל",
+    "name_en": "NAHALI'EL",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 809,
+    "name": "נחם",
+    "name_en": "NAHAM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 9100,
+    "name": "נהריה",
+    "name_en": "NAHARIYYA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 522,
+    "name": "נחף",
+    "name_en": "NAHEF",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 433,
+    "name": "נחשולים",
+    "name_en": "NAHSHOLIM",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 777,
+    "name": "נחשון",
+    "name_en": "NAHSHON",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 705,
+    "name": "נחשונים",
+    "name_en": "NAHSHONIM",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1041,
+    "name": "נצאצרה (שבט)",
+    "name_en": "NASASRA",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1254,
+    "name": "נטף",
+    "name_en": "NATAF",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 4014,
+    "name": "נטור",
+    "name_en": "NATUR",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 1366,
+    "name": "נווה",
+    "name_en": "NAVE",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 7300,
+    "name": "נצרת",
+    "name_en": "NAZARETH",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 4551,
+    "name": "נאות גולן",
+    "name_en": "NE'OT GOLAN",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 1124,
+    "name": "נאות הכיכר",
+    "name_en": "NE'OT HAKIKKAR",
+    "district": "באר שבע",
+    "regional_council": "תמר"
+  },
+  {
+    "code": 408,
+    "name": "נאות מרדכי",
+    "name_en": "NE'OT MORDEKHAY",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 186,
+    "name": "נעורים",
+    "name_en": "NE'URIM",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 315,
+    "name": "נגבה",
+    "name_en": "NEGBA",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 3724,
+    "name": "נגוהות",
+    "name_en": "NEGOHOT",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 449,
+    "name": "נחלים",
+    "name_en": "NEHALIM",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 309,
+    "name": "נהורה",
+    "name_en": "NEHORA",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 59,
+    "name": "נחושה",
+    "name_en": "NEHUSHA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 523,
+    "name": "ניין",
+    "name_en": "NEIN",
+    "district": "עפולה",
+    "regional_council": "בוסתאן אל-מרג'"
+  },
+  {
+    "code": 3890,
+    "name": "נריה",
+    "name_en": "NERIYA",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1143,
+    "name": "נס עמים",
+    "name_en": "NES AMMIM",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 825,
+    "name": "נס הרים",
+    "name_en": "NES HARIM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 7200,
+    "name": "נס ציונה",
+    "name_en": "NES ZIYYONA",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 2500,
+    "name": "נשר",
+    "name_en": "NESHER",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 1369,
+    "name": "נטע",
+    "name_en": "NETA",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 174,
+    "name": "נטעים",
+    "name_en": "NETA'IM",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 7400,
+    "name": "נתניה",
+    "name_en": "NETANYA",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 1242,
+    "name": "נתיב העשרה",
+    "name_en": "NETIV HAASARA",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 3555,
+    "name": "נתיב הגדוד",
+    "name_en": "NETIV HAGEDUD",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 693,
+    "name": "נתיב הלה",
+    "name_en": "NETIV HALAMED-HE",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 792,
+    "name": "נתיב השיירה",
+    "name_en": "NETIV HASHAYYARA",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 246,
+    "name": "נתיבות",
+    "name_en": "NETIVOT",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1147,
+    "name": "נטועה",
+    "name_en": "NETU'A",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 396,
+    "name": "נבטים",
+    "name_en": "NEVATIM",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 3877,
+    "name": "נווה גדיד",
+    "name_en": "NEVE GADID",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 3573,
+    "name": "נוה צוף",
+    "name_en": "NEVE TSUF",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 4303,
+    "name": "נווה אטיב",
+    "name_en": "NEWE ATIV",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 926,
+    "name": "נווה אבות",
+    "name_en": "NEWE AVOT",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 3725,
+    "name": "נווה דניאל",
+    "name_en": "NEWE DANIYYEL",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 296,
+    "name": "נווה איתן",
+    "name_en": "NEWE ETAN",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 1279,
+    "name": "נווה חריף",
+    "name_en": "NEWE HARIF",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 405,
+    "name": "נווה אילן",
+    "name_en": "NEWE ILAN",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1071,
+    "name": "נווה מיכאל",
+    "name_en": "NEWE MIKHA'EL",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 827,
+    "name": "נווה מבטח",
+    "name_en": "NEWE MIVTAH",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 1259,
+    "name": "נווה שלום",
+    "name_en": "NEWE SHALOM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 590,
+    "name": "נווה אור",
+    "name_en": "NEWE UR",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 312,
+    "name": "נווה ים",
+    "name_en": "NEWE YAM",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 686,
+    "name": "נווה ימין",
+    "name_en": "NEWE YAMIN",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 858,
+    "name": "נווה ירק",
+    "name_en": "NEWE YARAQ",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1314,
+    "name": "נווה זיו",
+    "name_en": "NEWE ZIV",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 1057,
+    "name": "נווה זוהר",
+    "name_en": "NEWE ZOHAR",
+    "district": "באר שבע",
+    "regional_council": "תמר"
+  },
+  {
+    "code": 1372,
+    "name": "נצר חזני",
+    "name_en": "NEZER HAZZANI",
+    "district": "רחובות",
+    "regional_council": "נחל שורק"
+  },
+  {
+    "code": 435,
+    "name": "נצר סרני",
+    "name_en": "NEZER SERENI",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 3887,
+    "name": "נזר שומרון",
+    "name_en": "NEZER SHOMRON",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 3655,
+    "name": "נילי",
+    "name_en": "NILI",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 4035,
+    "name": "נמרוד",
+    "name_en": "NIMROD",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 348,
+    "name": "ניר עם",
+    "name_en": "NIR AM",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 2048,
+    "name": "ניר עקיבא",
+    "name_en": "NIR AQIVA",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 553,
+    "name": "ניר בנים",
+    "name_en": "NIR BANIM",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 256,
+    "name": "ניר דוד (תל עמל)",
+    "name_en": "NIR DAWID (TEL AMAL)",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 808,
+    "name": "ניר אליהו",
+    "name_en": "NIR ELIYYAHU",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 769,
+    "name": "ניר עציון",
+    "name_en": "NIR EZYON",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 720,
+    "name": "ניר גלים",
+    "name_en": "NIR GALLIM",
+    "district": "רחובות",
+    "regional_council": "חבל יבנה"
+  },
+  {
+    "code": 11,
+    "name": "ניר חן",
+    "name_en": "NIR HEN",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 2047,
+    "name": "ניר משה",
+    "name_en": "NIR MOSHE",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 69,
+    "name": "ניר עוז",
+    "name_en": "NIR OZ",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 165,
+    "name": "ניר יפה",
+    "name_en": "NIR YAFE",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 699,
+    "name": "ניר ישראל",
+    "name_en": "NIR YISRA'EL",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 402,
+    "name": "ניר יצחק",
+    "name_en": "NIR YIZHAQ",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 331,
+    "name": "ניר צבי",
+    "name_en": "NIR ZEVI",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 602,
+    "name": "נירים",
+    "name_en": "NIRIM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 1236,
+    "name": "נירית",
+    "name_en": "NIRIT",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 351,
+    "name": "ניצן",
+    "name_en": "NIZZAN",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 1419,
+    "name": "ניצן ב'",
+    "name_en": "NIZZAN B",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 1195,
+    "name": "ניצנה (קהילת חינוך)",
+    "name_en": "NIZZANA (QEHILAT HIN",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 851,
+    "name": "ניצני עוז",
+    "name_en": "NIZZANE OZ",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 1280,
+    "name": "ניצני סיני",
+    "name_en": "NIZZANE SINAY",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 359,
+    "name": "ניצנים",
+    "name_en": "NIZZANIM",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 15,
+    "name": "נועם",
+    "name_en": "NO'AM",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 1333,
+    "name": "נוף איילון",
+    "name_en": "NOF AYYALON",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 1061,
+    "name": "נוף הגליל",
+    "name_en": "NOF HAGALIL",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 3876,
+    "name": "נופי פרת",
+    "name_en": "NOFE PRAT",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 257,
+    "name": "נופך",
+    "name_en": "NOFEKH",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 3790,
+    "name": "נופים",
+    "name_en": "NOFIM",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1284,
+    "name": "נופית",
+    "name_en": "NOFIT",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 55,
+    "name": "נוגה",
+    "name_en": "NOGAH",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 3726,
+    "name": "נוקדים",
+    "name_en": "NOQEDIM",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 447,
+    "name": "נורדיה",
+    "name_en": "NORDIYYA",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 4304,
+    "name": "נוב",
+    "name_en": "NOV",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 833,
+    "name": "נורית",
+    "name_en": "NURIT",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 4010,
+    "name": "אודם",
+    "name_en": "ODEM",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 31,
+    "name": "אופקים",
+    "name_en": "OFAQIM",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 810,
+    "name": "עופר",
+    "name_en": "OFER",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 3617,
+    "name": "עופרה",
+    "name_en": "OFRA",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 1046,
+    "name": "אוהד",
+    "name_en": "OHAD",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 737,
+    "name": "עולש",
+    "name_en": "OLESH",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1108,
+    "name": "אומן",
+    "name_en": "OMEN",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 666,
+    "name": "עומר",
+    "name_en": "OMER",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 680,
+    "name": "אומץ",
+    "name_en": "OMEZ",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1020,
+    "name": "אור עקיבא",
+    "name_en": "OR AQIVA",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 1294,
+    "name": "אור הגנוז",
+    "name_en": "OR HAGANUZ",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 67,
+    "name": "אור הנר",
+    "name_en": "OR HANER",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 2400,
+    "name": "אור יהודה",
+    "name_en": "OR YEHUDA",
+    "district": "רמת גן",
+    "regional_council": ""
+  },
+  {
+    "code": 780,
+    "name": "אורה",
+    "name_en": "ORA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 882,
+    "name": "אורנים",
+    "name_en": "ORANIM",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 3760,
+    "name": "אורנית",
+    "name_en": "ORANIT",
+    "district": "טול כרם",
+    "regional_council": ""
+  },
+  {
+    "code": 2012,
+    "name": "אורות",
+    "name_en": "OROT",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 4013,
+    "name": "אורטל",
+    "name_en": "ORTAL",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 3748,
+    "name": "עתניאל",
+    "name_en": "OTNI'EL",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 3786,
+    "name": "אובנת",
+    "name_en": "OVNAT",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מגילות ים המלח"
+  },
+  {
+    "code": 32,
+    "name": "עוצם",
+    "name_en": "OZEM",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 2059,
+    "name": "פעמי תשז",
+    "name_en": "PA'AME TASHAZ",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 597,
+    "name": "פלמחים",
+    "name_en": "PALMAHIM",
+    "district": "רחובות",
+    "regional_council": "גן רווה"
+  },
+  {
+    "code": 1151,
+    "name": "פארן",
+    "name_en": "PARAN",
+    "district": "באר שבע",
+    "regional_council": "הערבה התיכונה"
+  },
+  {
+    "code": 3894,
+    "name": "פרשים",
+    "name_en": "PARASHIM",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 7800,
+    "name": "פרדס חנה-כרכור",
+    "name_en": "PARDES HANNA-KARKUR",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 171,
+    "name": "פרדסיה",
+    "name_en": "PARDESIYYA",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 599,
+    "name": "פרוד",
+    "name_en": "PAROD",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 749,
+    "name": "פטיש",
+    "name_en": "PATTISH",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 838,
+    "name": "פדיה",
+    "name_en": "PEDAYA",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 3768,
+    "name": "פדואל",
+    "name_en": "PEDU'EL",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 750,
+    "name": "פדויים",
+    "name_en": "PEDUYIM",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 1185,
+    "name": "פלך",
+    "name_en": "PELEKH",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 3723,
+    "name": "פני חבר",
+    "name_en": "PENE HEVER",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 536,
+    "name": "פקיעין (בוקייעה)",
+    "name_en": "PEQI'IN (BUQEI'A)",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 281,
+    "name": "פקיעין חדשה",
+    "name_en": "PEQI'IN HADASHA",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 2053,
+    "name": "פרזון",
+    "name_en": "PERAZON",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 1231,
+    "name": "פרי גן",
+    "name_en": "PERI GAN",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 3659,
+    "name": "פסגות",
+    "name_en": "PESAGOT",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 7900,
+    "name": "פתח תקווה",
+    "name_en": "PETAH TIQWA",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 839,
+    "name": "פתחיה",
+    "name_en": "PETAHYA",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 3615,
+    "name": "פצאל",
+    "name_en": "PEZA'EL",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 767,
+    "name": "פורת",
+    "name_en": "PORAT",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 1313,
+    "name": "פוריה עילית",
+    "name_en": "PORIYYA ILLIT",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 1104,
+    "name": "פוריה - כפר עבודה",
+    "name_en": "PORIYYA-KEFAR AVODA",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 1105,
+    "name": "פוריה - נווה עובד",
+    "name_en": "PORIYYA-NEWE OVED",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 4029,
+    "name": "רמת הנשיא טראמפ",
+    "name_en": "PRESIDENT TRUMP HEI",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 1234,
+    "name": "קבועה (שבט)",
+    "name_en": "QABBO'A",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1211,
+    "name": "קדרים",
+    "name_en": "QADDARIM",
+    "district": "כנרת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 195,
+    "name": "קדימה-צורן",
+    "name_en": "QADIMA-ZORAN",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 638,
+    "name": "קלנסווה",
+    "name_en": "QALANSAWE",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 3601,
+    "name": "קליה",
+    "name_en": "QALYA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מגילות ים המלח"
+  },
+  {
+    "code": 3640,
+    "name": "קרני שומרון",
+    "name_en": "QARNE SHOMERON",
+    "district": "טול כרם",
+    "regional_council": ""
+  },
+  {
+    "code": 972,
+    "name": "קוואעין (שבט)",
+    "name_en": "QAWA'IN",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1243,
+    "name": "קציר",
+    "name_en": "QAZIR",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 4100,
+    "name": "קצרין",
+    "name_en": "QAZRIN",
+    "district": "גולן",
+    "regional_council": ""
+  },
+  {
+    "code": 3781,
+    "name": "קדר",
+    "name_en": "QEDAR",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 392,
+    "name": "קדמה",
+    "name_en": "QEDMA",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 3557,
+    "name": "קדומים",
+    "name_en": "QEDUMIM",
+    "district": "טול כרם",
+    "regional_council": ""
+  },
+  {
+    "code": 4024,
+    "name": "קלע",
+    "name_en": "QELA",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 414,
+    "name": "קלחים",
+    "name_en": "QELAHIM",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 1167,
+    "name": "קיסריה",
+    "name_en": "QESARIYYA",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 4006,
+    "name": "קשת",
+    "name_en": "QESHET",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 1052,
+    "name": "קטורה",
+    "name_en": "QETURA",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 334,
+    "name": "קבוצת יבנה",
+    "name_en": "QEVUZAT YAVNE",
+    "district": "רחובות",
+    "regional_council": "חבל יבנה"
+  },
+  {
+    "code": 4025,
+    "name": "קדמת צבי",
+    "name_en": "QIDMAT ZEVI",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 615,
+    "name": "קדרון",
+    "name_en": "QIDRON",
+    "district": "רחובות",
+    "regional_council": "ברנר"
+  },
+  {
+    "code": 78,
+    "name": "קרית ענבים",
+    "name_en": "QIRYAT ANAVIM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3611,
+    "name": "קרית ארבע",
+    "name_en": "QIRYAT ARBA",
+    "district": "חברון",
+    "regional_council": ""
+  },
+  {
+    "code": 6800,
+    "name": "קרית אתא",
+    "name_en": "QIRYAT ATTA",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 9500,
+    "name": "קרית ביאליק",
+    "name_en": "QIRYAT BIALIK",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 469,
+    "name": "קרית עקרון",
+    "name_en": "QIRYAT EQRON",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 2630,
+    "name": "קרית גת",
+    "name_en": "QIRYAT GAT",
+    "district": "אשקלון",
+    "regional_council": ""
+  },
+  {
+    "code": 1034,
+    "name": "קרית מלאכי",
+    "name_en": "QIRYAT MAL'AKHI",
+    "district": "אשקלון",
+    "regional_council": ""
+  },
+  {
+    "code": 8200,
+    "name": "קרית מוצקין",
+    "name_en": "QIRYAT MOTZKIN",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 3746,
+    "name": "קרית נטפים",
+    "name_en": "QIRYAT NETAFIM",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 2620,
+    "name": "קרית אונו",
+    "name_en": "QIRYAT ONO",
+    "district": "רמת גן",
+    "regional_council": ""
+  },
+  {
+    "code": 412,
+    "name": "קרית שלמה",
+    "name_en": "QIRYAT SHELOMO",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 2800,
+    "name": "קרית שמונה",
+    "name_en": "QIRYAT SHEMONA",
+    "district": "צפת",
+    "regional_council": ""
+  },
+  {
+    "code": 2300,
+    "name": "קרית טבעון",
+    "name_en": "QIRYAT TIV'ON",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 9600,
+    "name": "קרית ים",
+    "name_en": "QIRYAT YAM",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 1137,
+    "name": "קרית יערים",
+    "name_en": "QIRYAT YE'ARIM",
+    "district": "ירושלים",
+    "regional_council": ""
+  },
+  {
+    "code": 2039,
+    "name": "קרית יערים(מוסד)",
+    "name_en": "QIRYAT YE'ARIM(INSTI",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 766,
+    "name": "קוממיות",
+    "name_en": "QOMEMIYYUT",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 1179,
+    "name": "קורנית",
+    "name_en": "QORANIT",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 964,
+    "name": "קודייראת א-צאנע(שבט)",
+    "name_en": "QUDEIRAT AS-SANI",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 8700,
+    "name": "רעננה",
+    "name_en": "RA'ANANA",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 1161,
+    "name": "רהט",
+    "name_en": "RAHAT",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1069,
+    "name": "רם-און",
+    "name_en": "RAM-ON",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 135,
+    "name": "רמת דוד",
+    "name_en": "RAMAT DAWID",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 8600,
+    "name": "רמת גן",
+    "name_en": "RAMAT GAN",
+    "district": "רמת גן",
+    "regional_council": ""
+  },
+  {
+    "code": 184,
+    "name": "רמת הכובש",
+    "name_en": "RAMAT HAKOVESH",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 2650,
+    "name": "רמת השרון",
+    "name_en": "RAMAT HASHARON",
+    "district": "תל אביב",
+    "regional_council": ""
+  },
+  {
+    "code": 335,
+    "name": "רמת השופט",
+    "name_en": "RAMAT HASHOFET",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 4701,
+    "name": "רמת מגשימים",
+    "name_en": "RAMAT MAGSHIMIM",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 127,
+    "name": "רמת רחל",
+    "name_en": "RAMAT RAHEL",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 460,
+    "name": "רמת רזיאל",
+    "name_en": "RAMAT RAZI'EL",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 122,
+    "name": "רמת ישי",
+    "name_en": "RAMAT YISHAY",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 178,
+    "name": "רמת יוחנן",
+    "name_en": "RAMAT YOHANAN",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 339,
+    "name": "רמת צבי",
+    "name_en": "RAMAT ZEVI",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 543,
+    "name": "ראמה",
+    "name_en": "RAME",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 8500,
+    "name": "רמלה",
+    "name_en": "RAMLA",
+    "district": "רמלה",
+    "regional_council": ""
+  },
+  {
+    "code": 4702,
+    "name": "רמות",
+    "name_en": "RAMOT",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 206,
+    "name": "רמות השבים",
+    "name_en": "RAMOT HASHAVIM",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 735,
+    "name": "רמות מאיר",
+    "name_en": "RAMOT ME'IR",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 445,
+    "name": "רמות מנשה",
+    "name_en": "RAMOT MENASHE",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 372,
+    "name": "רמות נפתלי",
+    "name_en": "RAMOT NAFTALI",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 789,
+    "name": "רנן",
+    "name_en": "RANNEN",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 1228,
+    "name": "רקפת",
+    "name_en": "RAQEFET",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1334,
+    "name": "ראס אל-עין",
+    "name_en": "RAS AL-EIN",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 990,
+    "name": "ראס עלי",
+    "name_en": "RAS ALI",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 1225,
+    "name": "רביד",
+    "name_en": "RAVID",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 713,
+    "name": "רעים",
+    "name_en": "RE'IM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 444,
+    "name": "רגבים",
+    "name_en": "REGAVIM",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 390,
+    "name": "רגבה",
+    "name_en": "REGBA",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 3568,
+    "name": "ריחן",
+    "name_en": "REHAN",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 3822,
+    "name": "רחלים",
+    "name_en": "REHELIM",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 854,
+    "name": "רחוב",
+    "name_en": "REHOV",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 8400,
+    "name": "רחובות",
+    "name_en": "REHOVOT",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 540,
+    "name": "ריחאניה",
+    "name_en": "REIHANIYYE",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 542,
+    "name": "ריינה",
+    "name_en": "REINE",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 922,
+    "name": "רכסים",
+    "name_en": "REKHASIM",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 437,
+    "name": "רשפים",
+    "name_en": "RESHAFIM",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 1260,
+    "name": "רתמים",
+    "name_en": "RETAMIM",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 564,
+    "name": "רבדים",
+    "name_en": "REVADIM",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 3795,
+    "name": "רבבה",
+    "name_en": "REVAVA",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 354,
+    "name": "רביבים",
+    "name_en": "REVIVIM",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 2051,
+    "name": "רווחה",
+    "name_en": "REWAHA",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 2016,
+    "name": "רוויה",
+    "name_en": "REWAYA",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 3565,
+    "name": "רימונים",
+    "name_en": "RIMMONIM",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 616,
+    "name": "רינתיה",
+    "name_en": "RINNATYA",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 8300,
+    "name": "ראשון לציון",
+    "name_en": "RISHON LEZIYYON",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 247,
+    "name": "רשפון",
+    "name_en": "RISHPON",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 3619,
+    "name": "רועי",
+    "name_en": "RO'I",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 2640,
+    "name": "ראש העין",
+    "name_en": "ROSH HAAYIN",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 26,
+    "name": "ראש פינה",
+    "name_en": "ROSH PINNA",
+    "district": "צפת",
+    "regional_council": ""
+  },
+  {
+    "code": 3602,
+    "name": "ראש צורים",
+    "name_en": "ROSH ZURIM",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 3782,
+    "name": "רותם",
+    "name_en": "ROTEM",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 1341,
+    "name": "רוח מדבר",
+    "name_en": "RUAH MIDBAR",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 362,
+    "name": "רוחמה",
+    "name_en": "RUHAMA",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 997,
+    "name": "רומת הייב",
+    "name_en": "RUMAT HEIB",
+    "district": "נצרת",
+    "regional_council": "אל-בטוף"
+  },
+  {
+    "code": 539,
+    "name": "רומאנה",
+    "name_en": "RUMMANE",
+    "district": "נצרת",
+    "regional_council": "אל-בטוף"
+  },
+  {
+    "code": 419,
+    "name": "סעד",
+    "name_en": "SA'AD",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 454,
+    "name": "סער",
+    "name_en": "SA'AR",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1360,
+    "name": "סעוה",
+    "name_en": "SA'WA",
+    "district": "באר שבע",
+    "regional_council": "אל קסום"
+  },
+  {
+    "code": 3711,
+    "name": "שא-נור",
+    "name_en": "SA-NUR",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 525,
+    "name": "סאג'ור",
+    "name_en": "SAJUR",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 7500,
+    "name": "סח'נין",
+    "name_en": "SAKHNIN",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 3567,
+    "name": "סלעית",
+    "name_en": "SAL'IT",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1245,
+    "name": "סלמה",
+    "name_en": "SALLAMA",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1156,
+    "name": "סמר",
+    "name_en": "SAMAR",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 636,
+    "name": "צנדלה",
+    "name_en": "SANDALA",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 1176,
+    "name": "ספיר",
+    "name_en": "SAPPIR",
+    "district": "באר שבע",
+    "regional_council": "הערבה התיכונה"
+  },
+  {
+    "code": 126,
+    "name": "שריד",
+    "name_en": "SARID",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 578,
+    "name": "סאסא",
+    "name_en": "SASA",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 587,
+    "name": "סביון",
+    "name_en": "SAVYON",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 942,
+    "name": "סואעד (חמירה)",
+    "name_en": "SAWA'ID (HUMAYRA)",
+    "district": "עכו",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 989,
+    "name": "סואעד (כמאנה) (שבט)",
+    "name_en": "SAWA'ID (KAMANE)",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 1170,
+    "name": "סייד (שבט)",
+    "name_en": "SAYYID",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1223,
+    "name": "שדי אברהם",
+    "name_en": "SEDE AVRAHAM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 885,
+    "name": "שדה בוקר",
+    "name_en": "SEDE BOQER",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 36,
+    "name": "שדה דוד",
+    "name_en": "SEDE DAWID",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 861,
+    "name": "שדה אליעזר",
+    "name_en": "SEDE ELI'EZER",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 304,
+    "name": "שדה אליהו",
+    "name_en": "SEDE ELIYYAHU",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 2015,
+    "name": "שדי חמד",
+    "name_en": "SEDE HEMED",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 721,
+    "name": "שדה אילן",
+    "name_en": "SEDE ILAN",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 18,
+    "name": "שדה משה",
+    "name_en": "SEDE MOSHE",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 259,
+    "name": "שדה נחום",
+    "name_en": "SEDE NAHUM",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 329,
+    "name": "שדה נחמיה",
+    "name_en": "SEDE NEHEMYA",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 1058,
+    "name": "שדה ניצן",
+    "name_en": "SEDE NIZZAN",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 2057,
+    "name": "שדי תרומות",
+    "name_en": "SEDE TERUMOT",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 739,
+    "name": "שדה עוזיהו",
+    "name_en": "SEDE UZZIYYAHU",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 284,
+    "name": "שדה ורבורג",
+    "name_en": "SEDE WARBURG",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 142,
+    "name": "שדה יעקב",
+    "name_en": "SEDE YA'AQOV",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 2008,
+    "name": "שדה יצחק",
+    "name_en": "SEDE YIZHAQ",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 293,
+    "name": "שדה יואב",
+    "name_en": "SEDE YO'AV",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 2049,
+    "name": "שדה צבי",
+    "name_en": "SEDE ZEVI",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 1031,
+    "name": "שדרות",
+    "name_en": "SEDEROT",
+    "district": "אשקלון",
+    "regional_council": ""
+  },
+  {
+    "code": 27,
+    "name": "שדות מיכה",
+    "name_en": "SEDOT MIKHA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 327,
+    "name": "שדות ים",
+    "name_en": "SEDOT YAM",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 1286,
+    "name": "שגב-שלום",
+    "name_en": "SEGEV-SHALOM",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 2046,
+    "name": "סגולה",
+    "name_en": "SEGULA",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 1132,
+    "name": "שניר",
+    "name_en": "SENIR",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 538,
+    "name": "שעב",
+    "name_en": "SHA'AB",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 4009,
+    "name": "שעל",
+    "name_en": "SHA'AL",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 856,
+    "name": "שעלבים",
+    "name_en": "SHA'ALVIM",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 661,
+    "name": "שער אפרים",
+    "name_en": "SHA'AR EFRAYIM",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 237,
+    "name": "שער העמקים",
+    "name_en": "SHA'AR HAAMAQIM",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 264,
+    "name": "שער הגולן",
+    "name_en": "SHA'AR HAGOLAN",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 921,
+    "name": "שער מנשה",
+    "name_en": "SHA'AR MENASHE",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 3826,
+    "name": "שער שומרון",
+    "name_en": "SHA'AR SHOMRON",
+    "district": "טול כרם",
+    "regional_council": ""
+  },
+  {
+    "code": 306,
+    "name": "שדמות דבורה",
+    "name_en": "SHADMOT DEVORA",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 3578,
+    "name": "שדמות מחולה",
+    "name_en": "SHADMOT MEHOLA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 692,
+    "name": "שפיר",
+    "name_en": "SHAFIR",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 7,
+    "name": "שחר",
+    "name_en": "SHAHAR",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 3868,
+    "name": "שחרית",
+    "name_en": "SHAHARIT",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1266,
+    "name": "שחרות",
+    "name_en": "SHAHARUT",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 1373,
+    "name": "שלווה במדבר",
+    "name_en": "SHALVA BAMIDBAR",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 873,
+    "name": "שלווה",
+    "name_en": "SHALWA",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 432,
+    "name": "שמרת",
+    "name_en": "SHAMERAT",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 366,
+    "name": "שמיר",
+    "name_en": "SHAMIR",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 1287,
+    "name": "שני",
+    "name_en": "SHANI",
+    "district": "באר שבע",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 3649,
+    "name": "שקד",
+    "name_en": "SHAQED",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 292,
+    "name": "שרונה",
+    "name_en": "SHARONA",
+    "district": "כנרת",
+    "regional_council": "הגליל התחתון"
+  },
+  {
+    "code": 398,
+    "name": "שרשרת",
+    "name_en": "SHARSHERET",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 1377,
+    "name": "שבי דרום",
+    "name_en": "SHAVE DAROM",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 3571,
+    "name": "שבי שומרון",
+    "name_en": "SHAVE SHOMERON",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 282,
+    "name": "שבי ציון",
+    "name_en": "SHAVE ZIYYON",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 324,
+    "name": "שאר ישוב",
+    "name_en": "SHE'AR YASHUV",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 555,
+    "name": "שדמה",
+    "name_en": "SHEDEMA",
+    "district": "רחובות",
+    "regional_council": "גדרות"
+  },
+  {
+    "code": 8800,
+    "name": "שפרעם",
+    "name_en": "SHEFAR'AM",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 232,
+    "name": "שפיים",
+    "name_en": "SHEFAYIM",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 846,
+    "name": "שפר",
+    "name_en": "SHEFER",
+    "district": "צפת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 658,
+    "name": "שייח' דנון",
+    "name_en": "SHEIKH DANNUN",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 1160,
+    "name": "שכניה",
+    "name_en": "SHEKHANYA",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 812,
+    "name": "שלומי",
+    "name_en": "SHELOMI",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 439,
+    "name": "שלוחות",
+    "name_en": "SHELUHOT",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 1233,
+    "name": "שקף",
+    "name_en": "SHEQEF",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 1045,
+    "name": "שתולה",
+    "name_en": "SHETULA",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 763,
+    "name": "שתולים",
+    "name_en": "SHETULIM",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 1378,
+    "name": "שיזף",
+    "name_en": "SHEZAF",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 527,
+    "name": "שזור",
+    "name_en": "SHEZOR",
+    "district": "עכו",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 865,
+    "name": "שיבולים",
+    "name_en": "SHIBBOLIM",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 913,
+    "name": "שבלי - אום אל-גנם",
+    "name_en": "SHIBLI",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 1165,
+    "name": "שילת",
+    "name_en": "SHILAT",
+    "district": "רמלה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 3641,
+    "name": "שילה",
+    "name_en": "SHILO",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 3784,
+    "name": "שמעה",
+    "name_en": "SHIM'A",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 1337,
+    "name": "שמשית",
+    "name_en": "SHIMSHIT",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 1197,
+    "name": "נאות סמדר",
+    "name_en": "SHIZZAFON",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 1364,
+    "name": "שלומית",
+    "name_en": "SHLOMIT",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 741,
+    "name": "שואבה",
+    "name_en": "SHO'EVA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1304,
+    "name": "שוהם",
+    "name_en": "SHOHAM",
+    "district": "רמלה",
+    "regional_council": ""
+  },
+  {
+    "code": 614,
+    "name": "שומרה",
+    "name_en": "SHOMERA",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 1265,
+    "name": "שומריה",
+    "name_en": "SHOMERIYYA",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 415,
+    "name": "שוקדה",
+    "name_en": "SHOQEDA",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 1235,
+    "name": "שורשים",
+    "name_en": "SHORASHIM",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 456,
+    "name": "שורש",
+    "name_en": "SHORESH",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 224,
+    "name": "שושנת העמקים",
+    "name_en": "SHOSHANNAT HAAMAQIM",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1102,
+    "name": "צוקי ים",
+    "name_en": "SHOSHANNAT HAAMAQIM(",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 394,
+    "name": "שובל",
+    "name_en": "SHOVAL",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 761,
+    "name": "שובה",
+    "name_en": "SHUVA",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 3872,
+    "name": "שבות רחל",
+    "name_en": "SHVUT RAHEL",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 610,
+    "name": "סתריה",
+    "name_en": "SITRIYYA",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 1238,
+    "name": "סופה",
+    "name_en": "SUFA",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 526,
+    "name": "סולם",
+    "name_en": "SULAM",
+    "district": "עפולה",
+    "regional_council": "בוסתאן אל-מרג'"
+  },
+  {
+    "code": 3756,
+    "name": "סוסיה",
+    "name_en": "SUSEYA",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 752,
+    "name": "תעוז",
+    "name_en": "TA'OZ",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3873,
+    "name": "טל מנשה",
+    "name_en": "TAL MENASHE",
+    "district": "ג'נין",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 462,
+    "name": "טל שחר",
+    "name_en": "TAL SHAHAR",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1181,
+    "name": "טל-אל",
+    "name_en": "TAL-EL",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 2050,
+    "name": "תלמי בילו",
+    "name_en": "TALME BILU",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 2003,
+    "name": "תלמי אלעזר",
+    "name_en": "TALME EL'AZAR",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 1051,
+    "name": "תלמי אליהו",
+    "name_en": "TALME ELIYYAHU",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 744,
+    "name": "תלמי יפה",
+    "name_en": "TALME YAFE",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 727,
+    "name": "תלמי יחיאל",
+    "name_en": "TALME YEHI'EL",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 1237,
+    "name": "תלמי יוסף",
+    "name_en": "TALME YOSEF",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 3788,
+    "name": "טלמון",
+    "name_en": "TALMON",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 8900,
+    "name": "טמרה",
+    "name_en": "TAMRA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 547,
+    "name": "טמרה (יזרעאל)",
+    "name_en": "TAMRA (YIZRE'EL)",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 970,
+    "name": "תראבין א-צאנע (שבט)",
+    "name_en": "TARABIN AS-SANI",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1346,
+    "name": "תראבין א-צאנע(ישוב)",
+    "name_en": "TARABIN AS-SANI",
+    "district": "באר שבע",
+    "regional_council": "אל קסום"
+  },
+  {
+    "code": 778,
+    "name": "תרום",
+    "name_en": "TARUM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 2730,
+    "name": "טייבה",
+    "name_en": "TAYIBE",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 497,
+    "name": "טייבה (בעמק)",
+    "name_en": "TAYIBE(BAEMEQ)",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 2062,
+    "name": "תאשור",
+    "name_en": "TE'ASHUR",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 1214,
+    "name": "טפחות",
+    "name_en": "TEFAHOT",
+    "district": "כנרת",
+    "regional_council": "מרום הגליל"
+  },
+  {
+    "code": 103,
+    "name": "תל עדשים",
+    "name_en": "TEL ADASHIM",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 5000,
+    "name": "תל אביב - יפו",
+    "name_en": "TEL AVIV - YAFO",
+    "district": "תל אביב",
+    "regional_council": ""
+  },
+  {
+    "code": 154,
+    "name": "תל מונד",
+    "name_en": "TEL MOND",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 719,
+    "name": "תל קציר",
+    "name_en": "TEL QAZIR",
+    "district": "כנרת",
+    "regional_council": "עמק הירדן"
+  },
+  {
+    "code": 1054,
+    "name": "תל שבע",
+    "name_en": "TEL SHEVA",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1283,
+    "name": "תל תאומים",
+    "name_en": "TEL TE'OMIM",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 3815,
+    "name": "תל ציון",
+    "name_en": "TEL TSIYON",
+    "district": "ראמאללה",
+    "regional_council": "מטה בנימין"
+  },
+  {
+    "code": 287,
+    "name": "תל יצחק",
+    "name_en": "TEL YIZHAQ",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 84,
+    "name": "תל יוסף",
+    "name_en": "TEL YOSEF",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 1177,
+    "name": "טללים",
+    "name_en": "TELALIM",
+    "district": "באר שבע",
+    "regional_council": "רמת נגב"
+  },
+  {
+    "code": 814,
+    "name": "תלמים",
+    "name_en": "TELAMIM",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 3719,
+    "name": "תלם",
+    "name_en": "TELEM",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 3743,
+    "name": "טנא",
+    "name_en": "TENE",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 2002,
+    "name": "תנובות",
+    "name_en": "TENUVOT",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 3563,
+    "name": "תקוע",
+    "name_en": "TEQOA",
+    "district": "בית לחם",
+    "regional_council": "גוש עציון"
+  },
+  {
+    "code": 665,
+    "name": "תקומה",
+    "name_en": "TEQUMA",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 6700,
+    "name": "טבריה",
+    "name_en": "TIBERIAS",
+    "district": "כנרת",
+    "regional_council": ""
+  },
+  {
+    "code": 2061,
+    "name": "תדהר",
+    "name_en": "TIDHAR",
+    "district": "באר שבע",
+    "regional_council": "בני שמעון"
+  },
+  {
+    "code": 709,
+    "name": "תפרח",
+    "name_en": "TIFRAH",
+    "district": "באר שבע",
+    "regional_council": "מרחבים"
+  },
+  {
+    "code": 163,
+    "name": "תימורים",
+    "name_en": "TIMMORIM",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 1244,
+    "name": "תמרת",
+    "name_en": "TIMRAT",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 2100,
+    "name": "טירת כרמל",
+    "name_en": "TIRAT KARMEL",
+    "district": "חיפה",
+    "regional_council": ""
+  },
+  {
+    "code": 663,
+    "name": "טירת יהודה",
+    "name_en": "TIRAT YEHUDA",
+    "district": "פתח תקווה",
+    "regional_council": "חבל מודיעין"
+  },
+  {
+    "code": 268,
+    "name": "טירת צבי",
+    "name_en": "TIRAT ZEVI",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 2720,
+    "name": "טירה",
+    "name_en": "TIRE",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 10,
+    "name": "תירוש",
+    "name_en": "TIROSH",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3878,
+    "name": "תמרה",
+    "name_en": "TMARA",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 3558,
+    "name": "תומר",
+    "name_en": "TOMER",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 962,
+    "name": "טובא-זנגריה",
+    "name_en": "TUBA-ZANGARIYYE",
+    "district": "צפת",
+    "regional_council": ""
+  },
+  {
+    "code": 498,
+    "name": "טורעאן",
+    "name_en": "TUR'AN",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 1083,
+    "name": "תושיה",
+    "name_en": "TUSHIYYA",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 1172,
+    "name": "תובל",
+    "name_en": "TUVAL",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 446,
+    "name": "אודים",
+    "name_en": "UDIM",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 2710,
+    "name": "אום אל-פחם",
+    "name_en": "UMM AL-FAHM",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 2024,
+    "name": "אום אל-קוטוף",
+    "name_en": "UMM AL-QUTUF",
+    "district": "חדרה",
+    "regional_council": "מנשה"
+  },
+  {
+    "code": 1358,
+    "name": "אום בטין",
+    "name_en": "UMM BATIN",
+    "district": "באר שבע",
+    "regional_council": "אל קסום"
+  },
+  {
+    "code": 957,
+    "name": "עוקבי (בנו עוקבה)",
+    "name_en": "UQBI (BANU UQBA)",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 403,
+    "name": "אורים",
+    "name_en": "URIM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 278,
+    "name": "אושה",
+    "name_en": "USHA",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 826,
+    "name": "עוזה",
+    "name_en": "UZA",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 528,
+    "name": "עוזייר",
+    "name_en": "UZEIR",
+    "district": "נצרת",
+    "regional_council": "אל-בטוף"
+  },
+  {
+    "code": 1133,
+    "name": "ורדון",
+    "name_en": "WARDON",
+    "district": "אשקלון",
+    "regional_council": "יואב"
+  },
+  {
+    "code": 3639,
+    "name": "ורד יריחו",
+    "name_en": "WERED YERIHO",
+    "district": "ירדן )יריחו(",
+    "regional_council": "מגילות ים המלח"
+  },
+  {
+    "code": 1138,
+    "name": "יעד",
+    "name_en": "YA'AD",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 795,
+    "name": "יערה",
+    "name_en": "YA'ARA",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 1117,
+    "name": "יעל",
+    "name_en": "YA'EL",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 577,
+    "name": "יד בנימין",
+    "name_en": "YAD BINYAMIN",
+    "district": "רחובות",
+    "regional_council": "נחל שורק"
+  },
+  {
+    "code": 758,
+    "name": "יד חנה",
+    "name_en": "YAD HANNA",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 1134,
+    "name": "יד השמונה",
+    "name_en": "YAD HASHEMONA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 358,
+    "name": "יד מרדכי",
+    "name_en": "YAD MORDEKHAY",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 775,
+    "name": "יד נתן",
+    "name_en": "YAD NATAN",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 64,
+    "name": "יד רמבם",
+    "name_en": "YAD RAMBAM",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 499,
+    "name": "יפיע",
+    "name_en": "YAFI",
+    "district": "נצרת",
+    "regional_council": ""
+  },
+  {
+    "code": 3566,
+    "name": "יפית",
+    "name_en": "YAFIT",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 798,
+    "name": "יגל",
+    "name_en": "YAGEL",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 96,
+    "name": "יגור",
+    "name_en": "YAGUR",
+    "district": "חיפה",
+    "regional_council": "זבולון"
+  },
+  {
+    "code": 1158,
+    "name": "יהל",
+    "name_en": "YAHEL",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 811,
+    "name": "יכיני",
+    "name_en": "YAKHINI",
+    "district": "אשקלון",
+    "regional_council": "שער הנגב"
+  },
+  {
+    "code": 1295,
+    "name": "יאנוח-ג'ת",
+    "name_en": "YANUH-JAT",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 753,
+    "name": "ינוב",
+    "name_en": "YANUV",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 3647,
+    "name": "יקיר",
+    "name_en": "YAQIR",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 417,
+    "name": "יקום",
+    "name_en": "YAQUM",
+    "district": "השרון",
+    "regional_council": "חוף השרון"
+  },
+  {
+    "code": 2026,
+    "name": "ירדנה",
+    "name_en": "YARDENA",
+    "district": "עפולה",
+    "regional_council": "עמק המעיינות"
+  },
+  {
+    "code": 718,
+    "name": "ירחיב",
+    "name_en": "YARHIV",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 183,
+    "name": "ירקונה",
+    "name_en": "YARQONA",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 575,
+    "name": "יסעור",
+    "name_en": "YAS'UR",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 828,
+    "name": "ישרש",
+    "name_en": "YASHRESH",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 1227,
+    "name": "יתד",
+    "name_en": "YATED",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 2660,
+    "name": "יבנה",
+    "name_en": "YAVNE",
+    "district": "רחובות",
+    "regional_council": ""
+  },
+  {
+    "code": 46,
+    "name": "יבנאל",
+    "name_en": "YAVNE'EL",
+    "district": "כנרת",
+    "regional_council": ""
+  },
+  {
+    "code": 759,
+    "name": "יציץ",
+    "name_en": "YAZIZ",
+    "district": "רמלה",
+    "regional_council": "גזר"
+  },
+  {
+    "code": 1044,
+    "name": "יעף",
+    "name_en": "YE'AF",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 1144,
+    "name": "ידידה",
+    "name_en": "YEDIDA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 233,
+    "name": "כפר ידידיה",
+    "name_en": "YEDIDYA",
+    "district": "השרון",
+    "regional_council": "עמק חפר"
+  },
+  {
+    "code": 409,
+    "name": "יחיעם",
+    "name_en": "YEHI'AM",
+    "district": "עכו",
+    "regional_council": "מטה אשר"
+  },
+  {
+    "code": 9400,
+    "name": "יהוד-מונוסון",
+    "name_en": "YEHUD-MONOSON",
+    "district": "פתח תקווה",
+    "regional_council": ""
+  },
+  {
+    "code": 831,
+    "name": "ירוחם",
+    "name_en": "YEROHAM",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 916,
+    "name": "ישע",
+    "name_en": "YESHA",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 440,
+    "name": "יסודות",
+    "name_en": "YESODOT",
+    "district": "רחובות",
+    "regional_council": "נחל שורק"
+  },
+  {
+    "code": 29,
+    "name": "יסוד המעלה",
+    "name_en": "YESUD HAMA'ALA",
+    "district": "צפת",
+    "regional_council": ""
+  },
+  {
+    "code": 1232,
+    "name": "יבול",
+    "name_en": "YEVUL",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 134,
+    "name": "יפעת",
+    "name_en": "YIF'AT",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 453,
+    "name": "יפתח",
+    "name_en": "YIFTAH",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 2011,
+    "name": "ינון",
+    "name_en": "YINNON",
+    "district": "אשקלון",
+    "regional_council": "באר טוביה"
+  },
+  {
+    "code": 623,
+    "name": "יראון",
+    "name_en": "YIR'ON",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 502,
+    "name": "ירכא",
+    "name_en": "YIRKA",
+    "district": "עכו",
+    "regional_council": ""
+  },
+  {
+    "code": 805,
+    "name": "ישעי",
+    "name_en": "YISH'I",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3607,
+    "name": "ייטב",
+    "name_en": "YITAV",
+    "district": "ירדן )יריחו(",
+    "regional_council": "ערבות הירדן"
+  },
+  {
+    "code": 3749,
+    "name": "יצהר",
+    "name_en": "YIZHAR",
+    "district": "שכם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 452,
+    "name": "יזרעאל",
+    "name_en": "YIZRE'EL",
+    "district": "עפולה",
+    "regional_council": "הגלבוע"
+  },
+  {
+    "code": 1112,
+    "name": "יודפת",
+    "name_en": "YODEFAT",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 3896,
+    "name": "יונדב",
+    "name_en": "YONADAV",
+    "district": "חברון",
+    "regional_council": "הר חברון"
+  },
+  {
+    "code": 4007,
+    "name": "יונתן",
+    "name_en": "YONATAN",
+    "district": "גולן",
+    "regional_council": "גולן"
+  },
+  {
+    "code": 240,
+    "name": "יקנעם עילית",
+    "name_en": "YOQNE'AM ILLIT",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 241,
+    "name": "יקנעם (מושבה)",
+    "name_en": "YOQNE'AM(MOSHAVA)",
+    "district": "עפולה",
+    "regional_council": "מגידו"
+  },
+  {
+    "code": 803,
+    "name": "יושיביה",
+    "name_en": "YOSHIVYA",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 866,
+    "name": "יטבתה",
+    "name_en": "YOTVATA",
+    "district": "באר שבע",
+    "regional_council": "חבל אילות"
+  },
+  {
+    "code": 2009,
+    "name": "יובל",
+    "name_en": "YUVAL",
+    "district": "צפת",
+    "regional_council": "מבואות החרמון"
+  },
+  {
+    "code": 1226,
+    "name": "יובלים",
+    "name_en": "YUVALIM",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 2742,
+    "name": "זבארגה (שבט)",
+    "name_en": "ZABARGA",
+    "district": "באר שבע",
+    "regional_council": ""
+  },
+  {
+    "code": 1079,
+    "name": "צפרירים",
+    "name_en": "ZAFRIRIM",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 594,
+    "name": "צפריה",
+    "name_en": "ZAFRIYYA",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 816,
+    "name": "זנוח",
+    "name_en": "ZANOAH",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 975,
+    "name": "זרזיר",
+    "name_en": "ZARZIR",
+    "district": "עפולה",
+    "regional_council": ""
+  },
+  {
+    "code": 815,
+    "name": "זבדיאל",
+    "name_en": "ZAVDI'EL",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 413,
+    "name": "צאלים",
+    "name_en": "ZE'ELIM",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 8000,
+    "name": "צפת",
+    "name_en": "ZEFAT",
+    "district": "צפת",
+    "regional_council": ""
+  },
+  {
+    "code": 799,
+    "name": "זכריה",
+    "name_en": "ZEKHARYA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 796,
+    "name": "צלפון",
+    "name_en": "ZELAFON",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 1290,
+    "name": "זמר",
+    "name_en": "ZEMER",
+    "district": "השרון",
+    "regional_council": ""
+  },
+  {
+    "code": 818,
+    "name": "זרחיה",
+    "name_en": "ZERAHYA",
+    "district": "אשקלון",
+    "regional_council": "שפיר"
+  },
+  {
+    "code": 2064,
+    "name": "זרועה",
+    "name_en": "ZERU'A",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 612,
+    "name": "צרופה",
+    "name_en": "ZERUFA",
+    "district": "חדרה",
+    "regional_council": "חוף הכרמל"
+  },
+  {
+    "code": 788,
+    "name": "זיתן",
+    "name_en": "ZETAN",
+    "district": "רמלה",
+    "regional_council": "שדות דן"
+  },
+  {
+    "code": 9300,
+    "name": "זכרון יעקב",
+    "name_en": "ZIKHRON YA'AQOV",
+    "district": "חדרה",
+    "regional_council": ""
+  },
+  {
+    "code": 1065,
+    "name": "זמרת",
+    "name_en": "ZIMRAT",
+    "district": "באר שבע",
+    "regional_council": "שדות נגב"
+  },
+  {
+    "code": 613,
+    "name": "ציפורי",
+    "name_en": "ZIPPORI",
+    "district": "עפולה",
+    "regional_council": "עמק יזרעאל"
+  },
+  {
+    "code": 584,
+    "name": "זיקים",
+    "name_en": "ZIQIM",
+    "district": "אשקלון",
+    "regional_council": "חוף אשקלון"
+  },
+  {
+    "code": 1213,
+    "name": "צבעון",
+    "name_en": "ZIV'ON",
+    "district": "צפת",
+    "regional_council": "הגליל העליון"
+  },
+  {
+    "code": 1150,
+    "name": "צופר",
+    "name_en": "ZOFAR",
+    "district": "באר שבע",
+    "regional_council": "הערבה התיכונה"
+  },
+  {
+    "code": 198,
+    "name": "צופית",
+    "name_en": "ZOFIT",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1111,
+    "name": "צופיה",
+    "name_en": "ZOFIYYA",
+    "district": "רחובות",
+    "regional_council": "חבל יבנה"
+  },
+  {
+    "code": 1136,
+    "name": "צוחר",
+    "name_en": "ZOHAR",
+    "district": "באר שבע",
+    "regional_council": "אשכול"
+  },
+  {
+    "code": 44,
+    "name": "זוהר",
+    "name_en": "ZOHAR",
+    "district": "אשקלון",
+    "regional_council": "לכיש"
+  },
+  {
+    "code": 567,
+    "name": "צרעה",
+    "name_en": "ZOR'A",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 465,
+    "name": "צובה",
+    "name_en": "ZOVA",
+    "district": "ירושלים",
+    "regional_council": "מטה יהודה"
+  },
+  {
+    "code": 3791,
+    "name": "צופים",
+    "name_en": "ZUFIN",
+    "district": "טול כרם",
+    "regional_council": "שומרון"
+  },
+  {
+    "code": 1113,
+    "name": "צור הדסה",
+    "name_en": "ZUR HADASSA",
+    "district": "ירושלים",
+    "regional_council": ""
+  },
+  {
+    "code": 276,
+    "name": "צור משה",
+    "name_en": "ZUR MOSHE",
+    "district": "השרון",
+    "regional_council": "לב השרון"
+  },
+  {
+    "code": 1148,
+    "name": "צור נתן",
+    "name_en": "ZUR NATAN",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 1345,
+    "name": "צור יצחק",
+    "name_en": "ZUR YIZHAQ",
+    "district": "פתח תקווה",
+    "regional_council": "דרום השרון"
+  },
+  {
+    "code": 774,
+    "name": "צוריאל",
+    "name_en": "ZURI'EL",
+    "district": "עכו",
+    "regional_council": "מעלה יוסף"
+  },
+  {
+    "code": 1221,
+    "name": "צורית",
+    "name_en": "ZURIT",
+    "district": "עכו",
+    "regional_council": "משגב"
+  },
+  {
+    "code": 1180,
+    "name": "צביה",
+    "name_en": "ZVIYYA",
+    "district": "עכו",
+    "regional_council": "משגב"
+  }
+]
