@@ -4,6 +4,7 @@ export * from './query.ts';
 export * from './buyer.ts';
 export * from './banks.ts';
 export * from './schools.ts';
+export * from './company.ts';
 export * from './transform/common.ts';
 export * from './transform/nadlan.ts';
 export * from './transform/madlan.ts';

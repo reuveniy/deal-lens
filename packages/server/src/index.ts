@@ -21,6 +21,7 @@ import { Recomputer } from './pipeline/recompute.ts';
 import { registerAdminRoutes } from './routes/admin.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerBankRoutes } from './routes/banks.ts';
+import { registerCompanyRoutes } from './routes/company.ts';
 import { registerQueryRoutes } from './routes/query.ts';
 
 // ---- load data before accepting traffic --------------------------------------
@@ -64,6 +65,7 @@ registerAuthRoutes(app);
 registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail });
 registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBankRoutes(app, { mail });
+registerCompanyRoutes(app, { holder });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web
 // app runs via Vite on its own port proxying /api here; the built assets are
