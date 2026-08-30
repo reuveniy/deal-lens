@@ -107,6 +107,29 @@
       "saving": "Verifying…",
       "invalid": "SMTP verification failed — not saved.",
       "hint": "Create an app password at Google Account → Security → App passwords; bank requests are sent from this account."
+    },
+    "google": {
+      "title": "Google OAuth",
+      "hint": "Client id + secret for Sign in with Google",
+      "configured": "Configured",
+      "notConfigured": "Not set — Google sign-in disabled",
+      "clientId": "Client ID",
+      "clientSecret": "Client Secret",
+      "set": "Set",
+      "rotate": "Rotate",
+      "save": "Save",
+      "saving": "Saving…",
+      "clear": "Clear",
+      "redirectHint": "Authorized redirect URI: <origin>/api/auth/google/callback",
+      "source": {
+        "admin": "set in admin",
+        "env": "from env",
+        "none": "—"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "hint": "Keys & credentials"
     }
   },
   "common": {
@@ -311,7 +334,9 @@
     "needPhone": "Enter a valid phone number.",
     "sentOk": "Requests sent to the selected banks.",
     "sentPartial": "Some requests failed — see details.",
-    "close": "Close"
+    "close": "Close",
+    "validate": "Validate",
+    "validating": "Validating…"
   },
   "compare": {
     "title": "Compare areas",
@@ -398,7 +423,8 @@
     "devLogin": "Local dev sign-in",
     "notConfigured": "Sign-in is not configured in this environment.",
     "cancel": "Cancel",
-    "loginFailed": "Sign-in failed, please try again."
+    "loginFailed": "Sign-in failed, please try again.",
+    "logout": "Sign out"
   },
   "schools": {
     "title": "Nearest schools",

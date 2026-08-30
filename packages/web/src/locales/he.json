@@ -107,6 +107,29 @@
       "saving": "מאמת…",
       "invalid": "אימות SMTP נכשל — לא נשמר.",
       "hint": "צרו סיסמת אפליקציה ב-Google Account ← Security ← App passwords ובנקים ישלחו דרך החשבון הזה."
+    },
+    "google": {
+      "title": "התחברות Google (OAuth)",
+      "hint": "מזהה לקוח וסוד לכניסה עם Google",
+      "configured": "מוגדר",
+      "notConfigured": "לא מוגדר — כניסת Google מושבתת",
+      "clientId": "Client ID",
+      "clientSecret": "Client Secret",
+      "set": "הגדרה",
+      "rotate": "החלפה",
+      "save": "שמירה",
+      "saving": "שומר…",
+      "clear": "מחיקה",
+      "redirectHint": "כתובת ה-redirect המורשית: <origin>/api/auth/google/callback",
+      "source": {
+        "admin": "הוגדר בממשק",
+        "env": "מהסביבה",
+        "none": "—"
+      }
+    },
+    "settings": {
+      "title": "הגדרות",
+      "hint": "מפתחות ואישורים"
     }
   },
   "common": {
@@ -311,7 +334,9 @@
     "needPhone": "הזינו מספר טלפון תקין.",
     "sentOk": "הבקשות נשלחו לבנקים שנבחרו.",
     "sentPartial": "חלק מהבקשות נכשלו — ראו פירוט.",
-    "close": "סגירה"
+    "close": "סגירה",
+    "validate": "אימות",
+    "validating": "מאמת…"
   },
   "compare": {
     "title": "השוואת אזורים",
@@ -398,7 +423,8 @@
     "devLogin": "התחברות מקומית (פיתוח)",
     "notConfigured": "התחברות אינה מוגדרת בסביבה זו.",
     "cancel": "ביטול",
-    "loginFailed": "ההתחברות נכשלה, נסו שוב."
+    "loginFailed": "ההתחברות נכשלה, נסו שוב.",
+    "logout": "התנתקות"
   },
   "schools": {
     "title": "מוסדות חינוך קרובים",

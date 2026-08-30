@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
+import type { GoogleConfigManager } from '../auth/googleConfig.ts';
 import { issueSession, readSession } from '../auth/session.ts';
 import { config } from '../config.ts';
 
@@ -8,8 +9,8 @@ const RETURN_COOKIE = 'dl_oauth_return';
 const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
 
-function googleConfigured(): boolean {
-  return Boolean(config.googleClientId && config.googleClientSecret);
+export interface AuthDeps {
+  googleConfig: GoogleConfigManager;
 }
 
 function redirectUri(): string {
@@ -34,13 +35,15 @@ function decodeIdToken(idToken: string): { email?: string; email_verified?: bool
   }
 }
 
-export function registerAuthRoutes(app: FastifyInstance): void {
+export function registerAuthRoutes(app: FastifyInstance, deps: AuthDeps): void {
+  const { googleConfig } = deps;
+
   app.get('/api/auth/me', async (request) => {
     const session = readSession(request);
     return {
       email: session?.email ?? null,
       isAdmin: session ? config.adminEmails.includes(session.email.toLowerCase()) : false,
-      googleEnabled: googleConfigured(),
+      googleEnabled: googleConfig.configured(),
       devLoginEnabled: config.devAdmin,
     };
   });
@@ -50,46 +53,52 @@ export function registerAuthRoutes(app: FastifyInstance): void {
     return { ok: true };
   });
 
-  // Google OIDC authorization-code flow.
-  if (googleConfigured()) {
-    app.get('/api/auth/google/start', async (request, reply) => {
-      const state = randomBytes(16).toString('hex');
-      const returnTo = safeReturn((request.query as { returnTo?: string }).returnTo);
-      const cookieOpts = {
-        httpOnly: true,
-        sameSite: 'lax' as const,
-        secure: process.env.NODE_ENV === 'production',
-        path: '/',
-        maxAge: 600,
-      };
-      reply.setCookie(STATE_COOKIE, state, cookieOpts);
-      reply.setCookie(RETURN_COOKIE, returnTo, cookieOpts);
-      const params = new URLSearchParams({
-        client_id: config.googleClientId as string,
-        redirect_uri: redirectUri(),
-        response_type: 'code',
-        scope: 'openid email',
-        state,
-        prompt: 'select_account',
-      });
-      return reply.redirect(`${GOOGLE_AUTH}?${params.toString()}`);
+  // Google OIDC authorization-code flow. Registered unconditionally and gated at
+  // request time on googleConfig.configured(), so credentials set from /admin
+  // take effect without a restart.
+  app.get('/api/auth/google/start', async (request, reply) => {
+    const clientId = googleConfig.clientId();
+    if (!clientId || !googleConfig.configured()) {
+      return reply.redirect(
+        `${safeReturn((request.query as { returnTo?: string }).returnTo)}?login=unavailable`,
+      );
+    }
+    const state = randomBytes(16).toString('hex');
+    const returnTo = safeReturn((request.query as { returnTo?: string }).returnTo);
+    const cookieOpts = {
+      httpOnly: true,
+      sameSite: 'lax' as const,
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: 600,
+    };
+    reply.setCookie(STATE_COOKIE, state, cookieOpts);
+    reply.setCookie(RETURN_COOKIE, returnTo, cookieOpts);
+    const params = new URLSearchParams({
+      client_id: clientId,
+      redirect_uri: redirectUri(),
+      response_type: 'code',
+      scope: 'openid email',
+      state,
+      prompt: 'select_account',
     });
+    return reply.redirect(`${GOOGLE_AUTH}?${params.toString()}`);
+  });
 
-    app.get('/api/auth/google/callback', async (request, reply) => {
-      const q = request.query as { code?: string; state?: string };
-      const expectedState = request.cookies[STATE_COOKIE];
-      const returnTo = safeReturn(request.cookies[RETURN_COOKIE]);
-      reply.clearCookie(STATE_COOKIE, { path: '/' });
-      reply.clearCookie(RETURN_COOKIE, { path: '/' });
-      if (!q.code || !q.state || !expectedState || q.state !== expectedState) {
-        return reply.redirect(`${returnTo}?login=failed`);
-      }
-      const email = await exchangeCode(q.code, app);
-      if (!email) return reply.redirect(`${returnTo}?login=failed`);
-      issueSession(reply, email);
-      return reply.redirect(returnTo);
-    });
-  }
+  app.get('/api/auth/google/callback', async (request, reply) => {
+    const q = request.query as { code?: string; state?: string };
+    const expectedState = request.cookies[STATE_COOKIE];
+    const returnTo = safeReturn(request.cookies[RETURN_COOKIE]);
+    reply.clearCookie(STATE_COOKIE, { path: '/' });
+    reply.clearCookie(RETURN_COOKIE, { path: '/' });
+    if (!q.code || !q.state || !expectedState || q.state !== expectedState) {
+      return reply.redirect(`${returnTo}?login=failed`);
+    }
+    const email = await exchangeCode(q.code, googleConfig, app);
+    if (!email) return reply.redirect(`${returnTo}?login=failed`);
+    issueSession(reply, email);
+    return reply.redirect(returnTo);
+  });
 
   // Local development only: an explicit opt-in bypass when Google is not wired up.
   if (config.devAdmin) {
@@ -103,15 +112,22 @@ export function registerAuthRoutes(app: FastifyInstance): void {
   }
 }
 
-async function exchangeCode(code: string, app: FastifyInstance): Promise<string | null> {
+async function exchangeCode(
+  code: string,
+  googleConfig: GoogleConfigManager,
+  app: FastifyInstance,
+): Promise<string | null> {
+  const clientId = googleConfig.clientId();
+  const clientSecret = googleConfig.clientSecret();
+  if (!clientId || !clientSecret) return null;
   try {
     const res = await fetch(GOOGLE_TOKEN, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
         code,
-        client_id: config.googleClientId as string,
-        client_secret: config.googleClientSecret as string,
+        client_id: clientId,
+        client_secret: clientSecret,
         redirect_uri: redirectUri(),
         grant_type: 'authorization_code',
       }),

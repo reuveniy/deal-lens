@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { AccountMenu } from './components/AccountMenu';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { PersonaNav } from './components/PersonaNav';
 import { AdminPage } from './pages/admin/AdminPage';
@@ -36,8 +37,9 @@ function Header() {
         <span className="font-display text-lg font-bold">{t('brand')}</span>
       </Link>
       <PersonaNav />
-      <div className="ms-auto">
+      <div className="ms-auto flex items-center gap-3">
         <LanguageSwitcher />
+        <AccountMenu />
       </div>
     </header>
   );

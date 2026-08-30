@@ -34,9 +34,10 @@ export function SendToBanksModal({
     mutationFn: (f: File) => api.uploadDocument(f),
     onSuccess: (r) => setDocCount(r.uploaded),
   });
-  const grant = useMutation({
-    mutationFn: api.grantDelegation,
+  const validate = useMutation({
+    mutationFn: api.validateDelegation,
     onSuccess: () => delegation.refetch(),
+    onError: () => delegation.refetch(),
   });
   const send = useMutation({ mutationFn: api.sendToBanks });
 
@@ -194,21 +195,20 @@ export function SendToBanksModal({
                     <div className="rounded-lg bg-line-soft px-3 py-2 text-[12.5px] leading-relaxed">
                       {t('sendbank.delegationHelp', { sender: d.senderAddress ?? '—' })}
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => grant.mutate()}
-                        className="rounded-lg border border-line px-3 py-1.5 text-[13px] font-medium"
+                        onClick={() => validate.mutate()}
+                        disabled={validate.isPending}
+                        className="rounded-lg border border-line px-3 py-1.5 text-[13px] font-medium disabled:opacity-50"
                       >
-                        {t('sendbank.grant')}
+                        {validate.isPending ? t('sendbank.validating') : t('sendbank.validate')}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => delegation.refetch()}
-                        className="rounded-lg border border-line px-3 py-1.5 text-[13px] font-medium"
-                      >
-                        {t('sendbank.verify')}
-                      </button>
+                      {validate.isError ? (
+                        <span className="text-[12px] text-danger">
+                          {t('sendbank.notConfigured')}
+                        </span>
+                      ) : null}
                     </div>
                   </div>
                 )}

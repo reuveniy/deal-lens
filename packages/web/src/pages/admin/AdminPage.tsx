@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError, api } from '../../api/client';
 import { FlagsTable } from '../../components/FlagsTable';
+import { GoogleOAuthPanel } from '../../components/GoogleOAuthPanel';
 import { LlmKeyPanel } from '../../components/LlmKeyPanel';
 import { MailPanel } from '../../components/MailPanel';
 import { Panel } from '../../components/Panel';
@@ -142,36 +143,43 @@ export function AdminPage() {
           </div>
         </Panel>
 
-        <LlmKeyPanel
-          status={
-            llmKey.data ?? {
-              provider: o.llm.provider,
-              keyLast4: o.llm.keyLast4,
-              validatedAt: o.llm.validatedAt,
-              valid: null,
-              keyKind: null,
-              workspaceId: null,
-            }
-          }
-          onRotate={async (provider, apiKey, workspaceId) => {
-            try {
-              await api.rotateLlmKey(provider, apiKey, workspaceId);
-              invalidate();
-              return 'ok';
-            } catch (err) {
-              if (err instanceof ApiError && err.status === 422) {
-                const body = err.body as { status?: { failureReason?: string } } | null;
-                return body?.status?.failureReason === 'workspace_required'
-                  ? 'workspace_required'
-                  : 'invalid';
+        {/* Settings column: keys & credentials, one card each (extensible). */}
+        <div className="flex flex-col gap-4">
+          <div className="flex items-baseline gap-2">
+            <h2 className="font-display text-[15px] font-semibold">{t('admin.settings.title')}</h2>
+            <span className="text-[11.5px] text-faint">{t('admin.settings.hint')}</span>
+          </div>
+          <LlmKeyPanel
+            status={
+              llmKey.data ?? {
+                provider: o.llm.provider,
+                keyLast4: o.llm.keyLast4,
+                validatedAt: o.llm.validatedAt,
+                valid: null,
+                keyKind: null,
+                workspaceId: null,
               }
-              throw err;
             }
-          }}
-        />
+            onRotate={async (provider, apiKey, workspaceId) => {
+              try {
+                await api.rotateLlmKey(provider, apiKey, workspaceId);
+                invalidate();
+                return 'ok';
+              } catch (err) {
+                if (err instanceof ApiError && err.status === 422) {
+                  const body = err.body as { status?: { failureReason?: string } } | null;
+                  return body?.status?.failureReason === 'workspace_required'
+                    ? 'workspace_required'
+                    : 'invalid';
+                }
+                throw err;
+              }
+            }}
+          />
+          <MailPanel />
+          <GoogleOAuthPanel />
+        </div>
       </div>
-
-      <MailPanel />
 
       <Panel title={t('admin.scraper.title')}>
         <FlagsTable flags={flags.data?.flags ?? []} onUnflag={(id) => unflag.mutate(id)} />

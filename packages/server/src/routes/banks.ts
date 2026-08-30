@@ -48,15 +48,20 @@ export function registerBankRoutes(app: FastifyInstance, deps: BankDeps): void {
     };
   });
 
-  // The user grants send-on-behalf (a consent gesture; the real transport is the
-  // platform Gmail with Reply-To the user). Requires login.
-  app.post('/api/mortgage/delegation/grant', async (request, reply) => {
+  // Validate send-on-behalf — the buyer does NOT self-approve. Delegation is
+  // granted only when the system can verify the prerequisites: the buyer signed
+  // in with a Google-verified email (so we have a real Reply-To identity) AND the
+  // platform sender is configured. The transport is the platform Gmail with
+  // Reply-To the buyer, so no manual approval gesture is offered.
+  app.post('/api/mortgage/delegation/validate', async (request, reply) => {
     const email = requireUser(request);
     if (!email) return reply.code(401).send({ error: 'not_authenticated' });
+    if (!mail.configured())
+      return reply.code(503).send({ granted: false, reason: 'platform_not_configured' });
     const all = grants.load();
     all[email] = { granted: true, phone: all[email]?.phone ?? null, docs: all[email]?.docs ?? [] };
     grants.save(all);
-    return { granted: true };
+    return { granted: true, validated: true };
   });
 
   // Upload one salary document (PDF/scan). Requires login + multipart.

@@ -1,6 +1,7 @@
 import { LlmKeyUpdateSchema, type Overview, SourceIdSchema } from '@deallens/shared';
 import type { FastifyInstance } from 'fastify';
 import type { ScraperTracker } from '../antiscrape/tracker.ts';
+import type { GoogleConfigManager } from '../auth/googleConfig.ts';
 import { requireAdmin } from '../auth/session.ts';
 import type { StoreHolder } from '../engine/store.ts';
 import type { LlmKeyManager } from '../llm/keys.ts';
@@ -15,10 +16,11 @@ export interface AdminDeps {
   keys: LlmKeyManager;
   tracker: ScraperTracker;
   mail: MailSender;
+  googleConfig: GoogleConfigManager;
 }
 
 export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void {
-  const { holder, recomputer, keys, tracker, mail } = deps;
+  const { holder, recomputer, keys, tracker, mail, googleConfig } = deps;
 
   // every admin route is gated
   app.addHook('onRequest', async (request, reply) => {
@@ -119,6 +121,19 @@ export function registerAdminRoutes(app: FastifyInstance, deps: AdminDeps): void
     if (!ok) return reply.code(422).send({ error: 'smtp_verification_failed' });
     return { configured: true, address: mail.address() };
   });
+
+  // Google OIDC credentials — settable at runtime (spec §6). The secret never
+  // leaves the server; status carries only the client-id last-4.
+  app.get('/api/admin/google-oauth', async () => googleConfig.status());
+
+  app.post('/api/admin/google-oauth', async (request, reply) => {
+    const body = request.body as { clientId?: string; clientSecret?: string };
+    if (!body?.clientId?.trim() || !body?.clientSecret?.trim())
+      return reply.code(400).send({ error: 'invalid_request' });
+    return googleConfig.set(body.clientId, body.clientSecret);
+  });
+
+  app.delete('/api/admin/google-oauth', async () => googleConfig.clear());
 
   app.post('/api/admin/reload', async () => {
     recomputer.reloadStore();

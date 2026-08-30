@@ -100,6 +100,21 @@ export const api = {
     }>('/api/auth/me'),
   devLogin: () => request<{ email: string }>('/api/auth/dev-login', { method: 'POST', body: '{}' }),
   logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST', body: '{}' }),
+  googleOAuthConfig: () =>
+    request<{
+      configured: boolean;
+      clientIdLast4: string | null;
+      hasSecret: boolean;
+      updatedAt: string | null;
+      source: 'admin' | 'env' | 'none';
+    }>('/api/admin/google-oauth'),
+  setGoogleOAuth: (clientId: string, clientSecret: string) =>
+    request<{ configured: boolean }>('/api/admin/google-oauth', {
+      method: 'POST',
+      body: JSON.stringify({ clientId, clientSecret }),
+    }),
+  clearGoogleOAuth: () =>
+    request<{ configured: boolean }>('/api/admin/google-oauth', { method: 'DELETE' }),
   /** Full-page redirect target that starts the Google OAuth flow. */
   googleLoginUrl: (returnTo: string) =>
     `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`,
@@ -133,8 +148,10 @@ export const api = {
     }),
   banks: () => request<{ banks: Bank[] }>('/api/banks'),
   delegation: () => request<DelegationStatus>('/api/mortgage/delegation'),
-  grantDelegation: () =>
-    request<{ granted: boolean }>('/api/mortgage/delegation/grant', { method: 'POST' }),
+  validateDelegation: () =>
+    request<{ granted: boolean; validated?: boolean }>('/api/mortgage/delegation/validate', {
+      method: 'POST',
+    }),
   uploadDocument: (file: File) => {
     const fd = new FormData();
     fd.append('file', file);

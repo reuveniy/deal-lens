@@ -5,6 +5,7 @@ import fastifyMultipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
 import Fastify from 'fastify';
 import { ScraperTracker } from './antiscrape/tracker.ts';
+import { GoogleConfigManager } from './auth/googleConfig.ts';
 import { REPO_ROOT, config } from './config.ts';
 import { StoreHolder, loadStore } from './engine/store.ts';
 import { LlmKeyManager } from './llm/keys.ts';
@@ -35,6 +36,10 @@ const keys = new LlmKeyManager(config.stateDir, {
 });
 const tracker = new ScraperTracker(config.stateDir);
 const mail = new MailSender(config.stateDir);
+const googleConfig = new GoogleConfigManager(config.stateDir, {
+  clientId: config.googleClientId,
+  clientSecret: config.googleClientSecret,
+});
 
 // ---- app server ---------------------------------------------------------------
 const app = Fastify({ logger: true });
@@ -60,8 +65,8 @@ app.get('/api/health', async () => ({
   swappedAt: holder.swappedAt,
 }));
 
-registerAuthRoutes(app);
-registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail });
+registerAuthRoutes(app, { googleConfig });
+registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail, googleConfig });
 registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBankRoutes(app, { mail });
 
