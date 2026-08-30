@@ -117,6 +117,127 @@ plus auto-generated neighborhood reports. Zillow/Redfin/Realtor.com all shipped
 ChatGPT-style search in 2025; nobody has it over Israeli *closed-deal* data — and
 Hebrew-native querying is itself a differentiator.
 
+## 4. 20 LLM-native product ideas (challenge-fit)
+
+The ideas above go beyond statistics; this section is filtered specifically for the
+challenge's constraints: the LLM must do real work (not summarize), everything must be
+grounded in the data, Hebrew/RTL, cheap at 10k requests/day, resilient to model failure,
+and buildable in ~5 focused hours. For each idea, the key line is *what the LLM actually
+does* — that's the axis being evaluated.
+
+### A. Conversational / language-as-interface — the LLM translates between Hebrew and computation
+
+**1. "שאל את העסקאות" — NL-to-query analyst.** User asks in free Hebrew ("כמה שילמו על
+4 חדרים עם ממ"ד בחולון ב-2025?"); the LLM compiles the question into a structured
+query/filter spec, deterministic code executes it on the CSV, and the LLM narrates only
+the returned numbers. Grounded by construction — the model never sees prices it didn't
+get back. **The strongest fit for all 7 constraints.**
+
+**2. Comps report generator.** User describes a property in plain Hebrew; LLM extracts
+structured attributes, code finds the k nearest comparable deals, LLM writes the
+appraiser-style comps memo citing each deal by ID. LLM does extraction + professional
+writing; the math stays in code.
+
+**3. Buyer requirement translator.** Buyer writes a messy paragraph of wants ("קרוב
+להורים בראשון, חשוב מעלית, עד 2.5 מיליון"); LLM converts it to hard/soft constraints,
+code scores all deals as "what your money actually bought people like you," and the LLM
+explains the trade-offs (e.g., "בתקציב שלך ויתרו בדרך כלל על חניה").
+
+**4. Negotiation brief ("תיק משא ומתן").** Given a target asking price, code computes
+where it sits versus comparable closed deals; LLM drafts the buyer's negotiation script
+in Hebrew with every claim footnoted to a deal ID. Refuses to argue when comps are too
+few — which satisfies the no-unsupported-claims constraint visibly.
+
+**5. "Explain this deal" anomaly explainer.** Code flags statistical outliers (price/sqm
+far off the neighborhood median); LLM generates ranked *hypotheses* (data error, garden
+apartment, distressed sale) explicitly labeled as hypotheses vs. facts. Demonstrates the
+grounded/ungrounded boundary in the UI itself.
+
+### B. Reports & documents — the LLM writes over precomputed numbers (cheapest at 10k/day)
+
+**6. Neighborhood one-pager generator.** Precompute stats per (city, neighborhood); LLM
+renders a Hebrew market brief per area, cached — 10k requests hit ~40 cached pages,
+near-zero marginal cost. A great cost-economics story for the architecture session.
+
+**7. First-buyer reality check ("מחיר למשתכן reality check").** Interactive Hebrew
+explainer where the LLM answers "what does X₪ buy me" strictly from bucketed data,
+teaching first-time buyers which trade-offs are normal at each budget tier.
+
+**8. Seller's pricing memo.** Seller enters their apartment's attributes; code produces
+an estimate + confidence band (the existing AVM does this), and the LLM writes the
+justification memo *and* an honest caveats section sized to the confidence width —
+narrow band gets assertive language, wide band gets hedged language. LLM output style
+driven by statistics is a strong "the model does real work" story.
+
+**9. Yearly market retrospective ("דו"ח שוק 2024–2025").** Code computes trends by
+city/type; LLM writes a journalist-grade Hebrew report with charts, regenerated only
+when data changes. One URL, fully static-servable, survives model downtime trivially.
+
+**10. Listing-ad writer with a truth constraint.** Agent inputs a property; LLM writes
+the Yad2/Madlan-style ad but is *only allowed* claims verifiable from the input + comp
+data ("מתחת למחיר השוק ב-7% לפי 12 עסקאות"). A hallucination-suppression showcase.
+
+### C. Scoring & judgment — the LLM as classifier/judge with structured output
+
+**11. Fair-Deal Score with LLM-written verdicts.** Code scores each deal against its
+comp cohort; LLM assigns one of a fixed set of Hebrew verdicts + a two-sentence
+rationale, constrained to structured output so it can't invent numbers.
+
+**12. Data-quality auditor.** LLM reviews rows flagged by rule-based checks (floor >
+total_floors, impossible price/sqm, year_built vs. condition mismatch) and classifies
+each as data-entry error / plausible edge case / needs-human, with reasoning. Directly
+answers the brief's "the data is real-world shaped, we didn't clean it."
+
+**13. Renovation arbitrage finder.** Code computes the "דורש שיפוץ vs. משופץ" price gap
+per neighborhood; LLM writes per-property renovation-ROI verdicts and explains which
+gaps are statistically meaningful vs. noise (small n).
+
+**14. Safe-room (ממ"ד) premium explorer.** Code isolates the safe-room price premium
+per area; LLM answers "is it worth paying for" per user context — very Israeli,
+post-war relevant, and the premium math is genuinely non-obvious.
+
+**15. Urban-renewal candidate ranker.** Code filters old (pre-1980), low-rise,
+no-elevator buildings; LLM writes the "why this street profile fits pinui-binui"
+reasoning per cluster, clearly labeled as inference from building attributes, not fact.
+
+### D. Interactive / agentic — more ambitious; some exceed 5h unless cut down
+
+**16. Comparison duel ("מה עדיף?").** User picks any two deals or two neighborhoods;
+code computes a diff table, LLM argues both sides then gives a verdict tied to stated
+user priorities. Fun demo, cheap tokens.
+
+**17. Budget simulator chat.** Multi-turn: user adjusts budget/rooms/city; each turn
+the LLM re-plans a query, code re-runs, LLM narrates the deltas ("הוספת דרישת מעלית
+עלתה לך ~180 אלף לפי הנתונים").
+
+**18. Deal alert composer.** User states a standing interest in Hebrew; LLM compiles it
+into a stored filter, and a periodic job has the LLM write personalized alert digests
+when matching deals appear (simulate arrival by streaming the CSV by deal_date). Shows
+productionizing instinct.
+
+**19. "Teach me the market" tutor.** Guided Hebrew Q&A where the LLM quizzes the user
+on the real data ("נחש כמה עולה מ"ר בנאות שקמה") and corrects them with actual numbers —
+LLM generates questions and grades answers; the data supplies all ground truth.
+
+**20. Broker copilot API.** One endpoint: POST a property JSON, get back comps,
+estimate, confidence band, and an LLM-written Hebrew summary with citation IDs — the
+Comps-as-a-Service idea from section 3, but with the LLM layer as the product. Easy to
+show cost-per-call math at 10k/day.
+
+### Recommendation
+
+Build **#1 as the spine** and get **#2, #6, and #8 nearly free** on top of it — they
+share one architecture: LLM compiles Hebrew → structured query, deterministic code
+computes on the rows, LLM narrates only returned values, with per-neighborhood caching.
+That architecture is itself the answer to four of the seven constraints (grounding,
+cost, fallback — cached/deterministic results still render when the model is down — and
+"the LLM does real work"), and it reuses the AVM already committed.
+
+**Caution:** with ~520 rows, any idea slicing by (neighborhood × rooms × condition)
+hits cells with n<5 constantly. Whatever gets built, the "I don't have enough data to
+say" path should be a first-class, visible feature — constraint 5 turned into a selling
+point at the demo.
+
 ## Sources
 - https://zillow.mediaroom.com/2025-07-15-Summer-just-got-hotter-Zillow-debuts-five-powerful-new-features
 - https://www.zillowgroup.com/news/zillow-showcase-brings-listings-to-life/
