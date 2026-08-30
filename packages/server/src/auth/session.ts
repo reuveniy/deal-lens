@@ -48,7 +48,7 @@ export function readSession(request: FastifyRequest): Session | null {
 /** Route guard: admin = valid session + allowlisted email. */
 export function requireAdmin(request: FastifyRequest, reply: FastifyReply): boolean {
   const session = readSession(request);
-  if (!session || !config.adminEmails.includes(session.email.toLowerCase())) {
+  if (!session || !config.adminEmails.includes(session.email.trim().toLowerCase())) {
     reply.code(session ? 403 : 401).send({ error: session ? 'not_admin' : 'not_authenticated' });
     return false;
   }

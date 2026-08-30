@@ -46,14 +46,6 @@ export function MortgagePage() {
   const me = useQuery({ queryKey: ['me'], queryFn: api.me });
   const [sendOpen, setSendOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
-  const devLogin = useMutation({
-    mutationFn: api.devLogin,
-    onSuccess: async () => {
-      await me.refetch();
-      setLoginOpen(false);
-      setSendOpen(true);
-    },
-  });
 
   // The Google callback returns to this page with ?login=failed on error.
   const loginFailed = new URLSearchParams(window.location.search).get('login') === 'failed';
@@ -211,8 +203,6 @@ export function MortgagePage() {
             onClose={() => setLoginOpen(false)}
             returnTo="/buy/mortgage"
             googleEnabled={me.data?.googleEnabled ?? false}
-            devLoginEnabled={me.data?.devLoginEnabled ?? false}
-            onDevLogin={() => devLogin.mutate()}
             failed={loginFailed}
           />
           <SendToBanksModal open={sendOpen} budget={r.budget} onClose={() => setSendOpen(false)} />

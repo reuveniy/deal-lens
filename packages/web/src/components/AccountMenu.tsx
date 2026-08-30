@@ -11,7 +11,6 @@ import { GoogleSignInButton } from './GoogleSignInButton';
 export function AccountMenu() {
   const { t } = useTranslation();
   const me = useQuery({ queryKey: ['me'], queryFn: api.me });
-  const devLogin = useMutation({ mutationFn: api.devLogin, onSuccess: () => me.refetch() });
   const logout = useMutation({ mutationFn: api.logout, onSuccess: () => me.refetch() });
 
   const returnTo =
@@ -34,19 +33,7 @@ export function AccountMenu() {
     );
   }
 
-  if (me.data && !me.data.googleEnabled && me.data.devLoginEnabled) {
-    return (
-      <button
-        type="button"
-        onClick={() => devLogin.mutate()}
-        className="rounded-lg border border-line px-3 py-1.5 text-[12.5px] font-medium"
-      >
-        {t('auth.devLogin')}
-      </button>
-    );
-  }
-
-  // Default: the Google sign-in button. When Google isn't configured the link
-  // routes to a graceful "unavailable" redirect, so it's safe to always show.
+  // Google is the only sign-in. When it isn't configured the link routes to a
+  // graceful "unavailable" redirect, so it's safe to always show.
   return <GoogleSignInButton href={api.googleLoginUrl(returnTo)} />;
 }

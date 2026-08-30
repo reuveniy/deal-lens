@@ -45,7 +45,6 @@ export const SignedOut: StoryObj<typeof WorkbenchPage> = {
           email: null,
           isAdmin: false,
           googleEnabled: true,
-          devLoginEnabled: false,
         },
       });
       return <Story />;

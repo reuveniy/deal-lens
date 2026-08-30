@@ -23,14 +23,6 @@ export const config = {
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean),
 
-  // Local development only: NEVER set in production. POST /api/auth/dev-login
-  // grants a signed-in NON-admin session (for premium/buyer testing) without
-  // Google — it deliberately does NOT open /admin, which requires Google login.
-  devAdmin: process.env.DEV_ADMIN === '1',
-
-  // The email dev-login signs in as — intentionally NOT on the admin allowlist.
-  devLoginEmail: process.env.DEV_LOGIN_EMAIL ?? 'dev@localhost',
-
   sessionSecret: process.env.SESSION_SECRET ?? 'dev-only-secret-change-me',
 
   // Google OIDC (Sign in with Google). All three must be set to enable the

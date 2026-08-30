@@ -4,25 +4,20 @@ import { api } from '../api/client';
 import { GoogleSignInButton } from './GoogleSignInButton';
 
 /**
- * Blocks a premium action behind sign-in. Google is the primary path; when
- * Google OAuth is not configured (local dev) the opt-in dev-login is offered
- * instead, and when neither is available the gate says so honestly.
+ * Blocks a premium action behind sign-in. Google is the only login; when Google
+ * OAuth isn't configured the gate says so honestly.
  */
 export function LoginGate({
   open,
   onClose,
   returnTo,
   googleEnabled,
-  devLoginEnabled,
-  onDevLogin,
   failed,
 }: {
   open: boolean;
   onClose: () => void;
   returnTo: string;
   googleEnabled: boolean;
-  devLoginEnabled: boolean;
-  onDevLogin: () => void;
   failed?: boolean;
 }) {
   const { t } = useTranslation();
@@ -46,14 +41,6 @@ export function LoginGate({
           <div className="flex flex-col gap-2">
             {googleEnabled ? (
               <GoogleSignInButton href={api.googleLoginUrl(returnTo)} />
-            ) : devLoginEnabled ? (
-              <button
-                type="button"
-                onClick={onDevLogin}
-                className="rounded-xl border border-line bg-white px-5 py-2.5 text-[14px] font-medium text-ink"
-              >
-                {t('auth.devLogin')}
-              </button>
             ) : (
               <div className="rounded-lg border border-premium-line bg-premium-tint px-3 py-2 text-[13px] text-premium">
                 {t('auth.notConfigured')}

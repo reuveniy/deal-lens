@@ -138,9 +138,7 @@ export const api = {
       email: string | null;
       isAdmin: boolean;
       googleEnabled: boolean;
-      devLoginEnabled: boolean;
     }>('/api/auth/me'),
-  devLogin: () => request<{ email: string }>('/api/auth/dev-login', { method: 'POST', body: '{}' }),
   logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST', body: '{}' }),
   googleOAuthConfig: () =>
     request<{

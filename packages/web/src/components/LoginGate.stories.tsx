@@ -4,24 +4,10 @@ import { LoginGate } from './LoginGate';
 const meta: Meta<typeof LoginGate> = {
   component: LoginGate,
   title: 'Auth/LoginGate',
-  args: {
-    open: true,
-    onClose: () => {},
-    returnTo: '/buy/mortgage',
-    onDevLogin: () => {},
-  },
+  args: { open: true, onClose: () => {}, returnTo: '/buy/mortgage' },
 };
 export default meta;
 
-export const Google: StoryObj<typeof LoginGate> = {
-  args: { googleEnabled: true, devLoginEnabled: false },
-};
-export const DevFallback: StoryObj<typeof LoginGate> = {
-  args: { googleEnabled: false, devLoginEnabled: true },
-};
-export const NotConfigured: StoryObj<typeof LoginGate> = {
-  args: { googleEnabled: false, devLoginEnabled: false },
-};
-export const Failed: StoryObj<typeof LoginGate> = {
-  args: { googleEnabled: true, devLoginEnabled: false, failed: true },
-};
+export const Google: StoryObj<typeof LoginGate> = { args: { googleEnabled: true } };
+export const NotConfigured: StoryObj<typeof LoginGate> = { args: { googleEnabled: false } };
+export const Failed: StoryObj<typeof LoginGate> = { args: { googleEnabled: true, failed: true } };
