@@ -3,7 +3,7 @@ import path from 'node:path';
 import fastifyCookie from '@fastify/cookie';
 import fastifyMultipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
-import Fastify from 'fastify';
+import Fastify, { type FastifyInstance } from 'fastify';
 import { ScraperTracker } from './antiscrape/tracker.ts';
 import { GoogleConfigManager } from './auth/googleConfig.ts';
 import { REPO_ROOT, config } from './config.ts';
@@ -23,6 +23,7 @@ import { registerAdminRoutes } from './routes/admin.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerBankRoutes } from './routes/banks.ts';
 import { registerQueryRoutes } from './routes/query.ts';
+import { ensureSelfSignedCert } from './tls.ts';
 
 // ---- load data before accepting traffic --------------------------------------
 const { store, files, dropped } = loadStore(config.dataDir);
@@ -42,7 +43,17 @@ const googleConfig = new GoogleConfigManager(config.stateDir, {
 });
 
 // ---- app server ---------------------------------------------------------------
-const app = Fastify({ logger: true });
+// HTTPS with a self-signed cert by default (HTTP_ONLY=1 to opt out, e.g. behind
+// a TLS-terminating proxy). Falls back to HTTP if openssl/cert is unavailable.
+const tls = config.https ? ensureSelfSignedCert(config.stateDir) : null;
+// The https option infers a secure-server instance type; cast back to the
+// default FastifyInstance so route registrars typed for it stay compatible.
+const app: FastifyInstance = tls
+  ? (Fastify({
+      logger: true,
+      https: { key: tls.key, cert: tls.cert },
+    }) as unknown as FastifyInstance)
+  : Fastify({ logger: true });
 await app.register(fastifyCookie);
 await app.register(fastifyMultipart, { limits: { fileSize: 15 * 1024 * 1024 } });
 
@@ -100,5 +111,10 @@ metricsApp.get('/metrics', async (_req, reply) => {
 await app.listen({ port: config.port, host: config.host });
 await metricsApp.listen({ port: config.metricsPort, host: config.metricsHost });
 app.log.info(
-  `deals=${store.deals.length} files=${files.length} dropped=${dropped} · metrics on ${config.metricsHost}:${config.metricsPort}`,
+  `deals=${store.deals.length} files=${files.length} dropped=${dropped} · ${
+    tls ? 'https' : 'http'
+  } · metrics on ${config.metricsHost}:${config.metricsPort}`,
 );
+if (config.https && !tls) {
+  app.log.warn('HTTPS requested but no cert (openssl missing?) — serving HTTP.');
+}

@@ -31,9 +31,14 @@ export const config = {
   // authorization-code flow; otherwise the UI falls back to dev-login locally.
   googleClientId: process.env.GOOGLE_CLIENT_ID ?? null,
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET ?? null,
+  // Serve HTTPS with a self-signed cert (spec: TLS). On by default; set
+  // HTTP_ONLY=1 to force plain HTTP (e.g. behind a TLS-terminating proxy).
+  https: process.env.HTTP_ONLY !== '1',
+
   // Public origin of this server, used to build the OAuth redirect URI
-  // (must match an authorized redirect URI in the Google console).
-  publicUrl: process.env.PUBLIC_URL ?? 'http://localhost:3000',
+  // (must match an authorized redirect URI in the Google console). Defaults to
+  // https to match the self-signed server; override in production.
+  publicUrl: process.env.PUBLIC_URL ?? 'https://localhost:3000',
 
   // Seed LLM key from env on first boot (spec §6 Runtime config).
   llmProviderSeed: process.env.LLM_PROVIDER ?? null,
