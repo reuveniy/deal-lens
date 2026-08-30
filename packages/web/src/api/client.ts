@@ -13,6 +13,8 @@ import type {
   FairDealResult,
   FlipScreenerInput,
   FlipScreenerResult,
+  ListingInput,
+  ListingResult,
   LlmKeyStatus,
   MortgageApplication,
   MortgageInput,
@@ -225,6 +227,11 @@ export const api = {
     request<BrokerCompsResult>(withLocale('/api/brokers/comps'), {
       method: 'POST',
       body: JSON.stringify({ description }),
+    }),
+  listing: (input: ListingInput) =>
+    request<ListingResult>(withLocale('/api/brokers/listing'), {
+      method: 'POST',
+      body: JSON.stringify(input),
     }),
   screener: (input: FlipScreenerInput) =>
     request<FlipScreenerResult>(withLocale('/api/invest/screener'), {

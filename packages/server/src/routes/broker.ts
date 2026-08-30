@@ -1,8 +1,9 @@
-import type { BrokerCompsResult, CompsAttributes } from '@deallens/shared';
-import { BrokerCompsInputSchema, latinCity } from '@deallens/shared';
+import type { BrokerCompsResult, CompsAttributes, ListingResult } from '@deallens/shared';
+import { BrokerCompsInputSchema, ListingInputSchema, latinCity } from '@deallens/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
 import { computeComps } from '../engine/broker.ts';
+import { areaMedianPpsqm, generateListing } from '../engine/listing.ts';
 import { type Locale, localeOf, localizeDeal } from '../engine/localize.ts';
 import type { DealStore, StoreHolder } from '../engine/store.ts';
 import { fallbackCompileComps } from '../llm/fallback.ts';
@@ -83,6 +84,23 @@ export function registerBrokerRoutes(app: FastifyInstance, deps: BrokerDeps): vo
       mode,
     };
     return response;
+  });
+
+  // Truth-constrained listing writer (#10): structured property attributes ->
+  // a polished Hebrew/English marketing listing, generated deterministically from
+  // templates (no LLM). Every sentence and bullet is backed by a supplied
+  // attribute; false/unknown amenities are never mentioned, so the copy can never
+  // fabricate a feature. Language follows the locale.
+  app.post('/api/brokers/listing', async (request, reply) => {
+    trackClient(request, tracker);
+    const parsed = ListingInputSchema.safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
+
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const median = areaMedianPpsqm(store, parsed.data);
+    const result: ListingResult = generateListing(parsed.data, locale, median);
+    return result;
   });
 }
 

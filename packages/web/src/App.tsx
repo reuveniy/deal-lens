@@ -12,6 +12,7 @@ import { RefinancePage } from './pages/advisors/RefinancePage';
 import { WorkbenchPage } from './pages/advisors/WorkbenchPage';
 import { BrokerCompsPage } from './pages/brokers/BrokerCompsPage';
 import { BrokersPage } from './pages/brokers/BrokersPage';
+import { ListingPage } from './pages/brokers/ListingPage';
 import { BuyHubPage } from './pages/buy/BuyHubPage';
 import { BuyPage } from './pages/buy/BuyPage';
 import { ComparePage } from './pages/buy/ComparePage';
@@ -168,6 +169,7 @@ export default function App() {
           <Route path="/sell/pricing" element={<PricingPage />} />
           <Route path="/brokers" element={<BrokersPage />} />
           <Route path="/brokers/comps" element={<BrokerCompsPage />} />
+          <Route path="/brokers/listing" element={<ListingPage />} />
           <Route path="/invest" element={<InvestPage />} />
           <Route path="/invest/screener" element={<FlipScreenerPage />} />
           <Route path="/admin" element={<AdminPage />} />
