@@ -282,12 +282,32 @@ export class LlmSpine {
     return null;
   }
 
+  // Transparent response cache for EVERY LLM call. Keyed by the exact prompt
+  // (stage + system + user + maxTokens), so identical requests never re-hit the
+  // model — and because prompts embed the engine's data, a data change produces
+  // a different key and auto-invalidates. Per-process (clears on restart/redeploy).
+  private readonly cache = new Map<string, string>();
+  private static readonly CACHE_MAX = 2000;
+
   private async call(turn: LlmTurn, stage: string): Promise<string | null> {
     const key = this.keys.getKey();
     if (!key) return null;
+    const cacheKey = `${stage} ${turn.maxTokens} ${turn.system} ${turn.user}`;
+    const cached = this.cache.get(cacheKey);
+    if (cached !== undefined) {
+      llmRequests.inc({ stage, outcome: 'cache-hit' });
+      return cached;
+    }
     try {
-      if (key.provider === 'anthropic') return await this.callAnthropic(key, turn);
-      return await this.callOpenAi(key, turn);
+      const text =
+        key.provider === 'anthropic'
+          ? await this.callAnthropic(key, turn)
+          : await this.callOpenAi(key, turn);
+      if (text !== null) {
+        if (this.cache.size >= LlmSpine.CACHE_MAX) this.cache.clear();
+        this.cache.set(cacheKey, text);
+      }
+      return text;
     } catch {
       llmRequests.inc({ stage, outcome: 'provider-error' });
       return null;
