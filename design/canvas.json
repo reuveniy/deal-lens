@@ -18,11 +18,19 @@
     { "file": "About.dc.html", "x": 1560, "y": 1100, "w": 1440, "h": 1100, "title": "מי אנחנו", "page": "page-extended" },
     { "file": "Contact.dc.html", "x": 3120, "y": 1100, "w": 1440, "h": 840, "title": "צור קשר", "page": "page-extended" },
     { "file": "MobileHome.dc.html", "x": 0, "y": 0, "w": 390, "h": 1120, "title": "מובייל — דף הבית", "page": "page-mobile" },
-    { "file": "MobileSearch.dc.html", "x": 510, "y": 0, "w": 390, "h": 860, "title": "מובייל — חיפוש", "page": "page-mobile" }
+    { "file": "MobileSearch.dc.html", "x": 510, "y": 0, "w": 390, "h": 860, "title": "מובייל — חיפוש", "page": "page-mobile" },
+    { "file": "MobileNeighborhood.dc.html", "x": 1020, "y": 0, "w": 390, "h": 1150, "title": "מובייל — דף שכונה", "page": "page-mobile" },
+    { "file": "MobileSeller.dc.html", "x": 1530, "y": 0, "w": 390, "h": 1080, "title": "מובייל — מזכר תמחור", "page": "page-mobile" },
+    { "file": "MobileBroker.dc.html", "x": 2040, "y": 0, "w": 390, "h": 1040, "title": "מובייל — דו\"ח השוואות", "page": "page-mobile" },
+    { "file": "MobileInvest.dc.html", "x": 0, "y": 1280, "w": 390, "h": 980, "title": "מובייל — יזמים", "page": "page-mobile" },
+    { "file": "MobileAdvisors.dc.html", "x": 510, "y": 1280, "w": 390, "h": 1060, "title": "מובייל — יועצי משכנתאות", "page": "page-mobile" },
+    { "file": "MobileProfile.dc.html", "x": 1020, "y": 1280, "w": 390, "h": 960, "title": "מובייל — פרופיל", "page": "page-mobile" },
+    { "file": "MobileAdmin.dc.html", "x": 1530, "y": 1280, "w": 390, "h": 1000, "title": "מובייל — ניהול", "page": "page-mobile" }
   ],
   "annotations": [
     { "id": "direction-note", "x": 0, "y": -270, "w": 560, "page": "page-core", "text": "דיל־לנס — אב-טיפוס UX קליקבילי, 14 מסכים בשלושה עמודים.\nמוסכמות UX בסגנון מדלן עם מיתוג מקורי: ירוק #0E9A6C, נייבי #1B2A41, Rubik+Heebo.\nעמוד 1: חמש הפרסונות הראשיות + ניהול · עמוד 2: יזמים, יועצי משכנתאות, פרופיל ועמודי חברה · עמוד 3: מובייל." },
-    { "id": "extended-note", "x": 0, "y": -200, "w": 520, "page": "page-extended", "text": "אינטראקציות בעמוד זה: לשוניות יזמים (סורק/רדאר/תיק) · לשוניות יועצים + בחירת לקוח (התקציב מתעדכן, כולל דוגמת אורנית 60%) · מתגי התראות בפרופיל." }
+    { "id": "extended-note", "x": 0, "y": -200, "w": 520, "page": "page-extended", "text": "אינטראקציות בעמוד זה: לשוניות יזמים (סורק/רדאר/תיק) · לשוניות יועצים + בחירת לקוח (התקציב מתעדכן, כולל דוגמת אורנית 60%) · מתגי התראות בפרופיל." },
+    { "id": "mobile-note", "x": 0, "y": -170, "w": 520, "page": "page-mobile", "text": "מובייל (390px) — כל תכונות הליבה: בית · חיפוש · שכונה · מזכר תמחור · דו\"ח השוואות · יזמים · יועצי משכנתאות · פרופיל · ניהול. עמודי החברה במובייל נגזרים מאותו פריסת עמוד-יחיד." }
   ],
-  "launch": { "view": "canvas", "page": "page-extended" }
+  "launch": { "view": "canvas", "page": "page-mobile" }
 }

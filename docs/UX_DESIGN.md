@@ -86,8 +86,11 @@ end-of-line direct labels. Single-series charts carry no legend.
   refinancing radar / crowd-maintained bank×area matrix) · profile (saved
   searches with alert toggles, watchlist, stored-data card, account deletion) ·
   products · about · contact.
-- **מובייל** (390px): home · search (answer card + list, floating map/heatmap
-  button as a bottom-sheet entry).
+- **מובייל** (390px, 9 screens — every core feature): home · search (floating
+  map/heatmap bottom-sheet button) · neighborhood · seller memo · broker comps ·
+  yazamim screener · advisors workbench (incl. the Oranit-60% budget row + refi
+  radar digest) · profile · admin (alert-first: tiles, scraper warning, source
+  updates, key rotation). Company pages reuse the single-column flow.
 
 ## Still to design (later passes)
 
