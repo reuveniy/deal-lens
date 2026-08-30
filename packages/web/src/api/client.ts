@@ -14,6 +14,8 @@ import type {
   NegotiationResult,
   OnePager,
   Overview,
+  PricingInput,
+  PricingResult,
   QueryResult,
   QuerySpec,
   RealityInput,
@@ -75,6 +77,11 @@ export const api = {
     }),
   fairDeal: (input: FairDealInput) =>
     request<FairDealResult>(withLocale('/api/fairdeal'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  pricing: (input: PricingInput) =>
+    request<PricingResult>(withLocale('/api/sell/pricing'), {
       method: 'POST',
       body: JSON.stringify(input),
     }),

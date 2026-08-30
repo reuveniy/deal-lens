@@ -6,6 +6,7 @@ import type {
   Nearby,
   OnePager,
   Overview,
+  PricingResult,
 } from '@deallens/shared';
 
 export const sampleDeals: Deal[] = [
@@ -309,6 +310,38 @@ export const fairDeal: FairDealResult = {
   deltaPct: 4.4,
   comps: 34,
   compSample: sampleDeals,
+};
+
+export const pricing: PricingResult = {
+  estimate: 3480000,
+  low: 3050000,
+  high: 3990000,
+  pointPpsqm: 48300,
+  compMedianPpsqm: 47900,
+  bandWidthPct: 0.27,
+  confidence: 'moderate',
+  comps: 34,
+  compScope: 'neighborhood',
+  enoughData: true,
+  compSample: sampleDeals,
+  memo: 'ההערכה לדירתכם היא כ-3.48 מיליון ₪ (טווח 3,050,000–3,990,000 ₪), על בסיס חציון של 47,900 ₪/מ"ר בשכונה.\n• עסקה N5000-0001 (72 מ"ר) נסגרה ב-3,450,000 ₪ — קרובה מאוד לנכס שלכם.\n• עסקה N5000-0005 (105 מ"ר, משופצת) נסגרה ב-4,610,000 ₪.\n• הטווח בינוני — נתוני השכונה עקביים אך לא צפופים, כדאי לתמחר סביב המרכז.',
+  mode: 'llm',
+};
+
+export const pricingNotEnough: PricingResult = {
+  estimate: null,
+  low: null,
+  high: null,
+  pointPpsqm: null,
+  compMedianPpsqm: null,
+  bandWidthPct: null,
+  confidence: 'wide',
+  comps: 3,
+  compScope: 'none',
+  enoughData: false,
+  compSample: sampleDeals.slice(0, 1),
+  memo: null,
+  mode: 'insufficient',
 };
 
 export const cities = {
