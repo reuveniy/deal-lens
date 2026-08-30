@@ -121,6 +121,22 @@ export function computeFairDeal(store: DealStore, input: FairDealInput): FairDea
 
 // ---- Safe-room premium --------------------------------------------------------
 
+/** Cities with >= MIN_SAMPLE priced deals both with and without a safe room. */
+export function safeRoomEligibleCities(store: DealStore): string[] {
+  const withCount = new Map<string, number>();
+  const withoutCount = new Map<string, number>();
+  for (const d of store.deals) {
+    if (d.city === null || !isPriceable(d) || d.has_safe_room === null) continue;
+    const m = d.has_safe_room ? withCount : withoutCount;
+    m.set(d.city, (m.get(d.city) ?? 0) + 1);
+  }
+  return [...withCount.keys()]
+    .filter(
+      (c) => (withCount.get(c) ?? 0) >= MIN_SAMPLE && (withoutCount.get(c) ?? 0) >= MIN_SAMPLE,
+    )
+    .sort();
+}
+
 export function computeSafeRoomPremium(
   store: DealStore,
   city: string | undefined,

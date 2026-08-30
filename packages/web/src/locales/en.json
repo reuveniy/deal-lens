@@ -250,7 +250,8 @@
     "parking": "Parking",
     "apply": "Apply",
     "heatmap": "Heatmap — ₪/sqm by neighborhood",
-    "results": "{{total}} matching deals"
+    "results": "{{total}} matching deals",
+    "matches": "Matching deals"
   },
   "negotiation": {
     "title": "Negotiation brief",

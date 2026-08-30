@@ -2,11 +2,15 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
-import { CitySelect } from '../../components/CitySelect';
 
 export function SafeRoomPage() {
   const { t } = useTranslation();
   const [city, setCity] = useState('');
+  const eligible = useQuery({
+    queryKey: ['safe-room-cities'],
+    queryFn: api.safeRoomCities,
+    staleTime: 5 * 60_000,
+  });
   const q = useQuery({
     queryKey: ['safe-room', city],
     queryFn: () => api.safeRoomPremium(city || undefined),
@@ -22,7 +26,18 @@ export function SafeRoomPage() {
 
       <label className="flex max-w-xs flex-col gap-1.5">
         <span className="text-[13px] text-muted">{t('saferoom.city')}</span>
-        <CitySelect value={city} onChange={setCity} anyLabel={t('saferoom.anyCity')} />
+        <select
+          value={city}
+          onChange={(e) => setCity(e.target.value)}
+          className="w-full rounded-lg border border-line px-3 py-2 text-[15px]"
+        >
+          <option value="">{t('saferoom.anyCity')}</option>
+          {(eligible.data?.cities ?? []).map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label}
+            </option>
+          ))}
+        </select>
       </label>
 
       {r ? (

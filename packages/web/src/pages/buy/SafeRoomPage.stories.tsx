@@ -7,7 +7,7 @@ const meta: Meta<typeof SafeRoomPage> = {
   title: 'Buy/Pages/SafeRoomPage',
   decorators: [
     (Story) => {
-      mockFetch({ '/api/cities': cities, '/api/safe-room-premium': safeRoom });
+      mockFetch({ '/api/safe-room-cities': cities, '/api/safe-room-premium': safeRoom });
       return <Story />;
     },
   ],

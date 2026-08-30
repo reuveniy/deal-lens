@@ -8,7 +8,12 @@ import {
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { poisonResult } from '../antiscrape/poison.ts';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
-import { computeFairDeal, computeMortgage, computeSafeRoomPremium } from '../engine/buyer.ts';
+import {
+  computeFairDeal,
+  computeMortgage,
+  computeSafeRoomPremium,
+  safeRoomEligibleCities,
+} from '../engine/buyer.ts';
 import { clientIp, geolocate } from '../engine/geo.ts';
 import { localeOf, localizeDeal, localizeResult } from '../engine/localize.ts';
 import { buildOnePager } from '../engine/onepager.ts';
@@ -208,6 +213,17 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
       mode: enough ? 'llm' : 'insufficient',
     };
     return response;
+  });
+
+  // Cities eligible for a safe-room premium (enough data on both sides).
+  app.get('/api/safe-room-cities', async (request) => {
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const cities = safeRoomEligibleCities(store).map((he) => ({
+      value: he,
+      label: locale === 'en' ? (latinCity(he, store.cityEn) ?? he) : he,
+    }));
+    return { cities };
   });
 
   // Safe-room (ממ"ד) premium explorer (#14).

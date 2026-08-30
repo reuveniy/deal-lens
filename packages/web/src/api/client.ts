@@ -66,6 +66,8 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(input),
     }),
+  safeRoomCities: () =>
+    request<{ cities: { value: string; label: string }[] }>(withLocale('/api/safe-room-cities')),
   safeRoomPremium: (city?: string) =>
     request<SafeRoomPremium>(
       withLocale(`/api/safe-room-premium${city ? `?city=${encodeURIComponent(city)}` : ''}`),
