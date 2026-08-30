@@ -34,6 +34,8 @@ import { ProductsPage } from './pages/company/ProductsPage';
 import { FlipScreenerPage } from './pages/invest/FlipScreenerPage';
 import { InvestPage } from './pages/invest/InvestPage';
 import { PricingPage } from './pages/sell/PricingPage';
+import { RenovationPage } from './pages/sell/RenovationPage';
+import { RetrospectivePage } from './pages/sell/RetrospectivePage';
 import { SellPage } from './pages/sell/SellPage';
 
 const queryClient = new QueryClient({
@@ -167,6 +169,8 @@ export default function App() {
           <Route path="/advisors/refinance" element={<RefinancePage />} />
           <Route path="/sell" element={<SellPage />} />
           <Route path="/sell/pricing" element={<PricingPage />} />
+          <Route path="/sell/retrospective" element={<RetrospectivePage />} />
+          <Route path="/sell/renovation" element={<RenovationPage />} />
           <Route path="/brokers" element={<BrokersPage />} />
           <Route path="/brokers/comps" element={<BrokerCompsPage />} />
           <Route path="/brokers/listing" element={<ListingPage />} />

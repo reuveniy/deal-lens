@@ -32,7 +32,11 @@ import type {
   RealityResult,
   RefinanceInput,
   RefinanceRadarResult,
+  RenovationInput,
+  RenovationResult,
   RequirementResult,
+  RetrospectiveInput,
+  RetrospectiveResult,
   SafeRoomPremium,
   ScraperFlag,
   SendResult,
@@ -101,6 +105,16 @@ export const api = {
     }),
   pricing: (input: PricingInput) =>
     request<PricingResult>(withLocale('/api/sell/pricing'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  retrospective: (input: RetrospectiveInput) =>
+    request<RetrospectiveResult>(withLocale('/api/sell/retrospective'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  renovation: (input: RenovationInput) =>
+    request<RenovationResult>(withLocale('/api/sell/renovation'), {
       method: 'POST',
       body: JSON.stringify(input),
     }),

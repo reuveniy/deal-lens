@@ -12,6 +12,8 @@ import type {
   PricingResult,
   Pulse,
   RefinanceRadarResult,
+  RenovationResult,
+  RetrospectiveResult,
   WorkbenchResult,
 } from '@deallens/shared';
 
@@ -375,6 +377,87 @@ export const pricingNotEnough: PricingResult = {
   enoughData: false,
   compSample: sampleDeals.slice(0, 1),
   memo: null,
+  mode: 'insufficient',
+};
+
+export const retrospective: RetrospectiveResult = {
+  city: 'תל אביב-יפו',
+  years: [
+    { year: 2021, deals: 420, medianPrice: 3120000, medianPpsqm: 39800, enoughData: true },
+    { year: 2022, deals: 512, medianPrice: 3380000, medianPpsqm: 43100, enoughData: true },
+    { year: 2023, deals: 468, medianPrice: 3510000, medianPpsqm: 45600, enoughData: true },
+    { year: 2024, deals: 501, medianPrice: 3690000, medianPpsqm: 47200, enoughData: true },
+    { year: 2025, deals: 389, medianPrice: 3744500, medianPpsqm: 47900, enoughData: true },
+  ],
+  totalDeals: 2290,
+  countedYears: 5,
+  firstYear: 2021,
+  lastYear: 2025,
+  firstPpsqm: 39800,
+  lastPpsqm: 47900,
+  changePct: 20.4,
+  direction: 'rising',
+  peakYear: 2025,
+  enoughData: true,
+  narrative:
+    'בתל אביב-יפו, בין 2021 ל-2025, חציון ה-₪/מ"ר עלה מ-39,800 ₪/מ"ר ל-47,900 ₪/מ"ר — שינוי של +20.4%.\n• נפח: 389 עסקאות ב-2025, 2,290 בסך הכול על פני 5 שנים שנמדדו.\n• מגמה עולה — רוח גבית למוכר; תמחור סביב החציון העדכני סביר, עם מקום למשא-ומתן כלפי מעלה.\n• ההשוואה בין שנים לפי חציונים; שנים דלות (מתחת ל-5 עסקאות) לא נכללו בקו המגמה.',
+  mode: 'ok',
+};
+
+export const retrospectiveThin: RetrospectiveResult = {
+  city: 'אורנית',
+  years: [
+    { year: 2023, deals: 3, medianPrice: 2450000, medianPpsqm: 21000, enoughData: false },
+    { year: 2025, deals: 4, medianPrice: 2600000, medianPpsqm: 22400, enoughData: false },
+  ],
+  totalDeals: 7,
+  countedYears: 0,
+  firstYear: null,
+  lastYear: null,
+  firstPpsqm: null,
+  lastPpsqm: null,
+  changePct: null,
+  direction: null,
+  peakYear: null,
+  enoughData: false,
+  narrative: null,
+  mode: 'insufficient',
+};
+
+export const renovation: RenovationResult = {
+  city: 'תל אביב-יפו',
+  rooms: null,
+  renovatedCount: 62,
+  unrenovatedCount: 88,
+  renovatedMedianPpsqm: 54200,
+  unrenovatedMedianPpsqm: 44100,
+  upliftPpsqm: 10100,
+  upliftPct: 22.9,
+  medianSize: 82,
+  exampleUplift: 828200,
+  sampleRenovated: sampleDeals,
+  sampleUnrenovated: sampleDeals.slice(0, 1),
+  enoughData: true,
+  narrative:
+    'בתל אביב-יפו, דירה משופצת או חדשה מקבלן נסחרת בחציון 54,200 ₪/מ"ר לעומת 44,100 ₪/מ"ר ללא שיפוץ — פער של 10,100 ₪/מ"ר (+22.9%).\n• על דירה טיפוסית בגודל 82 מ"ר, הפער מסתכם בכ-828,200 ₪ בשווי.\n• מבוסס על 62 עסקאות משופצות מול 88 לא-משופצות.\n• הפרמיה משמעותית — שיפוץ עשוי להשתלם, בכפוף לעלות בפועל.\n• הפער משקף מצב הנכס לצד גורמים נוספים (גיל בניין, מיקום); אינו הבטחת תשואה על שיפוץ.',
+  mode: 'ok',
+};
+
+export const renovationThin: RenovationResult = {
+  city: 'אורנית',
+  rooms: 5,
+  renovatedCount: 2,
+  unrenovatedCount: 3,
+  renovatedMedianPpsqm: null,
+  unrenovatedMedianPpsqm: null,
+  upliftPpsqm: null,
+  upliftPct: null,
+  medianSize: null,
+  exampleUplift: null,
+  sampleRenovated: sampleDeals.slice(0, 1),
+  sampleUnrenovated: sampleDeals.slice(0, 1),
+  enoughData: false,
+  narrative: null,
   mode: 'insufficient',
 };
 
