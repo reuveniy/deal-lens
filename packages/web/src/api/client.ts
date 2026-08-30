@@ -4,6 +4,8 @@ import type {
   BrokerCompsResult,
   ComparisonInput,
   ComparisonResult,
+  ContactInput,
+  ContactResult,
   DelegationStatus,
   FairDealInput,
   FairDealResult,
@@ -19,6 +21,7 @@ import type {
   Overview,
   PricingInput,
   PricingResult,
+  Pulse,
   QueryResult,
   QuerySpec,
   RealityInput,
@@ -59,6 +62,11 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  /** Live market-pulse numbers from the store (company home strip). */
+  pulse: () => request<Pulse>('/api/pulse'),
+  /** Submit the contact form to the JSON inbox on the volume. */
+  contact: (input: ContactInput) =>
+    request<ContactResult>('/api/contact', { method: 'POST', body: JSON.stringify(input) }),
   ask: (question: string) =>
     request<AskResponse>(withLocale('/api/ask'), {
       method: 'POST',

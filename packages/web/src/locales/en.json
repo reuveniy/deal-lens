@@ -660,5 +660,262 @@
     "loading": "Finding schools…",
     "show": "Schools",
     "approx": "straight-line from street centroid (no house number)"
+  },
+  "company": {
+    "cta": {
+      "search": "Search deals",
+      "valuation": "What's my home worth?",
+      "enterApp": "Enter the app",
+      "explore": "See all products"
+    },
+    "home": {
+      "heroTitle": "Every closed real-estate deal. Everything it can teach you.",
+      "heroBody": "DealLens turns Israel's closed-transaction records into real market intelligence: ask a question in plain language — get an answer backed by actual deals, numbers and sources on the table. No hand-waving estimates, no stories.",
+      "personasTitle": "Pick your side of the deal",
+      "personas": {
+        "buyers": {
+          "title": "Buyers",
+          "body": "What did people actually pay for the home you want? Closing prices, a data-backed negotiation brief, and what your budget really buys in every neighborhood.",
+          "cta": "Enter the buyer tools"
+        },
+        "sellers": {
+          "title": "Sellers",
+          "body": "A valuation built on real closed deals, an honest confidence range, and a pricing memo you can show any buyer.",
+          "cta": "Enter the seller tools"
+        },
+        "brokers": {
+          "title": "Brokers",
+          "body": "A professional comps report in seconds, written up and backed by identified transactions.",
+          "cta": "Enter the broker tools"
+        },
+        "yazamim": {
+          "title": "Entrepreneurs",
+          "body": "Find buy-renovate-sell opportunities, ranked by return and backed by transaction history — refusing when the data is thin.",
+          "cta": "Enter the entrepreneur tools"
+        },
+        "advisors": {
+          "title": "Mortgage advisors",
+          "body": "A multi-client workbench over the mortgage engine, with an exportable report per client.",
+          "cta": "Enter the advisor tools"
+        }
+      },
+      "pulse": {
+        "title": "The dataset right now",
+        "deals": "deals indexed",
+        "cities": "localities",
+        "updated": "updated",
+        "loading": "Loading dataset numbers…"
+      },
+      "trust": {
+        "title": "We don't do \"roughly\"",
+        "body": "Every number on this site links to real transactions from official sources — the Israel Tax Authority and government open data. When we don't have enough data to answer responsibly, we say so explicitly. That's not a weakness; it's the method."
+      }
+    },
+    "products": {
+      "title": "One engine, five audiences",
+      "intro": "The same core — closed-deal records, a valuation model, and an intelligence layer that explains itself — serves buyers, sellers, brokers, entrepreneurs and mortgage advisors. Pick your side of the deal.",
+      "cta": "Enter the app",
+      "apiSoon": "Coming soon",
+      "suites": {
+        "buyers": {
+          "title": "Buy with your eyes open",
+          "to": "/buy",
+          "items": [
+            {
+              "name": "Ask the deals",
+              "desc": "A free-form question in any language, answered from real closed transactions."
+            },
+            {
+              "name": "Neighborhood pages",
+              "desc": "Prices, trends and deal mix per neighborhood, refreshed with every data update."
+            },
+            {
+              "name": "Mortgage advisor",
+              "desc": "Income + savings → which homes truly fit your budget, under Bank of Israel rules and area-based financing policy."
+            },
+            {
+              "name": "Negotiation brief",
+              "desc": "What comparable homes closed for, and what that says about the asking price."
+            }
+          ]
+        },
+        "sellers": {
+          "title": "Pricing you can defend",
+          "to": "/sell",
+          "items": [
+            {
+              "name": "Pricing memo",
+              "desc": "A valuation with a confidence range, argued deal by deal."
+            },
+            {
+              "name": "Yearly market report",
+              "desc": "Where your market moved, before you set a price."
+            },
+            {
+              "name": "Renovate or sell as-is",
+              "desc": "What your neighborhood's price gap says about the decision."
+            }
+          ]
+        },
+        "brokers": {
+          "title": "Your expertise, at machine speed",
+          "to": "/brokers",
+          "items": [
+            {
+              "name": "Comps report",
+              "desc": "A free-text property description → a professional comparables report with identified deals."
+            },
+            {
+              "name": "Ads without overreach",
+              "desc": "Listing copy where every claim is verifiable against the data."
+            },
+            {
+              "name": "DealLens API",
+              "desc": "The same engine, as JSON, for your systems."
+            }
+          ]
+        },
+        "yazamim": {
+          "title": "Opportunities, not gut feel",
+          "to": "/invest",
+          "items": [
+            {
+              "name": "Flip screener",
+              "desc": "Buy-renovate-sell opportunities ranked by return, with a cited thesis — refusing when the data is thin."
+            },
+            {
+              "name": "Equity radar",
+              "desc": "Acquisition leads from transaction history: long-held, high-equity assets."
+            }
+          ]
+        },
+        "advisors": {
+          "title": "Every client, one engine",
+          "to": "/advisors",
+          "items": [
+            {
+              "name": "Client workbench",
+              "desc": "A multi-client dashboard over the mortgage engine, with an exportable report per client."
+            },
+            {
+              "name": "Bank-policy matrix",
+              "desc": "The bank-by-area LTV dataset advisors consume and update."
+            }
+          ]
+        }
+      },
+      "data": {
+        "title": "The layer that cleans the market",
+        "to": "/admin",
+        "items": [
+          {
+            "name": "Data quality control",
+            "desc": "Detect and classify anomalies in deal databases."
+          },
+          {
+            "name": "A reputation for every record",
+            "desc": "Source verification and report cross-checking."
+          }
+        ]
+      }
+    },
+    "about": {
+      "title": "Who we are",
+      "p1": "DealLens was born from a simple frustration: in Israel's housing market everyone talks about prices, and almost nobody talks from the data. Closing transactions — the most reliable information there is — sit buried in government databases that are hard to search, easy to half-quote, and impossible to ask a simple question.",
+      "p2": "We built DealLens to change that. We collect the ground-truth deals from official sources, clean and verify them, and put an intelligence layer on top that can answer — but only from what the data actually says.",
+      "principlesTitle": "Our principles",
+      "principles": [
+        {
+          "title": "Data before opinion",
+          "body": "Every answer stands on identified deals, linked."
+        },
+        {
+          "title": "\"We don't know\" is a legitimate answer",
+          "body": "Not enough data — we say so."
+        },
+        {
+          "title": "Source transparency",
+          "body": "A tax-authority record is not a broker's report, and we show the difference."
+        },
+        {
+          "title": "Real accessibility",
+          "body": "Hebrew, Arabic and five more languages; readable, fast, and standards-compliant."
+        }
+      ],
+      "dataTitle": "How the data works",
+      "dataBody": "We collect closed transactions from the Israel Tax Authority (via nadlan.gov.il) and locality and population data from data.gov.il. The data is cleaned and unified in memory only — every number shown on the site traces back to the deals behind it. What isn't in the data, we don't guess.",
+      "teamTitle": "The team",
+      "teamBody": "DealLens operates from Tel Aviv — a small team of software and data engineers who believe housing-market transparency is infrastructure, not a luxury. The product is led by Yoseph Reuveni, a veteran software engineer in data and infrastructure."
+    },
+    "contact": {
+      "title": "Talk to us",
+      "intro": "A question about the data? Found an error? Want broker-API access? We'd love to hear from you.",
+      "name": "Name",
+      "email": "Email",
+      "topic": "Topic",
+      "topics": {
+        "general": "General",
+        "data": "Data",
+        "api": "API",
+        "accessibility": "Accessibility"
+      },
+      "message": "Message",
+      "submit": "Send",
+      "sending": "Sending…",
+      "success": "Thanks! Your message was received — we'll get back to you within a day or two.",
+      "error": "Sending failed — check the details and try again.",
+      "emailLabel": "Email",
+      "emailValue": "contact@deallens.example",
+      "locationLabel": "Address",
+      "locationValue": "Tel Aviv, Israel",
+      "replyNote": "We usually reply within a day or two.",
+      "hpLabel": "Leave this field empty"
+    },
+    "footer": {
+      "tagline": "Real-estate intelligence built on ground-truth deals.",
+      "product": "Products",
+      "about": "Who we are",
+      "contact": "Contact",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "accessibility": "Accessibility",
+      "dataSources": "Data sources",
+      "companyCol": "Company",
+      "legalCol": "Legal",
+      "copyright": "© {{year}} DealLens",
+      "dataCredit": "Data on this site is based on public records of the Israel Tax Authority (via nadlan.gov.il) and data.gov.il datasets. DealLens is not affiliated with these bodies."
+    },
+    "legal": {
+      "backHome": "Back to home",
+      "terms": {
+        "title": "Terms of use",
+        "clauses": [
+          "The service provides information, not investment, legal or appraisal advice; decisions remain the user's.",
+          "Data originates from public records and may contain source errors; we surface and classify anomalies but do not warrant completeness.",
+          "Automated bulk extraction of the dataset is prohibited (per the anti-scraping policy).",
+          "The DealLens API has its own commercial terms (Phase 3)."
+        ]
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "points": [
+          "No third-party trackers, no ad pixels, no analytics scripts. Traffic measurement is aggregate and self-hosted.",
+          "Contact-form details are used only to reply to you.",
+          "Sign-in is optional and via Google only. If you sign in we store your email, name and Google identifier — nothing else from your account — to keep your saved searches, alerts and reports. Deleting your account from your profile page removes it all.",
+          "A session cookie exists for language preference, sign-in, and abuse protection; that's it."
+        ]
+      },
+      "accessibility": {
+        "title": "Accessibility statement",
+        "points": [
+          "Target: WCAG 2.1 AA (Israeli Standard 5568). Automated checks run on every change, in both text directions; the site is fully keyboard-navigable.",
+          "Found an accessibility issue? Contact us (topic: Accessibility) — we treat it as a bug, not feedback."
+        ]
+      },
+      "dataSources": {
+        "title": "Data sources",
+        "body": "Data on this site is based on public records of the Israel Tax Authority (via nadlan.gov.il) and data.gov.il datasets. DealLens is not affiliated with these bodies."
+      }
+    }
   }
 }

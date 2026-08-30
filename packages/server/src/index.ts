@@ -24,6 +24,7 @@ import { registerAdvisorsRoutes } from './routes/advisors.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerBankRoutes } from './routes/banks.ts';
 import { registerBrokerRoutes } from './routes/broker.ts';
+import { registerCompanyRoutes } from './routes/company.ts';
 import { registerInvestRoutes } from './routes/invest.ts';
 import { registerQueryRoutes } from './routes/query.ts';
 import { registerSellerRoutes } from './routes/seller.ts';
@@ -88,6 +89,7 @@ registerSellerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBrokerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerInvestRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBankRoutes(app, { mail });
+registerCompanyRoutes(app, { holder });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web
 // app runs via Vite on its own port proxying /api here; the built assets are

@@ -8,6 +8,7 @@ export * from './broker.ts';
 export * from './invest.ts';
 export * from './banks.ts';
 export * from './schools.ts';
+export * from './company.ts';
 export * from './transform/common.ts';
 export * from './transform/nadlan.ts';
 export * from './transform/madlan.ts';
