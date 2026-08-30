@@ -1,5 +1,10 @@
 import type { AskResponse } from '@deallens/shared';
-import { FairDealInputSchema, MortgageInputSchema, QuerySpecSchema } from '@deallens/shared';
+import {
+  FairDealInputSchema,
+  MortgageInputSchema,
+  QuerySpecSchema,
+  latinCity,
+} from '@deallens/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { poisonResult } from '../antiscrape/poison.ts';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
@@ -150,6 +155,17 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     const locale = localeFrom(request);
     const result = computeFairDeal(store, parsed.data);
     return { ...result, compSample: result.compSample.map((d) => localizeDeal(d, locale, store)) };
+  });
+
+  // Localized city list (buyer selectors).
+  app.get('/api/cities', async (request) => {
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const cities = store.cities.map((he) => ({
+      value: he,
+      label: locale === 'en' ? (latinCity(he, store.cityEn) ?? he) : he,
+    }));
+    return { cities };
   });
 
   // Safe-room (ממ"ד) premium explorer (#14).

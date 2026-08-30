@@ -234,3 +234,19 @@ export const fairDeal: FairDealResult = {
   comps: 34,
   compSample: sampleDeals,
 };
+
+export const cities = {
+  cities: [
+    { value: 'תל אביב-יפו', label: 'Tel Aviv-Yafo' },
+    { value: 'חולון', label: 'Holon' },
+  ],
+};
+export const safeRoom = {
+  city: 'תל אביב-יפו',
+  withCount: 41,
+  withoutCount: 33,
+  medianPpsqmWith: 54200,
+  medianPpsqmWithout: 47900,
+  premiumPct: 13.2,
+  enoughData: true,
+};

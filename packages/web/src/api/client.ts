@@ -43,6 +43,7 @@ export const api = {
       body: JSON.stringify({ question }),
     }),
   nearby: () => request<Nearby>(withLocale('/api/nearby')),
+  cities: () => request<{ cities: { value: string; label: string }[] }>(withLocale('/api/cities')),
   onePager: (city: string) =>
     request<OnePager>(withLocale(`/api/onepager/${encodeURIComponent(city)}`)),
   mortgage: (input: MortgageInput) =>

@@ -216,5 +216,18 @@
       "safeRoom": "Safe-room premium"
     },
     "comingSoon": "Coming soon"
+  },
+  "saferoom": {
+    "title": "Safe-room (ממ\"ד) premium",
+    "subtitle": "How much a safe room adds to the price per sqm, from real deals",
+    "city": "City (or nationwide)",
+    "anyCity": "Nationwide",
+    "withSafe": "With safe room",
+    "withoutSafe": "Without safe room",
+    "premium": "Premium",
+    "ppsqm": "Median ₪/sqm",
+    "deals": "{{count}} deals",
+    "notEnough": "Not enough deals on both sides to compute a reliable premium (need 5+ each).",
+    "note": "Safe rooms became critical post-2023 and few price them — this figure is deals-only."
   }
 }
