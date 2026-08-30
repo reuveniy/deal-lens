@@ -1,4 +1,4 @@
-import{a as g,b as l,c as i}from"./fixtures-DR3coNiy.js";import{A as k}from"./AnswerCard-CFxecbtE.js";import"./jsx-runtime-Cf8x2fCZ.js";import"./index-yBjzXJbu.js";import"./useTranslation-DeerzL5l.js";import"./index-BlmOqGMO.js";import"./context-BI7m6vaQ.js";const A={component:k,title:"Buy/AnswerCard"},r={args:{response:l}},a={args:{response:i}},s={args:{response:g}};var e,o,n;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
+import{a as g,b as l,c as i}from"./fixtures-CnqsOvBm.js";import{A as k}from"./AnswerCard-CFxecbtE.js";import"./jsx-runtime-Cf8x2fCZ.js";import"./index-yBjzXJbu.js";import"./useTranslation-DeerzL5l.js";import"./index-BlmOqGMO.js";import"./context-BI7m6vaQ.js";const A={component:k,title:"Buy/AnswerCard"},r={args:{response:l}},a={args:{response:i}},s={args:{response:g}};var e,o,n;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
   args: {
     response: askLlm
   }

@@ -79,7 +79,9 @@
       "hoverHint": "Blue values were changed by cleaning — hover to see the original value",
       "originalPrefix": "original:",
       "prev": "Prev",
-      "next": "Next"
+      "next": "Next",
+      "search": "Search all columns…",
+      "noResults": "No matching rows."
     },
     "quality": {
       "title": "Data quality — madlan file (raw)",

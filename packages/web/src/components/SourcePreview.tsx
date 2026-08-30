@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export interface SourcePreviewData {
@@ -13,10 +13,19 @@ export interface SourcePreviewData {
 
 interface SourcePreviewProps {
   sourceId: string;
-  fetchPreview: (id: string, offset: number) => Promise<SourcePreviewData>;
+  fetchPreview: (id: string, offset: number, search: string) => Promise<SourcePreviewData>;
 }
 
 const PAGE_SIZE = 100;
+
+function useDebounced<T>(value: T, ms: number): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const h = setTimeout(() => setDebounced(value), ms);
+    return () => clearTimeout(h);
+  }, [value, ms]);
+  return debounced;
+}
 
 function cell(v: unknown): string {
   if (v === null || v === undefined || v === '') return '—';
@@ -41,10 +50,17 @@ function wasTransformed(cleanValue: unknown, originalValue: unknown): boolean {
 export function SourcePreview({ sourceId, fetchPreview }: SourcePreviewProps) {
   const { t } = useTranslation();
   const [page, setPage] = useState(0);
+  const [search, setSearch] = useState('');
+  const debouncedSearch = useDebounced(search, 300);
+
+  const onSearch = (value: string) => {
+    setSearch(value);
+    setPage(0);
+  };
 
   const preview = useQuery({
-    queryKey: ['admin', 'preview', sourceId, page],
-    queryFn: () => fetchPreview(sourceId, page * PAGE_SIZE),
+    queryKey: ['admin', 'preview', sourceId, page, debouncedSearch],
+    queryFn: () => fetchPreview(sourceId, page * PAGE_SIZE, debouncedSearch),
     placeholderData: keepPreviousData,
     staleTime: 30_000,
   });
@@ -60,6 +76,12 @@ export function SourcePreview({ sourceId, fetchPreview }: SourcePreviewProps) {
   const lastPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
   return (
     <div className="flex min-h-0 flex-col gap-2">
+      <input
+        value={search}
+        onChange={(e) => onSearch(e.target.value)}
+        placeholder={t('admin.preview.search')}
+        className="rounded-lg border border-line px-3 py-1.5 text-[13px]"
+      />
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-[11.5px] text-faint">
           {t('admin.preview.showing', {
@@ -107,6 +129,16 @@ export function SourcePreview({ sourceId, fetchPreview }: SourcePreviewProps) {
             </tr>
           </thead>
           <tbody className={preview.isFetching ? 'opacity-50' : ''}>
+            {rows.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={columns.length}
+                  className="px-3 py-4 text-center text-[13px] text-faint"
+                >
+                  {t('admin.preview.noResults')}
+                </td>
+              </tr>
+            ) : null}
             {rows.map((r, i) => (
               <tr
                 // biome-ignore lint/suspicious/noArrayIndexKey: static page slice

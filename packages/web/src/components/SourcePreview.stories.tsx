@@ -54,6 +54,6 @@ type Story = StoryObj<typeof SourcePreview>;
 export const Deals: Story = {
   args: {
     sourceId: 'deals',
-    fetchPreview: async () => data,
+    fetchPreview: async (_id: string, _offset: number, _search: string) => data,
   },
 };

@@ -64,9 +64,11 @@ export const api = {
   overview: () => request<Overview>('/api/admin/overview'),
   updateSource: (id: string) =>
     request<{ started: boolean }>(`/api/admin/sources/${id}/update`, { method: 'POST' }),
-  sourcePreview: (id: string, offset = 0) =>
+  sourcePreview: (id: string, offset = 0, search = '') =>
     request<import('../components/SourcePreview').SourcePreviewData>(
-      withLocale(`/api/admin/sources/${id}/preview?limit=100&offset=${offset}`),
+      withLocale(
+        `/api/admin/sources/${id}/preview?limit=100&offset=${offset}&search=${encodeURIComponent(search)}`,
+      ),
     ),
   llmKey: () => request<LlmKeyStatus>('/api/admin/llm-key'),
   rotateLlmKey: (provider: string, apiKey: string, workspaceId?: string) =>

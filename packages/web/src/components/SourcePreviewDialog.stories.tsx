@@ -8,7 +8,7 @@ const meta: Meta<typeof SourcePreviewDialog> = {
     sourceId: 'deals',
     sourceLabel: 'עסקאות (nadlan.gov.il)',
     onClose: () => {},
-    fetchPreview: async () => ({
+    fetchPreview: async (_id: string, _offset: number, _search: string) => ({
       source: 'deals',
       total: 9191,
       offset: 0,

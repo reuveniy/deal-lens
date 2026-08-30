@@ -179,12 +179,21 @@ function parseCsv(file: string): Record<string, string>[] {
   return Papa.parse<Record<string, string>>(stripped, { header: true, skipEmptyLines: true }).data;
 }
 
+function rowMatches(clean: Record<string, unknown>, q: string): boolean {
+  if (q === '') return true;
+  const needle = q.toLowerCase();
+  return Object.values(clean).some(
+    (v) => v !== null && v !== undefined && String(v).toLowerCase().includes(needle),
+  );
+}
+
 export function buildSourcePreview(
   id: SourceId,
   store: DealStore,
   limit: number,
   offset: number,
   locale: 'he' | 'en' = 'he',
+  search = '',
 ): SourcePreview {
   const rawDir = path.join(config.dataDir, 'raw');
 
@@ -192,31 +201,33 @@ export function buildSourcePreview(
     const wanted = store.deals.filter((d) =>
       id === 'deals' ? d.deal_id.startsWith('N') : !d.deal_id.startsWith('N'),
     );
+    const built = wanted.map((d) => {
+      const view =
+        locale === 'en'
+          ? {
+              ...d,
+              city: latinCity(d.city, store.cityEn),
+              neighborhood: transliterate(d.neighborhood),
+              street: transliterate(d.street),
+              property_type: translateEnum(d.property_type, 'property_type'),
+              condition: translateEnum(d.condition, 'condition'),
+            }
+          : d;
+      return {
+        clean: Object.fromEntries(
+          DEAL_COLUMNS.map((c) => [c, (view as Record<string, unknown>)[c]]),
+        ),
+        original: dealOriginals(d.deal_id, store.rawById.get(d.deal_id)),
+      };
+    });
+    const filtered = built.filter((r) => rowMatches(r.clean, search));
     return {
       source: id,
-      total: wanted.length,
+      total: filtered.length,
       offset,
       limit,
       columns: DEAL_COLUMNS,
-      rows: wanted.slice(offset, offset + limit).map((d) => {
-        const view =
-          locale === 'en'
-            ? {
-                ...d,
-                city: latinCity(d.city, store.cityEn),
-                neighborhood: transliterate(d.neighborhood),
-                street: transliterate(d.street),
-                property_type: translateEnum(d.property_type, 'property_type'),
-                condition: translateEnum(d.condition, 'condition'),
-              }
-            : d;
-        return {
-          clean: Object.fromEntries(
-            DEAL_COLUMNS.map((c) => [c, (view as Record<string, unknown>)[c]]),
-          ),
-          original: dealOriginals(d.deal_id, store.rawById.get(d.deal_id)),
-        };
-      }),
+      rows: filtered.slice(offset, offset + limit),
     };
   }
 
@@ -229,22 +240,24 @@ export function buildSourcePreview(
     } catch {
       // no cache yet
     }
+    const built = entries.map((e) => ({
+      clean: {
+        code: e.code,
+        name: String(e.name ?? '').trim(),
+        normalized_city: normalizeCity(String(e.name ?? '')),
+        district: String(e.district ?? '').trim() || null,
+        population: e.population ?? null,
+      },
+      original: { name: e.name, normalized_city: e.name, district: e.district },
+    }));
+    const filtered = built.filter((r) => rowMatches(r.clean, search));
     return {
       source: id,
-      total: entries.length,
+      total: filtered.length,
       offset,
       limit,
       columns: ['code', 'name', 'normalized_city', 'district', 'population'],
-      rows: entries.slice(offset, offset + limit).map((e) => ({
-        clean: {
-          code: e.code,
-          name: String(e.name ?? '').trim(),
-          normalized_city: normalizeCity(String(e.name ?? '')),
-          district: String(e.district ?? '').trim() || null,
-          population: e.population ?? null,
-        },
-        original: { name: e.name, normalized_city: e.name, district: e.district },
-      })),
+      rows: filtered.slice(offset, offset + limit),
     };
   }
 
@@ -255,30 +268,32 @@ export function buildSourcePreview(
   } catch {
     // not downloaded yet
   }
+  const built = rows.map((r) => {
+    const name = (r['שם_ישוב'] ?? '').trim();
+    const normalized = normalizeCity(name);
+    return {
+      clean: {
+        settlement_code: (r['סמל_ישוב'] ?? '').trim(),
+        name,
+        normalized_city: normalized,
+        population: (r['סהכ'] ?? '').trim() || null,
+      },
+      original: {
+        settlement_code: r['סמל_ישוב'],
+        name: r['שם_ישוב'],
+        normalized_city: r['שם_ישוב'],
+        population: r['סהכ'],
+      },
+    };
+  });
+  const filtered = built.filter((r) => rowMatches(r.clean, search));
   return {
     source: id,
-    total: rows.length,
+    total: filtered.length,
     offset,
     limit,
     columns: ['settlement_code', 'name', 'normalized_city', 'population'],
-    rows: rows.slice(offset, offset + limit).map((r) => {
-      const name = (r['שם_ישוב'] ?? '').trim();
-      const normalized = normalizeCity(name);
-      return {
-        clean: {
-          settlement_code: (r['סמל_ישוב'] ?? '').trim(),
-          name,
-          normalized_city: normalized,
-          population: (r['סהכ'] ?? '').trim() || null,
-        },
-        original: {
-          settlement_code: r['סמל_ישוב'],
-          name: r['שם_ישוב'],
-          normalized_city: r['שם_ישוב'],
-          population: r['סהכ'],
-        },
-      };
-    }),
+    rows: filtered.slice(offset, offset + limit),
   };
 }
 

@@ -6,7 +6,7 @@ interface SourcePreviewDialogProps {
   sourceId: string | null;
   sourceLabel: string | null;
   onClose: () => void;
-  fetchPreview: (id: string) => Promise<SourcePreviewData>;
+  fetchPreview: (id: string, offset: number, search: string) => Promise<SourcePreviewData>;
 }
 
 /** Modal wrapper for the source data preview (Radix Dialog, RTL-aware). */

@@ -1,6 +1,0 @@
-import{S as t}from"./SourcePreview-B45JOrN5.js";import"./jsx-runtime-Cf8x2fCZ.js";import"./index-yBjzXJbu.js";import"./useQuery-DBpILHb_.js";import"./query-CLJ3-KuT.js";import"./index-BlmOqGMO.js";import"./useTranslation-DeerzL5l.js";import"./context-BI7m6vaQ.js";const a={source:"deals",total:9191,offset:0,limit:100,columns:["deal_id","city","street","rooms","size_sqm","floor","deal_date","price_nis"],rows:[{clean:{deal_id:"N5000-0001",city:"תל אביב-יפו",street:"מרדכי זעירא",rooms:3,size_sqm:72,floor:2,deal_date:"2026-07-06",price_nis:345e4},original:{deal_id:1,city:5e3,street:"מרדכי זעירא 11",floor:"שניה",size_sqm:72,price_nis:345e4}},{clean:{deal_id:"N5000-0001-P1",city:"תל אביב-יפו",street:"מרדכי זעירא",rooms:3,size_sqm:72,floor:2,deal_date:"2012-06-07",price_nis:215e4},original:{deal_id:1,deal_date:"2012-06-07",price_nis:215e4,floor:"שניה"}}]},f={component:t,title:"Admin/SourcePreview"},e={args:{sourceId:"deals",fetchPreview:async()=>a}};var r,o,s;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  args: {
-    sourceId: 'deals',
-    fetchPreview: async () => data
-  }
-}`,...(s=(o=e.parameters)==null?void 0:o.docs)==null?void 0:s.source}}};const u=["Deals"];export{e as Deals,u as __namedExportsOrder,f as default};
