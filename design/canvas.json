@@ -1,14 +1,28 @@
 {
+  "pages": [
+    { "id": "page-core", "name": "מסכי ליבה" },
+    { "id": "page-extended", "name": "פרסונות נוספות + חברה" },
+    { "id": "page-mobile", "name": "מובייל" }
+  ],
   "artboards": [
-    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1440, "h": 2060, "title": "דף הבית", "is_interactive": true },
-    { "file": "Search.dc.html", "x": 1560, "y": 0, "w": 1440, "h": 980, "title": "קונים — חיפוש + מפה", "is_interactive": true },
-    { "file": "Neighborhood.dc.html", "x": 3120, "y": 0, "w": 1440, "h": 1660, "title": "דף שכונה", "is_interactive": true },
-    { "file": "Seller.dc.html", "x": 0, "y": 2200, "w": 1440, "h": 1460, "title": "מוכרים — מזכר תמחור", "is_interactive": true },
-    { "file": "Broker.dc.html", "x": 1560, "y": 2200, "w": 1440, "h": 1400, "title": "מתווכים — דו\"ח השוואות", "is_interactive": true },
-    { "file": "Admin.dc.html", "x": 3120, "y": 2200, "w": 1440, "h": 1430, "title": "ניהול — לוח בקרה", "is_interactive": true }
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1440, "h": 1720, "title": "דף הבית", "is_interactive": true, "page": "page-core" },
+    { "file": "Search.dc.html", "x": 1560, "y": 0, "w": 1440, "h": 980, "title": "קונים — חיפוש + מפה", "is_interactive": true, "page": "page-core" },
+    { "file": "Neighborhood.dc.html", "x": 3120, "y": 0, "w": 1440, "h": 1060, "title": "דף שכונה", "is_interactive": true, "page": "page-core" },
+    { "file": "Seller.dc.html", "x": 0, "y": 1860, "w": 1440, "h": 1160, "title": "מוכרים — מזכר תמחור", "is_interactive": true, "page": "page-core" },
+    { "file": "Broker.dc.html", "x": 1560, "y": 1860, "w": 1440, "h": 1180, "title": "מתווכים — דו\"ח השוואות", "is_interactive": true, "page": "page-core" },
+    { "file": "Admin.dc.html", "x": 3120, "y": 1860, "w": 1440, "h": 1160, "title": "ניהול — לוח בקרה", "is_interactive": true, "page": "page-core" },
+    { "file": "Invest.dc.html", "x": 0, "y": 0, "w": 1440, "h": 950, "title": "יזמים — סורק הזדמנויות", "is_interactive": true, "page": "page-extended" },
+    { "file": "Advisors.dc.html", "x": 1560, "y": 0, "w": 1440, "h": 900, "title": "יועצי משכנתאות — שולחן עבודה", "is_interactive": true, "page": "page-extended" },
+    { "file": "Profile.dc.html", "x": 3120, "y": 0, "w": 1440, "h": 950, "title": "הפרופיל שלי", "is_interactive": true, "page": "page-extended" },
+    { "file": "Products.dc.html", "x": 0, "y": 1100, "w": 1440, "h": 1150, "title": "מוצרים", "page": "page-extended" },
+    { "file": "About.dc.html", "x": 1560, "y": 1100, "w": 1440, "h": 1100, "title": "מי אנחנו", "page": "page-extended" },
+    { "file": "Contact.dc.html", "x": 3120, "y": 1100, "w": 1440, "h": 840, "title": "צור קשר", "page": "page-extended" },
+    { "file": "MobileHome.dc.html", "x": 0, "y": 0, "w": 390, "h": 1120, "title": "מובייל — דף הבית", "page": "page-mobile" },
+    { "file": "MobileSearch.dc.html", "x": 510, "y": 0, "w": 390, "h": 860, "title": "מובייל — חיפוש", "page": "page-mobile" }
   ],
   "annotations": [
-    { "id": "direction-note", "x": 0, "y": -190, "w": 460, "text": "דיל־לנס — אב-טיפוס UX (קליקבילי)\nמוסכמות UX בסגנון מדלן (חיפוש-גיבור, מפה+תוצאות, דף שכונה בלשוניות) עם מיתוג מקורי: ירוק #0E9A6C, נייבי #1B2A41, Rubik+Heebo.\nאינטראקציות: לשוניות חיפוש בבית · צ'יפים ומפה/מפת-חום בחיפוש · לשוניות דף שכונה + ריחוף על הגרף · מצב נכס במוכרים · הפקת דו\"ח במתווכים · טווחי זמן בניהול." }
+    { "id": "direction-note", "x": 0, "y": -270, "w": 560, "page": "page-core", "text": "דיל־לנס — אב-טיפוס UX קליקבילי, 14 מסכים בשלושה עמודים.\nמוסכמות UX בסגנון מדלן עם מיתוג מקורי: ירוק #0E9A6C, נייבי #1B2A41, Rubik+Heebo.\nעמוד 1: חמש הפרסונות הראשיות + ניהול · עמוד 2: יזמים, יועצי משכנתאות, פרופיל ועמודי חברה · עמוד 3: מובייל." },
+    { "id": "extended-note", "x": 0, "y": -200, "w": 520, "page": "page-extended", "text": "אינטראקציות בעמוד זה: לשוניות יזמים (סורק/רדאר/תיק) · לשוניות יועצים + בחירת לקוח (התקציב מתעדכן, כולל דוגמת אורנית 60%) · מתגי התראות בפרופיל." }
   ],
-  "launch": { "view": "canvas" }
+  "launch": { "view": "canvas", "page": "page-extended" }
 }

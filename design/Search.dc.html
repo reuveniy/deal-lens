@@ -64,7 +64,7 @@
               <div style="font-weight: 600; font-size: 14.5px">{{d.street}} · {{d.hood}}</div>
               <div style="font-size: 12.5px; color: #5D6B7A">{{d.attrs}}</div>
             </div>
-            <div style="text-align: left; display: flex; flex-direction: column; gap: 2px">
+            <div style="text-align: end; display: flex; flex-direction: column; gap: 2px">
               <div style="font-family: Rubik; font-weight: 700; font-size: 15.5px">{{d.price}}</div>
               <div style="font-size: 12px; color: #8A97A5">{{d.date}}</div>
             </div>
@@ -140,7 +140,7 @@ class Component extends DCLogic {
         pick: () => this.setState({ rooms: n }),
       })),
       mamad: { ...chip(mamadOn), pick: () => this.setState({ mamad: !mamadOn }) },
-      count: mamadOn ? 34 : 89,
+      count: ({ 3: [52, 121], 4: [34, 89], 5: [18, 47], 6: [5, 14] })[rooms][mamadOn ? 0 : 1],
       deals: dealData.map((d, i) => ({
         ...d,
         bg: i === sel ? '#F3FAF6' : '#FFFFFF',

@@ -17,7 +17,7 @@
     td { font-size: 13px; padding: 8px 12px; border-bottom: 1px solid #F3F1EB; }
   </style>
 </helmet>
-<div dir="rtl" lang="he" style="width: 1440px; min-height: 1430px; background: #FAFAF7">
+<div dir="rtl" lang="he" style="width: 1440px; height: 1160px; background: #FAFAF7">
 
   <div style="display: flex; align-items: center; gap: 20px; padding: 0 40px; height: 56px; background: #1B2A41; color: #FFFFFF">
     <div style="display: flex; align-items: center; gap: 8px">
@@ -56,7 +56,7 @@
     <div style="display: flex; gap: 14px">
       <div style="flex-grow: 1; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 20px">
         <div style="display: flex; gap: 14px; align-items: center">
-          <div style="font-family: Rubik; font-weight: 600; font-size: 15px">בקשות לפי שעה</div>
+          <div style="font-family: Rubik; font-weight: 600; font-size: 15px">{{chartTitle}}</div>
           <div style="display: flex; gap: 12px; font-size: 12px; color: #5D6B7A; margin-inline-start: auto">
             <span style="display: flex; gap: 5px; align-items: center"><span style="width: 10px; height: 3px; background: #0E9A6C; display: inline-block; border-radius: 2px"></span>כלל הבקשות</span>
             <span style="display: flex; gap: 5px; align-items: center"><span style="width: 10px; height: 3px; background: #3E6FD9; display: inline-block; border-radius: 2px"></span>בקשות LLM</span>
@@ -106,12 +106,20 @@
           </div>
         </div>
         <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
-          <div style="font-family: Rubik; font-weight: 600; font-size: 15px">מאגר נתונים</div>
-          <div style="font-size: 13px; color: #5D6B7A">‏2,987 עסקאות בזיכרון · הוחלף 29.08 03:12 · 4 יישובים</div>
-          <div style="display: flex; gap: 8px">
-            <div style="background: #0E9A6C; color: #FFFFFF; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; flex-grow: 1; text-align: center">רענון נתונים</div>
-            <div style="border: 1px solid #E7E5DF; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; flex-grow: 1; text-align: center">דו"ח איכות</div>
+          <div style="display: flex; align-items: center"><div style="font-family: Rubik; font-weight: 600; font-size: 15px">מקורות נתונים</div><span style="margin-inline-start: auto; font-size: 11.5px; color: #8A97A5">עדכון מקור ⇒ חישוב מחדש + טעינה לזיכרון</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; border: 1px solid #F1F0EA; border-radius: 8px; padding: 8px 11px; font-size: 12.5px">
+            <div style="flex-grow: 1"><b>עסקאות (nadlan.gov.il)</b><div style="color: #8A97A5; font-size: 11.5px">‏2,987 שורות · 4 יישובים · 29.08</div></div>
+            <span style="background: #E6F4EE; color: #0B7F59; border-radius: 6px; padding: 5px 11px; font-weight: 600">עדכון</span>
           </div>
+          <div style="display: flex; align-items: center; gap: 8px; border: 1px solid #F1F0EA; border-radius: 8px; padding: 8px 11px; font-size: 12.5px">
+            <div style="flex-grow: 1"><b>יישובים (data.gov.il)</b><div style="color: #8A97A5; font-size: 11.5px">‏1,310 שורות · 29.08</div></div>
+            <span style="background: #E6F4EE; color: #0B7F59; border-radius: 6px; padding: 5px 11px; font-weight: 600">עדכון</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; border: 1px solid #F1F0EA; border-radius: 8px; padding: 8px 11px; font-size: 12.5px">
+            <div style="flex-grow: 1"><b>אוכלוסייה (רשות האוכלוסין)</b><div style="color: #8A97A5; font-size: 11.5px">‏1,293 שורות · 29.08</div></div>
+            <span style="background: #E6F4EE; color: #0B7F59; border-radius: 6px; padding: 5px 11px; font-weight: 600">עדכון</span>
+          </div>
+          <div style="font-size: 11.5px; color: #0B7F59">חישוב אחרון: הצליח · 29.08 03:12 · ההחלפה בזיכרון אטומית — בכשל ממשיכים להגיש את המאגר הקודם.</div>
         </div>
       </div>
     </div>
@@ -130,7 +138,6 @@ class Component extends DCLogic {
     const all = [180, 120, 90, 110, 240, 420, 610, 690, 720, 680, 640, 700, 750, 720, 660, 610, 640, 700, 760, 730, 620, 480, 340, 240];
     const llm = all.map((v) => Math.round(v * 0.34));
     const x = (i) => 34 + i * 26;
-    const y = (v) => 150 - (v / 800) * 90 * (150 / 90);
     const path = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + (150 - (v / 800) * 90).toFixed(1)).join(' ');
     const d = byRange[range];
     return {
@@ -141,6 +148,7 @@ class Component extends DCLogic {
         pick: () => this.setState({ range: i }),
       })),
       reqs: d.reqs, cost: d.cost, costNote: d.costNote,
+      chartTitle: range === 0 ? 'בקשות לפי שעה' : 'בקשות לפי יום',
       allPath: path(all),
       llmPath: path(llm),
       outcomes: [

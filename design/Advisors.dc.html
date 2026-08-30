@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: Heebo, "Segoe UI", Tahoma, Arial, sans-serif; color: #1B2A41; background: #FAFAF7; }
+    a { color: #0E9A6C; } a:hover { color: #0B7F59; }
+    h1, h2, h3 { font-family: Rubik, Heebo, "Segoe UI", Tahoma, Arial, sans-serif; }
+    .grid-head { display: grid; gap: 0; font-size: 12.5px; color: #8A97A5; font-weight: 500; border-bottom: 1px solid #EEECE6; }
+    .grid-row { display: grid; gap: 0; font-size: 13.5px; border-bottom: 1px solid #F3F1EB; align-items: center; }
+  </style>
+</helmet>
+<div dir="rtl" lang="he" style="width: 1440px; height: 900px; background: #FAFAF7">
+
+  <div style="display: flex; align-items: center; gap: 24px; padding: 0 48px; height: 56px; background: #FFFFFF; border-bottom: 1px solid #E7E5DF">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="22" height="22" viewBox="0 0 28 28"><rect x="2" y="2" width="11" height="11" rx="2" fill="#0E9A6C"/><rect x="15" y="2" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="2" y="15" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="15" y="15" width="11" height="11" rx="2" fill="#1B2A41"/></svg>
+      <div style="font-family: Rubik; font-weight: 700; font-size: 17px">דיל־לנס</div>
+    </div>
+    <div style="font-size: 13.5px; color: #8A97A5">יועצי משכנתאות › <span style="color: #1B2A41; font-weight: 500">שולחן עבודה</span></div>
+    <div style="margin-inline-start: auto; display: flex; gap: 10px; align-items: center; font-size: 13px; color: #5D6B7A">
+      <span style="width: 30px; height: 30px; border-radius: 50%; background: #E9EFFB; color: #3E6FD9; display: flex; align-items: center; justify-content: center; font-weight: 600">מל</span>
+    </div>
+  </div>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 28px 48px; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="font-size: 30px; margin: 0">שולחן העבודה של היועץ</h1>
+
+    <div style="display: flex; gap: 4px; border-bottom: 1px solid #E7E5DF">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <div onClick="{{t.pick}}" style="padding: 12px 20px; font-size: 15px; font-weight: {{t.weight}}; color: {{t.color}}; border-bottom: 2px solid {{t.border}}; cursor: pointer">{{t.label}}</div>
+      </sc-for>
+    </div>
+
+    <!-- Workbench -->
+    <sc-if value="{{showClients}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; gap: 16px; align-items: flex-start">
+        <div style="width: 300px; background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
+          <div style="font-size: 13px; color: #8A97A5; padding: 6px 10px">לקוחות (3)</div>
+          <sc-for list="{{clients}}" as="c" hint-placeholder-count="3">
+            <div onClick="{{c.pick}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 3px">
+              <div style="font-weight: 600; font-size: 14.5px">{{c.name}}</div>
+              <div style="font-size: 12.5px; color: #5D6B7A">{{c.sub}}</div>
+            </div>
+          </sc-for>
+          <div style="border: 1px dashed #E7E5DF; border-radius: 10px; padding: 11px 14px; font-size: 13.5px; color: #0E9A6C; font-weight: 500; text-align: center">+ לקוח חדש</div>
+        </div>
+
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px">
+          <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 18px 22px; display: flex; gap: 36px; align-items: center">
+            <div><div style="font-size: 12.5px; color: #5D6B7A">הכנסה נטו</div><div style="font-family: Rubik; font-weight: 700; font-size: 21px">{{cl.income}}</div></div>
+            <div><div style="font-size: 12.5px; color: #5D6B7A">הון עצמי</div><div style="font-family: Rubik; font-weight: 700; font-size: 21px">{{cl.cash}}</div></div>
+            <div><div style="font-size: 12.5px; color: #5D6B7A">סוג רוכש</div><div style="font-family: Rubik; font-weight: 700; font-size: 21px">{{cl.type}}</div></div>
+            <div style="margin-inline-start: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><div style="font-size: 12.5px; color: #5D6B7A">החזר חודשי מרבי (‏40%)</div><div style="font-family: Rubik; font-weight: 700; font-size: 24px; color: #0B7F59">{{cl.payment}}</div></div>
+          </div>
+
+          <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 10px 12px">
+            <div style="font-family: Rubik; font-weight: 600; font-size: 15px; padding: 8px 12px 4px">תקציב לפי אזור — כללי בנק ישראל + מדיניות מימון לפי קרקע</div>
+            <div class="grid-head" style="grid-template-columns: 1.4fr 1fr 1fr 1.2fr 1fr; padding: 6px 12px"><span>אזור</span><span>מימון מרבי</span><span>תקרת הלוואה</span><span>תקציב רכישה</span><span>עסקאות בתקציב</span></div>
+            <div class="grid-row" style="grid-template-columns: 1.4fr 1fr 1fr 1.2fr 1fr; padding: 10px 12px"><span style="font-weight: 600">פתח תקווה (טאבו)</span><span>‏75%</span><span>‏{{cl.loan}}</span><span style="font-family: Rubik; font-weight: 700">{{cl.budget1}}</span><span style="color: #0B7F59; font-weight: 600">{{cl.deals1}}</span></div>
+            <div class="grid-row" style="grid-template-columns: 1.4fr 1fr 1fr 1.2fr 1fr; padding: 10px 12px"><span style="font-weight: 600">חולון (טאבו)</span><span>‏75%</span><span>‏{{cl.loan}}</span><span style="font-family: Rubik; font-weight: 700">{{cl.budget1}}</span><span style="color: #0B7F59; font-weight: 600">{{cl.deals2}}</span></div>
+            <div class="grid-row" style="grid-template-columns: 1.4fr 1fr 1fr 1.2fr 1fr; padding: 10px 12px"><span style="font-weight: 600">אורנית (בר-רשות)</span><span style="color: #C43D3D; font-weight: 600">‏60%~</span><span>‏{{cl.loanOranit}}</span><span style="font-family: Rubik; font-weight: 700">{{cl.budget2}}</span><span style="color: #0B7F59; font-weight: 600">{{cl.deals3}}</span></div>
+            <div style="display: flex; gap: 10px; align-items: center; padding: 10px 12px">
+              <div style="background: #0E9A6C; color: #FFFFFF; border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 600">דו"ח ללקוח (PDF)</div>
+              <span style="font-size: 12.5px; color: #8A97A5">המגבלה המחייבת: {{cl.binding}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Refi radar -->
+    <sc-if value="{{showRefi}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 14px; color: #5D6B7A">עסקאות שבוצעו בסביבת ריבית נמוכה משמעותית מהנוכחית — מדורגות לפי חיסכון חודשי משוער. ריבית בנק ישראל כיום: ‏4.5%.</div>
+        <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 10px 12px">
+          <div class="grid-head" style="grid-template-columns: 1.5fr 0.8fr 1fr 1fr 1fr 1.1fr 0.9fr; padding: 6px 12px"><span>עסקה</span><span>תאריך</span><span>מחיר</span><span>ריבית משוערת אז</span><span>פער מהיום</span><span>חיסכון חודשי משוער</span><span></span></div>
+          <sc-for list="{{refi}}" as="r" hint-placeholder-count="4">
+            <div class="grid-row" style="grid-template-columns: 1.5fr 0.8fr 1fr 1fr 1fr 1.1fr 0.9fr; padding: 10px 12px">
+              <span style="font-weight: 600">{{r.addr}}</span><span>{{r.date}}</span><span>{{r.price}}</span><span>{{r.then}}</span>
+              <span style="color: #0B7F59; font-weight: 700">{{r.delta}}</span>
+              <span style="font-family: Rubik; font-weight: 700">{{r.save}}</span>
+              <span style="color: #0E9A6C; font-weight: 600; font-size: 13px">תסריט פנייה ←</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 12.5px; color: #8A97A5">החיסכון משוער מנתוני העסקה וסביבת הריבית בלבד (ללא תנאי ההלוואה בפועל) ומסומן כהערכה בכל פנייה.</div>
+      </div>
+    </sc-if>
+
+    <!-- Bank matrix -->
+    <sc-if value="{{showMatrix}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 10px 12px">
+          <div style="display: flex; align-items: center; padding: 8px 12px 4px">
+            <div style="font-family: Rubik; font-weight: 600; font-size: 15px">מטריצת מימון בנק × אזור</div>
+            <div style="margin-inline-start: auto; background: #E6F4EE; color: #0B7F59; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600">+ עדכון מהשטח</div>
+          </div>
+          <div class="grid-head" style="grid-template-columns: 1.3fr 1fr 1.3fr 1.3fr 1fr; padding: 6px 12px"><span>בנק</span><span>טאבו מוסדר</span><span>יו"ש עירוני מוסדר</span><span>בר-רשות (אורנית)</span><span>נחלה/מושב</span></div>
+          <div class="grid-row" style="grid-template-columns: 1.3fr 1fr 1.3fr 1.3fr 1fr; padding: 9px 12px"><span style="font-weight: 600">מזרחי-טפחות</span><span>‏75%</span><span>‏70%</span><span>‏65% <span style="font-size: 11px; color: #0B7F59">✓ אומת 08.26</span></span><span>‏55%</span></div>
+          <div class="grid-row" style="grid-template-columns: 1.3fr 1fr 1.3fr 1.3fr 1fr; padding: 9px 12px"><span style="font-weight: 600">הפועלים</span><span>‏75%</span><span>‏65%</span><span>‏60% <span style="font-size: 11px; color: #C98A0A">? 3 דיווחים</span></span><span>‏50%</span></div>
+          <div class="grid-row" style="grid-template-columns: 1.3fr 1fr 1.3fr 1.3fr 1fr; padding: 9px 12px"><span style="font-weight: 600">לאומי</span><span>‏75%</span><span>‏65%</span><span>‏60% <span style="font-size: 11px; color: #C98A0A">? 2 דיווחים</span></span><span>‏55%</span></div>
+          <div class="grid-row" style="grid-template-columns: 1.3fr 1fr 1.3fr 1.3fr 1fr; padding: 9px 12px"><span style="font-weight: 600">הבינלאומי</span><span>‏75%</span><span style="color: #8A97A5">לרוב לא</span><span style="color: #8A97A5">לרוב לא</span><span style="color: #8A97A5">נדיר</span></div>
+        </div>
+        <div style="font-size: 12.5px; color: #8A97A5">התקרות הרגולטוריות (‏75/70/50) ארציות; הערכים כאן הם מדיניות בפועל כפי שדווחה מהשטח, עם רמת ודאות לכל תא.</div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tab = this.state.tab ?? 0;
+    const sel = this.state.sel ?? 0;
+    const clientDefs = [
+      { name: 'משפחת לוי', sub: 'דירה ראשונה · ‏21,000 ₪ נטו', income: '‏21,000 ₪', cash: '‏550,000 ₪', type: 'דירה יחידה', payment: '‏8,400 ₪', loan: '‏1.44 מ׳', loanOranit: '‏0.83 מ׳', budget1: '‏1.99 מ׳ ₪', budget2: '‏1.38 מ׳ ₪', deals1: 74, deals2: 58, deals3: 12, binding: 'ההכנסה (ולא ההון העצמי)' },
+      { name: 'דנה כהן', sub: 'משפרת דיור · ‏28,000 ₪ נטו', income: '‏28,000 ₪', cash: '‏1,100,000 ₪', type: 'משפרת דיור', payment: '‏11,200 ₪', loan: '‏1.92 מ׳', loanOranit: '‏1.65 מ׳', budget1: '‏3.02 מ׳ ₪', budget2: '‏2.75 מ׳ ₪', deals1: 41, deals2: 33, deals3: 9, binding: 'ההכנסה' },
+      { name: 'אבי מזרחי', sub: 'להשקעה · ‏35,000 ₪ נטו', income: '‏35,000 ₪', cash: '‏900,000 ₪', type: 'להשקעה (‏50%)', payment: '‏14,000 ₪', loan: '‏0.90 מ׳', loanOranit: '‏0.90 מ׳', budget1: '‏1.80 מ׳ ₪', budget2: '‏1.80 מ׳ ₪', deals1: 66, deals2: 51, deals3: 10, binding: 'תקרת ה-50% להשקעה' },
+    ];
+    return {
+      tabs: ['שולחן לקוחות', 'רדאר מיחזור', 'מטריצת מימון'].map((label, i) => ({
+        label,
+        weight: i === tab ? 600 : 400,
+        color: i === tab ? '#0E9A6C' : '#5D6B7A',
+        border: i === tab ? '#0E9A6C' : 'transparent',
+        pick: () => this.setState({ tab: i }),
+      })),
+      showClients: tab === 0, showRefi: tab === 1, showMatrix: tab === 2,
+      clients: clientDefs.map((c, i) => ({
+        name: c.name, sub: c.sub,
+        border: i === sel ? '#0E9A6C' : '#E7E5DF',
+        bg: i === sel ? '#F3FAF6' : '#FFFFFF',
+        pick: () => this.setState({ sel: i }),
+      })),
+      cl: clientDefs[sel],
+      refi: [
+        { addr: 'מרדכי זעירא 11, ת"א', date: '03.2021', price: '‏2.95 מ׳ ₪', then: '‏1.8%~', delta: '‏2.7%+', save: '‏2,340 ₪~' },
+        { addr: 'סוקולוב 88, חולון', date: '11.2021', price: '‏2.61 מ׳ ₪', then: '‏1.9%~', delta: '‏2.6%+', save: '‏1,980 ₪~' },
+        { addr: 'הזית 82, אורנית', date: '05.2022', price: '‏2.24 מ׳ ₪', then: '‏2.4%~', delta: '‏2.1%+', save: '‏1,410 ₪~' },
+        { addr: 'ויצמן 12, חולון', date: '01.2022', price: '‏2.78 מ׳ ₪', then: '‏2.0%~', delta: '‏2.5%+', save: '‏1,860 ₪~' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

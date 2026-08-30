@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: Heebo, "Segoe UI", Tahoma, Arial, sans-serif; color: #1B2A41; background: #FAFAF7; }
+    a { color: #0E9A6C; } a:hover { color: #0B7F59; }
+    h1, h2, h3 { font-family: Rubik, Heebo, "Segoe UI", Tahoma, Arial, sans-serif; }
+  </style>
+</helmet>
+<div dir="rtl" lang="he" style="width: 1440px; height: 950px; background: #FAFAF7">
+
+  <div style="display: flex; align-items: center; gap: 24px; padding: 0 48px; height: 56px; background: #FFFFFF; border-bottom: 1px solid #E7E5DF">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="22" height="22" viewBox="0 0 28 28"><rect x="2" y="2" width="11" height="11" rx="2" fill="#0E9A6C"/><rect x="15" y="2" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="2" y="15" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="15" y="15" width="11" height="11" rx="2" fill="#1B2A41"/></svg>
+      <div style="font-family: Rubik; font-weight: 700; font-size: 17px">דיל־לנס</div>
+    </div>
+    <div style="font-size: 13.5px; color: #8A97A5"><span style="color: #1B2A41; font-weight: 500">הפרופיל שלי</span></div>
+  </div>
+
+  <div style="max-width: 880px; margin: 0 auto; padding: 44px 48px; display: flex; flex-direction: column; gap: 18px">
+
+    <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 14px; padding: 22px 26px; display: flex; gap: 18px; align-items: center">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #E9EFFB; color: #3E6FD9; display: flex; align-items: center; justify-content: center; font-family: Rubik; font-weight: 700; font-size: 21px">יר</div>
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <div style="font-family: Rubik; font-weight: 700; font-size: 19px">יוסף ראובני</div>
+        <div style="font-size: 13.5px; color: #5D6B7A">מחובר עם Google · yny.•••@gmail.com</div>
+      </div>
+      <div style="margin-inline-start: auto; display: flex; gap: 10px; align-items: center">
+        <span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600">פרימיום (מחובר)</span>
+        <span style="border: 1px solid #E7E5DF; border-radius: 8px; padding: 8px 14px; font-size: 13.5px; font-weight: 500; color: #5D6B7A">התנתקות</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-family: Rubik; font-weight: 600; font-size: 16px">חיפושים שמורים והתראות</div>
+        <sc-for list="{{searches}}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #F1F0EA; border-radius: 10px; padding: 11px 14px">
+            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+              <div style="font-size: 14px; font-weight: 500">{{s.title}}</div>
+              <div style="font-size: 12px; color: #8A97A5">{{s.meta}}</div>
+            </div>
+            <div onClick="{{s.toggle}}" style="width: 38px; height: 22px; border-radius: 999px; background: {{s.togBg}}; position: relative; cursor: pointer; flex-shrink: 0">
+              <div style="position: absolute; top: 2px; inset-inline-start: {{s.knob}}; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(27,42,65,0.25)"></div>
+            </div>
+          </div>
+        </sc-for>
+        <div style="font-size: 12.5px; color: #8A97A5">התראה נשלחת בדוא"ל כשעסקה חדשה תואמת מגיעה ברענון נתונים.</div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-family: Rubik; font-weight: 600; font-size: 16px">שכונות במעקב</div>
+        <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #F1F0EA; border-radius: 10px; padding: 11px 14px">
+          <div style="flex-grow: 1"><div style="font-size: 14px; font-weight: 500">המשתלה, תל אביב</div><div style="font-size: 12px; color: #8A97A5">‏47.9K ₪/מ"ר · ‏6.2%+ שנתי</div></div>
+          <span style="font-size: 12.5px; color: #0E9A6C; font-weight: 500">דוח חודשי ✓</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #F1F0EA; border-radius: 10px; padding: 11px 14px">
+          <div style="flex-grow: 1"><div style="font-size: 14px; font-weight: 500">אורנית</div><div style="font-size: 12px; color: #8A97A5">‏21.4K ₪/מ"ר · ‏3.1%+ שנתי</div></div>
+          <span style="font-size: 12.5px; color: #0E9A6C; font-weight: 500">דוח חודשי ✓</span>
+        </div>
+        <div style="font-family: Rubik; font-weight: 600; font-size: 16px; margin-top: 8px">מסמכים שמורים</div>
+        <div style="display: flex; gap: 8px; font-size: 13px">
+          <span style="background: #F1F0EA; border-radius: 8px; padding: 7px 12px">מזכר תמחור — זעירא 11.pdf</span>
+          <span style="background: #F1F0EA; border-radius: 8px; padding: 7px 12px">דו"ח משכנתא — 08.26.pdf</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 18px 20px; display: flex; align-items: center; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1">
+        <div style="font-family: Rubik; font-weight: 600; font-size: 15px">הנתונים שאנחנו שומרים עליך</div>
+        <div style="font-size: 13px; color: #5D6B7A">אימייל, שם ומזהה Google · החיפושים, המעקבים והמסמכים שלמעלה — ולא שום דבר אחר.</div>
+      </div>
+      <span style="border: 1px solid #E7E5DF; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; color: #5D6B7A">ייצוא הנתונים</span>
+    </div>
+
+    <div style="border: 1px solid #F0D5D5; background: #FDF7F7; border-radius: 12px; padding: 18px 20px; display: flex; align-items: center; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1">
+        <div style="font-family: Rubik; font-weight: 600; font-size: 15px; color: #C43D3D">מחיקת חשבון</div>
+        <div style="font-size: 13px; color: #5D6B7A">מחיקה מיידית של החשבון וכל הנתונים השמורים. פעולה בלתי הפיכה.</div>
+      </div>
+      <span style="border: 1px solid #C43D3D; color: #C43D3D; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600">מחיקת החשבון</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = this.state.on ?? [true, true, false];
+    const defs = [
+      { title: "4 חד' עם ממ\"ד בתל אביב עד ‏4.8 מ׳", meta: 'נשמר 12.08 · 3 עסקאות חדשות החודש' },
+      { title: "3-4 חד' בחולון, משופץ", meta: 'נשמר 02.08 · עסקה חדשה אתמול' },
+      { title: 'דירות גן באורנית', meta: 'נשמר 29.07 · אין חדשות' },
+    ];
+    return {
+      searches: defs.map((s, i) => ({
+        ...s,
+        togBg: on[i] ? '#0E9A6C' : '#D7D4CC',
+        knob: on[i] ? '18px' : '2px',
+        toggle: () => {
+          const next = on.slice();
+          next[i] = !next[i];
+          this.setState({ on: next });
+        },
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

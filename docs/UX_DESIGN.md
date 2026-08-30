@@ -75,10 +75,21 @@ end-of-line direct labels. Single-series charts carry no legend.
   table + "מצב מוגבל" banner; everything else on these screens already works
   without the model.
 
-## Still to design (next passes)
+## Screen inventory (all designed — 14 artboards, 3 canvas pages)
 
-- Yazamim (/invest) and advisors (/advisors) screens — nav is in place; flip
-  screener and refinancing radar reuse patterns 1–4 + a ranked-list anatomy.
-- Mobile (390px) versions of home + search; company shell pages (content
-  exists in `content/site-copy.md`); profile page; empty/first-run states;
-  Arabic RTL + LTR locale QA pass.
+- **מסכי ליבה**: home · buyer search+map/heatmap · neighborhood page · seller
+  pricing memo · broker comps report · admin dashboard (incl. per-source dataset
+  management: deals/settlements/population rows, update ⇒ full recompute ⇒
+  atomic in-memory swap, previous store kept on failure).
+- **פרסונות נוספות + חברה**: yazamim (flip screener / equity radar / portfolio
+  tabs) · mortgage advisors (client workbench with the Oranit-60% budget demo /
+  refinancing radar / crowd-maintained bank×area matrix) · profile (saved
+  searches with alert toggles, watchlist, stored-data card, account deletion) ·
+  products · about · contact.
+- **מובייל** (390px): home · search (answer card + list, floating map/heatmap
+  button as a bottom-sheet entry).
+
+## Still to design (later passes)
+
+- Empty/first-run and error states beyond the degraded-mode banner; Arabic RTL
+  and LTR-locale QA pass; company pages in the other six locales.

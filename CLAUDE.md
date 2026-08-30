@@ -180,6 +180,14 @@ users get higher quotas plus:
 - Anomaly explainer (#5), dataset ops: coverage dashboard (settlements fetched
   vs. population ranking), run/monitor the fetch→convert pipeline, LLM usage &
   cost meter (tokens/day per feature vs. budget).
+- **Source dataset management**: admin can update each source dataset
+  independently — deals (run/refresh nadlan.gov.il fetches), the settlements
+  list, the settlement-population dataset, yeshuvim, and future sources (BoI
+  rates, GeoJSON boundaries). Updating **any** source triggers a full pipeline
+  recompute (convert → clean → derived stats/rollups/SSG pages) and an atomic
+  reload into the in-memory store; per-source rows show version/fetched-at/row
+  count and last-recompute status. A failed recompute keeps serving the previous
+  store — swap only on success.
 - **LLM credentials management**: admin can set/rotate the LLM provider token
   (Claude API key, or the active provider's) from the admin UI at runtime — paste a
   new key, the server validates it with a one-token test call, hot-swaps the adapter
@@ -216,9 +224,12 @@ users get higher quotas plus:
   the full dataset is a few thousand rows / a few MB — it trivially fits in memory,
   and in-process lookups beat any DB round-trip. All query features (filters,
   aggregates, comps, AVM) are pure TypeScript over these structures.
-- **Data updates**: an admin-triggered (or pipeline-triggered) reload re-parses the
-  files into a fresh store and atomically swaps the reference — no restart, no
-  partial reads. Derived caches (one-pagers, stat rollups) rebuild on swap.
+- **Data updates**: updating any source dataset from /admin (deals, settlements,
+  population, …) reruns the full pipeline — convert → clean → derived stats —
+  then re-parses everything into a fresh store and atomically swaps the
+  reference — no restart, no partial reads. Derived caches (one-pagers, stat
+  rollups, SSG pages) rebuild on swap; on any pipeline failure the previous
+  store keeps serving and the error surfaces in /admin.
 - **Mutable runtime state** (scraper flags, LLM key, circuit state, future broker
   keys): small JSON files on the droplet's persistent volume, written atomically
   (temp file + rename), loaded at boot — consistent with the no-database rule, and

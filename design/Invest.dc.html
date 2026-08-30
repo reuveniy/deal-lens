@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: Heebo, "Segoe UI", Tahoma, Arial, sans-serif; color: #1B2A41; background: #FAFAF7; }
+    a { color: #0E9A6C; } a:hover { color: #0B7F59; }
+    h1, h2, h3 { font-family: Rubik, Heebo, "Segoe UI", Tahoma, Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; }
+    th { text-align: start; font-size: 12.5px; color: #8A97A5; font-weight: 500; padding: 8px 12px; border-bottom: 1px solid #EEECE6; }
+    td { font-size: 13.5px; padding: 10px 12px; border-bottom: 1px solid #F3F1EB; }
+  </style>
+</helmet>
+<div dir="rtl" lang="he" style="width: 1440px; height: 950px; background: #FAFAF7">
+
+  <div style="display: flex; align-items: center; gap: 24px; padding: 0 48px; height: 56px; background: #FFFFFF; border-bottom: 1px solid #E7E5DF">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="22" height="22" viewBox="0 0 28 28"><rect x="2" y="2" width="11" height="11" rx="2" fill="#0E9A6C"/><rect x="15" y="2" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="2" y="15" width="11" height="11" rx="2" fill="#BFE5D5"/><rect x="15" y="15" width="11" height="11" rx="2" fill="#1B2A41"/></svg>
+      <div style="font-family: Rubik; font-weight: 700; font-size: 17px">דיל־לנס</div>
+    </div>
+    <div style="font-size: 13.5px; color: #8A97A5">יזמים › <span style="color: #1B2A41; font-weight: 500">סורק הזדמנויות</span></div>
+    <div style="margin-inline-start: auto; font-size: 13px"><span style="background: #FFF9EE; border: 1px solid #EAD9B0; color: #8A6A14; border-radius: 999px; padding: 5px 12px">התראות על הזדמנויות חדשות — למנויים</span></div>
+  </div>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 30px 48px; display: flex; flex-direction: column; gap: 18px">
+    <h1 style="font-size: 32px; margin: 0">רכישה. שיפוץ. מכירה. במספרים.</h1>
+
+    <div style="display: flex; gap: 4px; border-bottom: 1px solid #E7E5DF">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <div onClick="{{t.pick}}" style="padding: 12px 20px; font-size: 15px; font-weight: {{t.weight}}; color: {{t.color}}; border-bottom: 2px solid {{t.border}}; cursor: pointer">{{t.label}}</div>
+      </sc-for>
+    </div>
+
+    <!-- Screener -->
+    <sc-if value="{{showScreener}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="font-size: 13px; color: #5D6B7A">סינון:</span>
+          <span style="border: 1px solid #0E9A6C; background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 500">תל אביב + חולון</span>
+          <span style="border: 1px solid #E7E5DF; background: #FFFFFF; color: #5D6B7A; border-radius: 999px; padding: 6px 14px; font-size: 13.5px">תקציב עד ‏3.5 מ׳ ₪</span>
+          <span style="border: 1px solid #E7E5DF; background: #FFFFFF; color: #5D6B7A; border-radius: 999px; padding: 6px 14px; font-size: 13.5px">ROI מעל 12%</span>
+          <span style="margin-inline-start: auto; font-size: 13px; color: #5D6B7A">8 הזדמנויות · מיון: ROI ↓</span>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 8px 10px">
+          <div style="display: grid; grid-template-columns: 1.5fr 0.9fr 1.1fr 0.9fr 1.1fr 0.7fr 0.7fr 0.8fr 0.9fr; gap: 0; padding: 8px 12px; font-size: 12.5px; color: #8A97A5; font-weight: 500; border-bottom: 1px solid #EEECE6"><span>נכס</span><span>מצב</span><span>מחיר שוק</span><span>פער שיפוץ</span><span>שווי צפוי אחרי</span><span>ROI</span><span></span><span>ודאות</span><span></span></div>
+          <sc-for list="{{opps}}" as="o" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 1.5fr 0.9fr 1.1fr 0.9fr 1.1fr 0.7fr 0.7fr 0.8fr 0.9fr; gap: 0; padding: 10px 12px; font-size: 13.5px; border-bottom: 1px solid #F3F1EB; align-items: center">
+              <span style="font-weight: 600">{{o.addr}}</span>
+              <span><span style="background: #FDF1F1; color: #C43D3D; border-radius: 999px; padding: 3px 10px; font-size: 12px">דורש שיפוץ</span></span>
+              <span>{{o.buy}}</span><span>{{o.gap}}</span><span>{{o.after}}</span>
+              <span style="font-family: Rubik; font-weight: 700; color: #0B7F59; font-size: 15px">{{o.roi}}</span>
+              <span style="padding-inline-end: 12px"><span style="display: block; height: 6px; background: #F1F0EA; border-radius: 3px"><span style="display: block; height: 6px; width: {{o.roiW}}; background: #0E9A6C; border-radius: 3px"></span></span></span>
+              <span style="font-size: 12px; color: #5D6B7A">{{o.conf}}</span>
+              <span style="color: #0E9A6C; font-weight: 600; font-size: 13px">תזה מלאה ←</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 14px">
+          <div style="flex-grow: 1; background: #FFFFFF; border: 1px solid #CBE7DA; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-family: Rubik; font-weight: 600; font-size: 15px">תזת השקעה — לה גווארדיה 40</div>
+            <div style="font-size: 14px; line-height: 1.7">רכישה ב-‏2.71 מ׳ ₪ (עסקה 04.2026). דירות משופצות דומות בנווה עופר נסגרו ב-‏3.28–3.41 מ׳ ₪ (5 עסקאות, 12ח׳). בהנחת שיפוץ של ‏280 א׳ ₪ — רווח גולמי צפוי של <b>‏330–460 א׳ ₪ (12–17%)</b>. קצב עסקאות בשכונה: 3.2/חודש — צפי אחזקה קצר.</div>
+            <div style="display: flex; gap: 8px; align-items: center"><span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600">מבוסס על 11 עסקאות</span><span style="font-size: 12px; color: #8A97A5">הערכה סטטיסטית — אינה ייעוץ השקעות</span></div>
+          </div>
+          <div style="width: 330px; border: 1px dashed #E7E5DF; border-radius: 12px; padding: 16px 20px; font-size: 13px; color: #8A97A5; line-height: 1.6">רמת גן — פחות מ-5 עסקאות "דורש שיפוץ" ב-12 החודשים האחרונים: אין מספיק נתונים לחישוב פער שיפוץ אמין, ולכן שכונותיה אינן מוצגות בסורק.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Equity radar -->
+    <sc-if value="{{showRadar}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 14px; color: #5D6B7A">נכסים שנרכשו לפני שנים רבות במחיר נמוך משמעותית מהשווי הנוכחי — הון עצמי גבוה, הסתברות מכירה גבוהה. מבוסס על היסטוריית עסקאות קודמות לנכס.</div>
+        <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 8px 10px">
+          <table>
+            <tr><th>נכס</th><th>נרכש</th><th>מחיר רכישה</th><th>שווי מוערך היום</th><th>הון עצמי מוערך</th><th>התחדשות עירונית</th><th></th></tr>
+            <tr><td style="font-weight: 600">מרדכי זעירא 11, המשתלה</td><td>06.2012</td><td>‏2.15 מ׳ ₪</td><td>‏3.52 מ׳ ₪</td><td style="color: #0B7F59; font-weight: 700">‏64%+</td><td><span style="color: #8A97A5; font-size: 12.5px">—</span></td><td style="color: #0E9A6C; font-weight: 600; font-size: 13px">נימוק פנייה ←</td></tr>
+            <tr><td style="font-weight: 600">ההסתדרות 12, חולון</td><td>01.2004</td><td>‏0.89 מ׳ ₪</td><td>‏2.63 מ׳ ₪</td><td style="color: #0B7F59; font-weight: 700">‏195%+</td><td><span style="background: #E9EFFB; color: #3E6FD9; border-radius: 999px; padding: 3px 10px; font-size: 12px">מועמד פינוי-בינוי</span></td><td style="color: #0E9A6C; font-weight: 600; font-size: 13px">נימוק פנייה ←</td></tr>
+            <tr><td style="font-weight: 600">שדרות נורדאו 8, ת"א</td><td>03.2009</td><td>‏1.62 מ׳ ₪</td><td>‏4.11 מ׳ ₪</td><td style="color: #0B7F59; font-weight: 700">‏154%+</td><td><span style="background: #E9EFFB; color: #3E6FD9; border-radius: 999px; padding: 3px 10px; font-size: 12px">תמ"א 38 פוטנציאלי</span></td><td style="color: #0E9A6C; font-weight: 600; font-size: 13px">נימוק פנייה ←</td></tr>
+          </table>
+        </div>
+        <div style="font-size: 12.5px; color: #8A97A5">ההערכות סטטיסטיות ומסומנות ככאלה; אין במידע משום אינדיקציה שהבעלים מציעים את הנכס למכירה.</div>
+      </div>
+    </sc-if>
+
+    <!-- Portfolio -->
+    <sc-if value="{{showPortfolio}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-family: Rubik; font-weight: 600; font-size: 16px">סוקולוב 61, חולון</div><span style="background: #E6F4EE; color: #0B7F59; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600">החזק</span></div>
+          <div style="font-size: 13px; color: #5D6B7A">נרכש 01.2026 · ‏2.98 מ׳ ₪ · בשיפוץ</div>
+          <div style="display: flex; gap: 24px"><div><div style="font-size: 12px; color: #8A97A5">שווי נוכחי מוערך</div><div style="font-family: Rubik; font-weight: 700; font-size: 21px">‏3.31 מ׳ ₪</div></div><div><div style="font-size: 12px; color: #8A97A5">שינוי מהרכישה</div><div style="font-family: Rubik; font-weight: 700; font-size: 21px; color: #0B7F59">‏11.1%+</div></div></div>
+          <div style="font-size: 13px; color: #5D6B7A; line-height: 1.6">מזכר רבעוני: קצב העסקאות בשכונה יציב והפער מול משופץ עדיין ‏9% — סיום השיפוץ לפני מכירה נתמך בנתונים.</div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E7E5DF; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-family: Rubik; font-weight: 600; font-size: 16px">הזית 82, אורנית</div><span style="background: #FFF9EE; border: 1px solid #EAD9B0; color: #8A6A14; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600">שקול מכירה</span></div>
+          <div style="font-size: 13px; color: #5D6B7A">נרכש 03.2024 · ‏2.42 מ׳ ₪ · מושכר</div>
+          <div style="display: flex; gap: 24px"><div><div style="font-size: 12px; color: #8A97A5">שווי נוכחי מוערך</div><div style="font-family: Rubik; font-weight: 700; font-size: 21px">‏2.86 מ׳ ₪</div></div><div><div style="font-size: 12px; color: #8A97A5">שינוי מהרכישה</div><div style="font-family: Rubik; font-weight: 700; font-size: 21px; color: #0B7F59">‏18.2%+</div></div></div>
+          <div style="font-size: 13px; color: #5D6B7A; line-height: 1.6">מזכר רבעוני: קצב העסקאות באורנית ירד ‏28% בשני רבעונים; מימוש בשוק הנוכחי צפוי להניב את רוב הרווח שנצבר.</div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tab = this.state.tab ?? 0;
+    return {
+      tabs: ['סורק הזדמנויות', 'רדאר הון עצמי', 'התיק שלי'].map((label, i) => ({
+        label,
+        weight: i === tab ? 600 : 400,
+        color: i === tab ? '#0E9A6C' : '#5D6B7A',
+        border: i === tab ? '#0E9A6C' : 'transparent',
+        pick: () => this.setState({ tab: i }),
+      })),
+      showScreener: tab === 0, showRadar: tab === 1, showPortfolio: tab === 2,
+      opps: [
+        { addr: 'לה גווארדיה 40, ת"א', buy: '‏2.71 מ׳ ₪', gap: '‏17%', after: '‏3.28–3.41 מ׳', roi: '‏17%', roiW: '100%', conf: '11 עסקאות' },
+        { addr: 'ההסתדרות 77, חולון', buy: '‏2.38 מ׳ ₪', gap: '‏14%', after: '‏2.79–2.91 מ׳', roi: '‏15%', roiW: '88%', conf: '9 עסקאות' },
+        { addr: 'קוגל 3, חולון', buy: '‏2.55 מ׳ ₪', gap: '‏12%', after: '‏2.94–3.05 מ׳', roi: '‏13%', roiW: '76%', conf: '8 עסקאות' },
+        { addr: 'שדרות ירושלים 60, ת"א-יפו', buy: '‏2.94 מ׳ ₪', gap: '‏11%', after: '‏3.32–3.49 מ׳', roi: '‏12%', roiW: '70%', conf: '6 עסקאות' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

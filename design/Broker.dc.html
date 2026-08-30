@@ -17,7 +17,7 @@
     td { font-size: 13.5px; padding: 9px 12px; border-bottom: 1px solid #F3F1EB; }
   </style>
 </helmet>
-<div dir="rtl" lang="he" style="width: 1440px; min-height: 1400px; background: #FAFAF7">
+<div dir="rtl" lang="he" style="width: 1440px; height: 1180px; background: #FAFAF7">
 
   <div style="display: flex; align-items: center; gap: 24px; padding: 0 48px; height: 56px; background: #FFFFFF; border-bottom: 1px solid #E7E5DF">
     <div style="display: flex; align-items: center; gap: 8px">
@@ -64,18 +64,16 @@
           <div style="font-family: Rubik; font-weight: 600; font-size: 15px">6 העסקאות הדומות ביותר</div>
           <div style="margin-inline-start: auto; font-size: 12.5px; color: #8A97A5">התאמה לפי שכונה, גודל, מצב, קומה ועדכניות</div>
         </div>
-        <table>
-          <tr><th>כתובת</th><th>דמיון</th><th></th><th>חדרים</th><th>מ"ר</th><th>קומה</th><th>מצב</th><th>תאריך</th><th>מחיר</th><th>‏₪/מ"ר</th></tr>
-          <sc-for list="{{comps}}" as="c" hint-placeholder-count="6">
-            <tr>
-              <td style="font-weight: 500">{{c.addr}}</td>
-              <td style="color: #0B7F59; font-weight: 600">{{c.sim}}%</td>
-              <td style="width: 70px"><div style="height: 6px; background: #F1F0EA; border-radius: 3px"><div style="height: 6px; width: {{c.sim}}%; background: #0E9A6C; border-radius: 3px"></div></div></td>
-              <td>{{c.rooms}}</td><td>{{c.sqm}}</td><td>{{c.floor}}</td><td>{{c.cond}}</td><td>{{c.date}}</td>
-              <td style="font-weight: 600">{{c.price}}</td><td>{{c.ppsqm}}</td>
-            </tr>
-          </sc-for>
-        </table>
+        <div style="display: grid; grid-template-columns: 1.6fr 0.6fr 0.8fr 0.6fr 0.5fr 0.6fr 0.8fr 0.7fr 1.1fr 0.8fr; gap: 0; padding: 8px 12px; font-size: 12.5px; color: #8A97A5; font-weight: 500; border-bottom: 1px solid #EEECE6"><span>כתובת</span><span>דמיון</span><span></span><span>חדרים</span><span>מ"ר</span><span>קומה</span><span>מצב</span><span>תאריך</span><span>מחיר</span><span>‏₪/מ"ר</span></div>
+        <sc-for list="{{comps}}" as="c" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 1.6fr 0.6fr 0.8fr 0.6fr 0.5fr 0.6fr 0.8fr 0.7fr 1.1fr 0.8fr; gap: 0; padding: 9px 12px; font-size: 13.5px; border-bottom: 1px solid #F3F1EB; align-items: center">
+            <span style="font-weight: 500">{{c.addr}}</span>
+            <span style="color: #0B7F59; font-weight: 600">{{c.sim}}%</span>
+            <span style="padding-inline-end: 12px"><span style="display: block; height: 6px; background: #F1F0EA; border-radius: 3px"><span style="display: block; height: 6px; width: {{c.sim}}%; background: #0E9A6C; border-radius: 3px"></span></span></span>
+            <span>{{c.rooms}}</span><span>{{c.sqm}}</span><span>{{c.floor}}</span><span>{{c.cond}}</span><span>{{c.date}}</span>
+            <span style="font-weight: 600">{{c.price}}</span><span>{{c.ppsqm}}</span>
+          </div>
+        </sc-for>
       </div>
 
       <!-- Memo -->
@@ -95,7 +93,7 @@
 <script data-dc-script data-props='{}'>
 class Component extends DCLogic {
   renderVals() {
-    const ready = this.state.ready ?? true;
+    const ready = this.state.ready ?? false;
     return {
       ready,
       btnLabel: ready ? 'הפקה מחדש' : 'הפקת דו"ח השוואות',
