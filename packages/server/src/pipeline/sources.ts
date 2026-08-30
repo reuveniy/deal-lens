@@ -107,7 +107,9 @@ export interface SourcePreview {
   offset: number;
   limit: number;
   columns: string[];
-  rows: { clean: Record<string, unknown>; raw: unknown }[];
+  // clean = the loaded in-memory value; original = the pre-transformation value
+  // of THAT field in the raw record (only where a source field exists for it)
+  rows: { clean: Record<string, unknown>; original: Record<string, unknown> }[];
 }
 
 const DEAL_COLUMNS = [
@@ -127,6 +129,41 @@ const DEAL_COLUMNS = [
   'price_per_sqm_calc',
   'source',
 ];
+
+// clean deal column -> the raw nadlan field it was derived from
+const NADLAN_FIELD: Record<string, string> = {
+  deal_id: 'row_id',
+  city: 'settlmentID',
+  neighborhood: 'neighborhoodName',
+  street: 'address',
+  property_type: 'dealNature',
+  rooms: 'roomNum',
+  size_sqm: 'assetArea',
+  floor: 'floor',
+  total_floors: 'buildingFloors',
+  year_built: 'yearBuilt',
+  deal_date: 'dealDate',
+  price_nis: 'dealAmount',
+  price_per_sqm_calc: 'priceSM',
+};
+
+/** original[col] for one deal row, per source shape. */
+function dealOriginals(dealId: string, raw: unknown): Record<string, unknown> {
+  if (!raw || typeof raw !== 'object') return {};
+  const record = raw as Record<string, unknown>;
+  const original: Record<string, unknown> = {};
+  if (dealId.startsWith('N')) {
+    for (const [col, field] of Object.entries(NADLAN_FIELD)) {
+      if (record[field] !== undefined && record[field] !== null) original[col] = record[field];
+    }
+  } else {
+    // madlan sample: same column names, values as the raw CSV strings
+    for (const col of DEAL_COLUMNS) {
+      if (record[col] !== undefined) original[col] = record[col];
+    }
+  }
+  return original;
+}
 
 function parseCsv(file: string): Record<string, string>[] {
   const text = readFileSync(file, 'utf8');
@@ -154,7 +191,7 @@ export function buildSourcePreview(
       columns: DEAL_COLUMNS,
       rows: wanted.slice(offset, offset + limit).map((d) => ({
         clean: Object.fromEntries(DEAL_COLUMNS.map((c) => [c, (d as Record<string, unknown>)[c]])),
-        raw: store.rawById.get(d.deal_id) ?? null,
+        original: dealOriginals(d.deal_id, store.rawById.get(d.deal_id)),
       })),
     };
   }
@@ -182,7 +219,7 @@ export function buildSourcePreview(
           district: String(e.district ?? '').trim() || null,
           population: e.population ?? null,
         },
-        raw: e,
+        original: { name: e.name, normalized_city: e.name, district: e.district },
       })),
     };
   }
@@ -210,7 +247,12 @@ export function buildSourcePreview(
           normalized_city: normalized,
           population: (r['סהכ'] ?? '').trim() || null,
         },
-        raw: r,
+        original: {
+          settlement_code: r['סמל_ישוב'],
+          name: r['שם_ישוב'],
+          normalized_city: r['שם_ישוב'],
+          population: r['סהכ'],
+        },
       };
     }),
   };

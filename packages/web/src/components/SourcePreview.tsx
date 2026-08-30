@@ -8,7 +8,7 @@ export interface SourcePreviewData {
   offset: number;
   limit: number;
   columns: string[];
-  rows: { clean: Record<string, unknown>; raw: unknown }[];
+  rows: { clean: Record<string, unknown>; original: Record<string, unknown> }[];
 }
 
 interface SourcePreviewProps {
@@ -25,15 +25,22 @@ function cell(v: unknown): string {
   return String(v);
 }
 
+/** True when the field was actually changed by the transformation. */
+function wasTransformed(cleanValue: unknown, originalValue: unknown): boolean {
+  if (originalValue === undefined) return false;
+  const orig = String(originalValue).trim();
+  const clean = cleanValue === null || cleanValue === undefined ? '' : String(cleanValue);
+  return orig !== clean;
+}
+
 /**
- * The cleaned in-memory rows of one source, as a paginated table (100/page);
- * hovering a row reveals the original record exactly as it appears in the raw
- * file, pre-transformation.
+ * The cleaned in-memory rows of one source, paginated (100/page). Cells whose
+ * value was changed by the in-memory transformation are marked with a dotted
+ * underline; hovering such a cell shows the original value of THAT field.
  */
 export function SourcePreview({ sourceId, fetchPreview }: SourcePreviewProps) {
   const { t } = useTranslation();
   const [page, setPage] = useState(0);
-  const [hoverRaw, setHoverRaw] = useState<unknown>(null);
 
   const preview = useQuery({
     queryKey: ['admin', 'preview', sourceId, page],
@@ -61,6 +68,8 @@ export function SourcePreview({ sourceId, fetchPreview }: SourcePreviewProps) {
             total: total.toLocaleString('he-IL'),
           })}
         </span>
+        <span className="text-[11.5px] text-faint">·</span>
+        <span className="text-[11.5px] text-faint">{t('admin.preview.hoverHint')}</span>
         <div className="ms-auto flex items-center gap-1.5">
           <button
             type="button"
@@ -83,9 +92,9 @@ export function SourcePreview({ sourceId, fetchPreview }: SourcePreviewProps) {
           </button>
         </div>
       </div>
-      <div className="max-h-[46vh] min-h-0 grow overflow-auto rounded-lg border border-line-soft">
+      <div className="min-h-0 grow overflow-auto rounded-lg border border-line-soft">
         <table className="w-full text-[12.5px]">
-          <thead className="sticky top-0 bg-surface">
+          <thead className="sticky top-0 z-10 bg-surface">
             <tr>
               {columns.map((c) => (
                 <th
@@ -102,34 +111,32 @@ export function SourcePreview({ sourceId, fetchPreview }: SourcePreviewProps) {
               <tr
                 // biome-ignore lint/suspicious/noArrayIndexKey: static page slice
                 key={`${offset}-${i}`}
-                onMouseEnter={() => setHoverRaw(r.raw)}
-                onMouseLeave={() => setHoverRaw(null)}
-                className="border-b border-line-soft last:border-b-0 hover:bg-primary-tint/40"
+                className="border-b border-line-soft last:border-b-0 hover:bg-primary-tint/30"
               >
-                {columns.map((c) => (
-                  <td key={c} className="whitespace-nowrap px-2 py-1">
-                    {cell(r.clean[c])}
-                  </td>
-                ))}
+                {columns.map((c) => {
+                  const transformed = wasTransformed(r.clean[c], r.original[c]);
+                  return (
+                    <td key={c} className="whitespace-nowrap px-2 py-1">
+                      {transformed ? (
+                        <span className="group relative inline-block cursor-help border-b border-dotted border-secondary font-medium text-secondary">
+                          {cell(r.clean[c])}
+                          <span
+                            dir="auto"
+                            className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[11px] text-white shadow-lg group-hover:block"
+                          >
+                            {t('admin.preview.originalPrefix')} {cell(r.original[c])}
+                          </span>
+                        </span>
+                      ) : (
+                        cell(r.clean[c])
+                      )}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-      <div className="min-h-[9rem] shrink-0 rounded-lg border border-secondary-tint bg-secondary-tint/40 p-2.5">
-        <div className="mb-1 text-[11px] font-semibold text-secondary">
-          {t('admin.preview.rawTitle')}
-        </div>
-        {hoverRaw !== null ? (
-          <pre
-            dir="ltr"
-            className="max-h-32 overflow-auto whitespace-pre-wrap break-all font-mono text-[11px] leading-relaxed"
-          >
-            {JSON.stringify(hoverRaw, null, 1)}
-          </pre>
-        ) : (
-          <div className="text-[11.5px] text-faint">{t('admin.preview.hoverHint')}</div>
-        )}
       </div>
     </div>
   );

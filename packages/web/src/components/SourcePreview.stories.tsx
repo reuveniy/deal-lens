@@ -20,13 +20,13 @@ const data: SourcePreviewData = {
         deal_date: '2026-07-06',
         price_nis: 3450000,
       },
-      raw: {
-        row_id: 1,
-        settlmentID: 5000,
-        address: 'מרדכי זעירא 11',
+      original: {
+        deal_id: 1,
+        city: 5000,
+        street: 'מרדכי זעירא 11',
         floor: 'שניה',
-        assetArea: 72,
-        dealAmount: 3450000,
+        size_sqm: 72,
+        price_nis: 3450000,
       },
     },
     {
@@ -40,7 +40,7 @@ const data: SourcePreviewData = {
         deal_date: '2012-06-07',
         price_nis: 2150000,
       },
-      raw: { prev_of: 1, dealDate: '2012-06-07', dealAmount: 2150000, floor: 'שניה' },
+      original: { deal_id: 1, deal_date: '2012-06-07', price_nis: 2150000, floor: 'שניה' },
     },
   ],
 };
