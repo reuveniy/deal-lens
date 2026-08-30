@@ -84,6 +84,13 @@ export const api = {
     request<SafeRoomPremium>(
       withLocale(`/api/safe-room-premium${city ? `?city=${encodeURIComponent(city)}` : ''}`),
     ),
+  dealSchools: (dealId: string) =>
+    request<{
+      located: boolean;
+      city: string | null;
+      street: string | null;
+      nearest: import('@deallens/shared').NearestSchools | null;
+    }>(`/api/deal/${encodeURIComponent(dealId)}/schools`),
   me: () =>
     request<{
       email: string | null;

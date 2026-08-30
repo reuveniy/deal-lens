@@ -3,6 +3,7 @@ import type {
   ComparisonResult,
   NegotiationResult,
   RequirementResult,
+  School,
   TutorAnswer,
 } from '@deallens/shared';
 import {
@@ -12,6 +13,7 @@ import {
   QuerySpecSchema,
   RealityInputSchema,
   latinCity,
+  nearestByStage,
 } from '@deallens/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { poisonResult } from '../antiscrape/poison.ts';
@@ -206,6 +208,27 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
       errorPct <= 5 ? 'spot_on' : errorPct <= 20 ? 'close' : 'off';
     const response: TutorAnswer = { guess, actual, errorPct, verdict };
     return response;
+  });
+
+  // Nearest schools for a deal (#buyers): resolve the deal's street to lon/lat
+  // via the geocode cache, then the closest daycare / elementary / middle / high.
+  app.get('/api/deal/:id/schools', async (request, reply) => {
+    guard(request);
+    const store = holder.get();
+    const id = decodeURIComponent((request.params as { id: string }).id);
+    const deal = store.deals.find((d) => d.deal_id === id);
+    if (!deal) return reply.code(404).send({ error: 'unknown_deal' });
+
+    // Geocode key matches the pipeline: the raw source row's city|street.
+    const rawRow = store.rawById.get(id) as { city?: string; street?: string } | undefined;
+    const city = (rawRow?.city ?? deal.city ?? '').trim();
+    const street = (rawRow?.street ?? deal.street ?? '').trim();
+    const coords = store.geocode.get(`${city}|${street}`);
+    if (!coords) {
+      return { located: false, city: deal.city, street: deal.street, nearest: null };
+    }
+    const nearest = nearestByStage(coords.lat, coords.lon, store.schools as School[]);
+    return { located: true, city: deal.city, street: deal.street, nearest };
   });
 
   // Requirement translator (#3): a free wishlist -> QuerySpec -> trade-off

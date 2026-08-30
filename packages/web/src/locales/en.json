@@ -399,5 +399,18 @@
     "notConfigured": "Sign-in is not configured in this environment.",
     "cancel": "Cancel",
     "loginFailed": "Sign-in failed, please try again."
+  },
+  "schools": {
+    "title": "Nearest schools",
+    "daycare": "Daycare (under 6)",
+    "elementary": "Elementary school",
+    "middle": "Middle school",
+    "high": "High school",
+    "km": "{{km}} km",
+    "none": "none found",
+    "notLocated": "This address could not be located on the map (only madlan deals are geocoded).",
+    "loading": "Finding schools…",
+    "show": "Schools",
+    "approx": "straight-line from street centroid (no house number)"
   }
 }

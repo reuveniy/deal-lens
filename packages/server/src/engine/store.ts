@@ -5,7 +5,9 @@ import {
   DealSchema,
   type MadlanRow,
   type NadlanItem,
+  type School,
   type YeshuvimRow,
+  buildSchools,
   isPriceable,
   madlanRowsToDeals,
   nadlanItemsToDeals,
@@ -36,15 +38,23 @@ export class DealStore {
   readonly rawById: ReadonlyMap<string, unknown>;
   /** normalized Hebrew city -> official Latin name (for the English UI). */
   readonly cityEn: ReadonlyMap<string, string>;
+  /** all education institutions (with lon/lat), for nearest-schools lookups. */
+  readonly schools: readonly School[];
+  /** "<city>|<street>" -> geocoded lon/lat for placing deals on the map. */
+  readonly geocode: ReadonlyMap<string, { lat: number; lon: number }>;
 
   constructor(
     deals: Deal[],
     rawById: ReadonlyMap<string, unknown> = new Map(),
     cityEn: ReadonlyMap<string, string> = new Map(),
+    schools: readonly School[] = [],
+    geocode: ReadonlyMap<string, { lat: number; lon: number }> = new Map(),
   ) {
     this.deals = deals;
     this.rawById = rawById;
     this.cityEn = cityEn;
+    this.schools = schools;
+    this.geocode = geocode;
     this.builtAt = new Date().toISOString();
 
     const byCity = new Map<string, Deal[]>();
@@ -179,7 +189,31 @@ export function loadStore(dataDir: string): LoadResult {
     seen.add(result.data.deal_id);
     deals.push(result.data);
   }
-  return { store: new DealStore(deals, rawById, cityEn), files, dropped };
+
+  // education institutions (nearest-schools) — join two raw datasets in memory
+  let schools: School[] = [];
+  try {
+    const dg = path.join(rawDir, 'data.gov.il');
+    const mosdot = JSON.parse(readFileSync(path.join(dg, 'schools_mosdot.json'), 'utf8'));
+    const coords = JSON.parse(readFileSync(path.join(dg, 'schools_coordinates.json'), 'utf8'));
+    schools = buildSchools(mosdot, coords);
+    files.push(path.join(dg, 'schools_mosdot.json'));
+  } catch {
+    // schools data absent — nearest-schools endpoints degrade to empty
+  }
+
+  // geocoded deal streets ("<city>|<street>" -> lon/lat) for map + schools
+  const geocode = new Map<string, { lat: number; lon: number }>();
+  try {
+    const gc = JSON.parse(
+      readFileSync(path.join(rawDir, 'geocode', 'madlan_streets.json'), 'utf8'),
+    ) as Record<string, { lat: number; lon: number } | null>;
+    for (const [key, ll] of Object.entries(gc)) if (ll) geocode.set(key, ll);
+  } catch {
+    // no geocode cache — deals simply won't resolve to coordinates
+  }
+
+  return { store: new DealStore(deals, rawById, cityEn, schools, geocode), files, dropped };
 }
 
 /** Holds the live store reference; swap() is the single atomic mutation point. */

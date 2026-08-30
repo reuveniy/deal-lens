@@ -213,6 +213,69 @@ export function mockFetch(routes: Record<string, unknown>): () => void {
   };
 }
 
+export const dealSchools = {
+  located: true,
+  city: 'תל אביב-יפו',
+  street: 'דיזנגוף',
+  nearest: {
+    origin: { lat: 32.0744, lon: 34.7779 },
+    daycare: {
+      school: {
+        semel: '1',
+        name: 'גן דולפין',
+        settlement: 'תל אביב-יפו',
+        stages: ['daycare'],
+        lat: 32.076,
+        lon: 34.778,
+        accuracy: 'גבוהה',
+      },
+      distanceKm: 0.29,
+    },
+    elementary: {
+      school: {
+        semel: '2',
+        name: 'גבריאלי-הכרמל',
+        settlement: 'תל אביב-יפו',
+        stages: ['elementary'],
+        lat: 32.075,
+        lon: 34.777,
+        accuracy: 'גבוהה',
+      },
+      distanceKm: 0.11,
+    },
+    middle: {
+      school: {
+        semel: '3',
+        name: 'תיכון עירוני א',
+        settlement: 'תל אביב-יפו',
+        stages: ['middle', 'high'],
+        lat: 32.079,
+        lon: 34.78,
+        accuracy: 'בינונית',
+      },
+      distanceKm: 0.55,
+    },
+    high: {
+      school: {
+        semel: '3',
+        name: 'תיכון עירוני א',
+        settlement: 'תל אביב-יפו',
+        stages: ['middle', 'high'],
+        lat: 32.079,
+        lon: 34.78,
+        accuracy: 'בינונית',
+      },
+      distanceKm: 0.55,
+    },
+  },
+};
+export const dealSchoolsNotLocated = {
+  located: false,
+  city: 'אורנית',
+  street: 'הזית',
+  nearest: null,
+};
+
 export const meLoggedOut = {
   email: null,
   isAdmin: false,
