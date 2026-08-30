@@ -24,13 +24,13 @@
  * (e.g. 3760 = Oranit / אורנית). With --name, the id is resolved from the
  * official data.gov.il settlements list via nadlan_settlements.ts.
  *
- * The API returns ~500 deals per chunk. By default up to 40 chunks (~20,000
- * deals); use --all for everything or --max-chunks N to cap it. (Big cities have
- * a lot: 5000 = Tel Aviv-Yafo has ~147k deals — but the site caps logged-out
- * users at ~1000 deals per settlement, returning 403 beyond that.)
+ * The API returns ~500 deals per chunk. By default only 2 chunks (~1,000 deals — the
+ * guest/anonymous ceiling the site enforces); use --all or --max-chunks N to change it (only
+ * useful with a verified logged-in account). Big cities have far more: 5000 = Tel Aviv-Yafo
+ * has ~147k deals, but logged-out users get 403 beyond ~1,000.)
  *
  * OPTIONS
- *   --all             fetch all chunks (no 40-chunk cap)
+ *   --all             fetch all chunks (no 2-chunk guest cap)
  *   --max-chunks N    fetch at most N chunks
  *   --out <basename>  output basename/path (default
  *                     data/raw/nadlan.gov.il/nadlan_settlement_<id>_deals)
@@ -412,7 +412,16 @@ async function main(): Promise<void> {
     const numChunks = Math.ceil(totalRows / chunkSize);
     const allFlag = argv.includes('--all');
     const capIdx = argv.indexOf('--max-chunks');
-    const cap = capIdx !== -1 ? Number.parseInt(argv[capIdx + 1]!, 10) : allFlag ? numChunks : 40;
+    // Default to 2 chunks (~1,000 deals) — the anonymous/guest ceiling the site
+    // enforces (403 beyond it). --all or --max-chunks N override (only useful
+    // with a logged-in, verified account).
+    const DEFAULT_GUEST_CHUNKS = 2;
+    const cap =
+      capIdx !== -1
+        ? Number.parseInt(argv[capIdx + 1]!, 10)
+        : allFlag
+          ? numChunks
+          : DEFAULT_GUEST_CHUNKS;
     const MAX = Math.min(numChunks, cap);
     if (numChunks > MAX) {
       console.error(
