@@ -4,3 +4,4 @@ design/deallens-ux.html
 data/clean/
 .state/
 data/raw/nadlan.gov.il/*_deals.csv
+.claude/worktrees/

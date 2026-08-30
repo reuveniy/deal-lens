@@ -138,6 +138,39 @@ export class LlmSpine {
     return null;
   }
 
+  /**
+   * Pricing memo (#8): a grounded seller-side justification whose assertiveness
+   * is sized to the confidence band. Every ₪ it names must come from the AVM
+   * context (estimate, band, comp deals); grounding-post-checked, one retry.
+   */
+  async generatePricingMemo(
+    context: Record<string, unknown>,
+    locale: 'he' | 'en' = 'he',
+  ): Promise<string | null> {
+    const lang = locale === 'en' ? 'English' : 'Hebrew';
+    const system = [
+      `Write ONLY in ${lang}. You are a seller's pricing analyst for Israeli real estate.`,
+      'From the DATA (an AVM point estimate, a confidence band low–high, and comparable closed deals), write a short pricing memo:',
+      'a one-line headline with the estimate, then 2-4 bullets justifying it from the comparable deals.',
+      'Your assertiveness MUST match DATA.confidence: "tight" = state the estimate directly and confidently; "moderate" = measured, mention the range; "wide" = clearly hedged — lead with the range, stress the uncertainty and thin/scattered comps.',
+      'Do NOT add a title or heading (no "# ..." line) — start directly with the headline; the UI supplies the title.',
+      'For prices/₪-per-sqm use ONLY figures present in DATA (the estimate, the band low/high, the comp median, or a comp deal). Cite comp deals by deal_id in parentheses.',
+      'You may freely use percentages, counts and years. Never invent a price. No financial advice. Be concise.',
+    ].join('\n');
+    const user = `DATA:\n${JSON.stringify(context, null, 1)}`;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const text = await this.call({ system, user, maxTokens: 600 }, 'pricing-memo');
+      if (text === null) return null;
+      if (isGroundedPrices(text, context)) {
+        llmRequests.inc({ stage: 'pricing-memo', outcome: 'ok' });
+        return stripLeadingHeading(text.trim());
+      }
+      llmRequests.inc({ stage: 'pricing-memo', outcome: 'grounding-reject' });
+    }
+    return null;
+  }
+
   private async call(turn: LlmTurn, stage: string): Promise<string | null> {
     const key = this.keys.getKey();
     if (!key) return null;

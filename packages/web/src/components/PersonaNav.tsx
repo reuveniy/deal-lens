@@ -29,7 +29,13 @@ const PERSONAS: Persona[] = [
       { key: 'compare', to: '/buy/compare' },
     ],
   },
-  { key: 'sellers', features: [] },
+  {
+    key: 'sellers',
+    features: [
+      { key: 'sellHome', to: '/sell' },
+      { key: 'pricing', to: '/sell/pricing' },
+    ],
+  },
   { key: 'brokers', features: [] },
   { key: 'yazamim', features: [] },
   {

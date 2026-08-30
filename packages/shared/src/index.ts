@@ -3,6 +3,7 @@ export * from './admin.ts';
 export * from './query.ts';
 export * from './buyer.ts';
 export * from './advisors.ts';
+export * from './seller.ts';
 export * from './banks.ts';
 export * from './schools.ts';
 export * from './transform/common.ts';

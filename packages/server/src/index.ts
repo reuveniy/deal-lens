@@ -24,6 +24,7 @@ import { registerAdvisorsRoutes } from './routes/advisors.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerBankRoutes } from './routes/banks.ts';
 import { registerQueryRoutes } from './routes/query.ts';
+import { registerSellerRoutes } from './routes/seller.ts';
 import { ensureSelfSignedCert } from './tls.ts';
 
 // ---- load data before accepting traffic --------------------------------------
@@ -81,6 +82,7 @@ registerAuthRoutes(app, { googleConfig });
 registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail, googleConfig });
 registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerAdvisorsRoutes(app, { holder, tracker });
+registerSellerRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
 registerBankRoutes(app, { mail });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web

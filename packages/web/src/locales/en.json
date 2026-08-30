@@ -258,7 +258,9 @@
       "tutor": "Learn the market",
       "requirements": "Requirement translator",
       "advisorsHome": "Mortgage advisors",
-      "workbench": "Client workbench"
+      "workbench": "Client workbench",
+      "sellHome": "Sellers — overview",
+      "pricing": "Value & pricing memo"
     },
     "comingSoon": "Coming soon"
   },
@@ -303,6 +305,78 @@
       "hideDeals": "Hide deals",
       "notEnough": "Not enough deals in this budget to show responsibly (need 5+). That's not a failure — it's how we avoid guessing.",
       "note": "Estimate under Bank of Israel LTV (75/70/50), a 40% payment-to-income cap and ~3.5% purchase costs. Not financial advice."
+    }
+  },
+  "sell": {
+    "nav": "Sellers",
+    "hero": {
+      "badge": "Sellers",
+      "title": "Price your home on what actually closed",
+      "subtitle": "Enter your property details and get a value estimate with a confidence band and a justification memo — all grounded in closed Tax Authority deals, no guesswork.",
+      "cta": "Start a valuation",
+      "ctaNote": "No sign-up · free"
+    },
+    "value": {
+      "estimate": {
+        "title": "Data-driven estimate",
+        "body": "A hedonic model on local ₪/sqm, adjusted for condition, age, floor and features — not an agent's hunch."
+      },
+      "band": {
+        "title": "Confidence band, shown",
+        "body": "Every estimate comes with a low–high range reflecting how scattered local deals are. A wide band means less certainty — and we say so."
+      },
+      "grounded": {
+        "title": "Grounded memo",
+        "body": "The justification memo cites real comparable deals by ID and never invents a number."
+      }
+    },
+    "pricing": {
+      "title": "Value & pricing memo",
+      "subtitle": "Property details ⇒ a value estimate + confidence band + justification memo, from closed deals",
+      "city": "City",
+      "neighborhood": "Neighborhood (optional)",
+      "rooms": "Rooms (optional)",
+      "size": "Size (sqm)",
+      "condition": "Condition (optional)",
+      "anyCondition": "Unspecified",
+      "conditions": {
+        "דורש שיפוץ": "Needs renovation",
+        "שמור": "Well kept",
+        "במצב טוב": "Good condition",
+        "משופץ": "Renovated",
+        "חדש מקבלן": "New from developer"
+      },
+      "yearBuilt": "Year built (optional)",
+      "floor": "Floor (optional)",
+      "amenities": "Features",
+      "amenity": {
+        "has_elevator": "Elevator",
+        "has_parking": "Parking",
+        "has_balcony": "Balcony",
+        "has_safe_room": "Safe room"
+      },
+      "estimateButton": "Estimate value",
+      "estimating": "Estimating…",
+      "estimate": "Estimated value",
+      "band": "Confidence band",
+      "pointPpsqm": "Estimated ₪/sqm",
+      "compMedian": "Comparable median ₪/sqm",
+      "comps": "Comparable deals",
+      "scope": {
+        "neighborhood": "neighborhood-level",
+        "city": "city-level",
+        "none": "thin sample"
+      },
+      "confidence": {
+        "tight": "High confidence",
+        "moderate": "Moderate confidence",
+        "wide": "Low confidence"
+      },
+      "memoTitle": "Justification memo",
+      "cited": "Every price claim links to a deal ID.",
+      "noMemo": "The model did not return a grounded memo — the estimate and comps are below.",
+      "note": "A statistical estimate from closed deals, adjusted for condition, age, floor and features. Not a certified appraisal.",
+      "notEnough": "Not enough comparable deals to value responsibly — only {{count}} were found (5+ needed). That's not a failure; it's how we avoid guessing."
     }
   },
   "saferoom": {
