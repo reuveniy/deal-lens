@@ -157,14 +157,39 @@ function toCsv(items) {
   const OUT = outBase || `nadlan_settlement_${settlementId}_deals`;
 
   const { pptr, core } = loadPuppeteer();
+
+  // Proxy setup. For an authenticated proxy we prefer a local `proxy-chain`
+  // forwarder that embeds the credentials, because Chrome + page.authenticate
+  // cannot satisfy the 407 on an HTTPS CONNECT tunnel (=> ERR_TUNNEL_CONNECTION_
+  // FAILED). Fall back to page.authenticate only when proxy-chain isn't installed.
+  let proxyServerArg = null, usePageAuth = false, closeProxy = null;
+  if (proxy) {
+    if (proxy.username != null) {
+      let proxyChain = null;
+      try { proxyChain = require('proxy-chain'); } catch {}
+      if (proxyChain) {
+        const upstream = `http://${encodeURIComponent(proxy.username)}:${encodeURIComponent(proxy.password)}@${proxy.hostport}`;
+        proxyServerArg = await proxyChain.anonymizeProxy(upstream);
+        closeProxy = () => proxyChain.closeAnonymizedProxy(proxyServerArg, true).catch(() => {});
+        console.error(`Routing through proxy ${proxy.hostport} (user ${proxy.username}) via local forwarder ${proxyServerArg}`);
+      } else {
+        proxyServerArg = proxy.server;
+        usePageAuth = true;
+        console.error(`Routing through proxy ${proxy.hostport} (user ${proxy.username}).`);
+        console.error('WARNING: authenticated HTTPS proxies often fail with ERR_TUNNEL_CONNECTION_FAILED');
+        console.error('         under page.authenticate. Install the forwarder:  npm install proxy-chain');
+      }
+    } else {
+      proxyServerArg = proxy.server;
+      console.error(`Routing through proxy ${proxy.hostport}`);
+    }
+  }
+
   const launchOpts = {
     headless: headful ? false : 'new',
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--lang=he-IL', '--window-size=1400,1000'],
   };
-  if (proxy) {
-    launchOpts.args.push(`--proxy-server=${proxy.server}`);
-    console.error(`Routing through proxy ${proxy.hostport}${proxy.username ? ` (user ${proxy.username})` : ''}`);
-  }
+  if (proxyServerArg) launchOpts.args.push(`--proxy-server=${proxyServerArg}`);
   if (core) {
     const exe = detectChrome();
     if (!exe) { console.error('Set CHROME_PATH to your Chrome binary (puppeteer-core has no bundled browser).'); process.exit(1); }
@@ -175,7 +200,7 @@ function toCsv(items) {
 
   const browser = await pptr.launch(launchOpts);
   const page = await browser.newPage();
-  if (proxy && proxy.username != null) {
+  if (usePageAuth) {
     await page.authenticate({ username: proxy.username, password: proxy.password });
   }
   await page.setViewport({ width: 1400, height: 1000 });
@@ -331,4 +356,5 @@ function toCsv(items) {
   fs.writeFileSync(path.resolve(`${OUT}.csv`), toCsv(items));
   console.error(`Saved ${items.length}/${totalRows} deals -> ${OUT}.json and ${OUT}.csv`);
   await browser.close();
+  if (closeProxy) await closeProxy();
 })().catch(e => { console.error('FATAL', e); process.exit(1); });
