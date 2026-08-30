@@ -5,6 +5,8 @@ import { AccountMenu } from './components/AccountMenu';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { PersonaNav } from './components/PersonaNav';
 import { AdminPage } from './pages/admin/AdminPage';
+import { AdvisorsPage } from './pages/advisors/AdvisorsPage';
+import { WorkbenchPage } from './pages/advisors/WorkbenchPage';
 import { BuyPage } from './pages/buy/BuyPage';
 import { ComparePage } from './pages/buy/ComparePage';
 import { FairDealPage } from './pages/buy/FairDealPage';
@@ -74,6 +76,8 @@ export default function App() {
           <Route path="/buy/requirements" element={<RequirementsPage />} />
           <Route path="/buy/safe-room" element={<SafeRoomPage />} />
           <Route path="/buy/search" element={<SearchPage />} />
+          <Route path="/advisors" element={<AdvisorsPage />} />
+          <Route path="/advisors/workbench" element={<WorkbenchPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>

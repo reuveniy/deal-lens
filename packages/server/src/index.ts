@@ -20,6 +20,7 @@ import {
 } from './metrics/index.ts';
 import { Recomputer } from './pipeline/recompute.ts';
 import { registerAdminRoutes } from './routes/admin.ts';
+import { registerAdvisorsRoutes } from './routes/advisors.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerBankRoutes } from './routes/banks.ts';
 import { registerQueryRoutes } from './routes/query.ts';
@@ -79,6 +80,7 @@ app.get('/api/health', async () => ({
 registerAuthRoutes(app, { googleConfig });
 registerAdminRoutes(app, { holder, recomputer, keys, tracker, mail, googleConfig });
 registerQueryRoutes(app, { holder, spine: new LlmSpine(keys), tracker });
+registerAdvisorsRoutes(app, { holder, tracker });
 registerBankRoutes(app, { mail });
 
 // Built web app + storybook, served same-host (project rule). In dev, the web

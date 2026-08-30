@@ -24,6 +24,8 @@ import type {
   SendResult,
   TutorAnswer,
   TutorQuestion,
+  WorkbenchClientInput,
+  WorkbenchResult,
 } from '@deallens/shared';
 import i18n from '../i18n';
 
@@ -181,6 +183,11 @@ export const api = {
     }),
   sendToBanks: (app: MortgageApplication) =>
     request<SendResult>('/api/mortgage/send', { method: 'POST', body: JSON.stringify(app) }),
+  workbench: (clients: WorkbenchClientInput[]) =>
+    request<WorkbenchResult>(withLocale('/api/advisors/workbench'), {
+      method: 'POST',
+      body: JSON.stringify({ clients }),
+    }),
 };
 
 export { ApiError };
