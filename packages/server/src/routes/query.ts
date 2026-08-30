@@ -1,16 +1,20 @@
-import type { AskResponse, NegotiationResult } from '@deallens/shared';
+import type { AskResponse, ComparisonResult, NegotiationResult } from '@deallens/shared';
 import {
+  ComparisonInputSchema,
   FairDealInputSchema,
   MortgageInputSchema,
   QuerySpecSchema,
+  RealityInputSchema,
   latinCity,
 } from '@deallens/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { poisonResult } from '../antiscrape/poison.ts';
 import { ScraperTracker } from '../antiscrape/tracker.ts';
 import {
+  computeComparison,
   computeFairDeal,
   computeMortgage,
+  computeReality,
   computeSafeRoomPremium,
   safeRoomEligibleCities,
 } from '../engine/buyer.ts';
@@ -160,6 +164,38 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     const locale = localeFrom(request);
     const result = computeFairDeal(store, parsed.data);
     return { ...result, compSample: result.compSample.map((d) => localizeDeal(d, locale, store)) };
+  });
+
+  // Comparison duel (#16): two areas side by side + an LLM verdict.
+  app.post('/api/compare', async (request, reply) => {
+    guard(request);
+    const parsed = ComparisonInputSchema.safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
+    const store = holder.get();
+    const locale = localeFrom(request);
+    const { a, b } = computeComparison(store, parsed.data);
+    let verdict: string | null = null;
+    if (a.enoughData && b.enoughData && spine.available()) {
+      verdict = await spine.generateBrief(
+        {
+          question:
+            'Compare these two areas for a buyer. Which is cheaper per sqm and by how much?',
+          areaA: a,
+          areaB: b,
+        },
+        locale,
+      );
+    }
+    const response: ComparisonResult = { a, b, verdict };
+    return response;
+  });
+
+  // Reality check (#7): what a budget actually buys.
+  app.post('/api/reality', async (request, reply) => {
+    guard(request);
+    const parsed = RealityInputSchema.safeParse(request.body ?? {});
+    if (!parsed.success) return reply.code(400).send({ error: 'invalid_input' });
+    return computeReality(holder.get(), parsed.data);
   });
 
   // Localized city list (buyer selectors).

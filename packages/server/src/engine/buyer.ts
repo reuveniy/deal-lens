@@ -163,3 +163,67 @@ export function computeSafeRoomPremium(
     enoughData: enough,
   };
 }
+
+// ---- Comparison duel & reality check ------------------------------------------
+
+import type { AreaStats, ComparisonInput, RealityInput, RealityResult } from '@deallens/shared';
+
+function areaStats(
+  store: DealStore,
+  label: string,
+  city: string,
+  neighborhood?: string,
+): AreaStats {
+  const pool = store.deals.filter(
+    (d) =>
+      d.city === city &&
+      (neighborhood === undefined || d.neighborhood === neighborhood) &&
+      isPriceable(d),
+  );
+  const prices = pool.map((d) => d.price_nis as number);
+  return {
+    label,
+    deals: pool.length,
+    medianPrice: median(prices),
+    medianPpsqm: median(pool.map(ppsqmOf)),
+    medianRooms: median(pool.filter((d) => d.rooms !== null).map((d) => d.rooms as number)),
+    medianSize: median(pool.filter((d) => d.size_sqm !== null).map((d) => d.size_sqm as number)),
+    enoughData: pool.length >= MIN_SAMPLE,
+  };
+}
+
+export function computeComparison(
+  store: DealStore,
+  input: ComparisonInput,
+): { a: AreaStats; b: AreaStats } {
+  const a = areaStats(store, input.neighborhoodA ?? input.cityA, input.cityA, input.neighborhoodA);
+  const b = areaStats(store, input.neighborhoodB ?? input.cityB, input.cityB, input.neighborhoodB);
+  return { a, b };
+}
+
+export function computeReality(store: DealStore, input: RealityInput): RealityResult {
+  const pool = store.deals.filter(
+    (d) =>
+      (input.city === undefined || d.city === input.city) &&
+      isPriceable(d) &&
+      (d.price_nis as number) <= input.budget,
+  );
+  const roomBuckets = new Map<number, number[]>();
+  for (const d of pool) {
+    if (d.rooms === null || d.size_sqm === null) continue;
+    const list = roomBuckets.get(d.rooms) ?? [];
+    list.push(d.size_sqm);
+    roomBuckets.set(d.rooms, list);
+  }
+  const byRooms = [...roomBuckets.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([rooms, sizes]) => ({ rooms, deals: sizes.length, medianSize: median(sizes) }));
+  return {
+    budget: input.budget,
+    affordable: pool.length,
+    byRooms,
+    medianSize: median(pool.filter((d) => d.size_sqm !== null).map((d) => d.size_sqm as number)),
+    medianPpsqm: median(pool.map(ppsqmOf)),
+    enoughData: pool.length >= MIN_SAMPLE,
+  };
+}

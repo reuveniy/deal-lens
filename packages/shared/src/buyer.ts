@@ -93,3 +93,51 @@ export const NegotiationResultSchema = z.object({
   mode: z.enum(['llm', 'insufficient']),
 });
 export type NegotiationResult = z.infer<typeof NegotiationResultSchema>;
+
+// ---- Comparison duel (#16) ----------------------------------------------------
+
+export const AreaStatsSchema = z.object({
+  label: z.string(),
+  deals: z.number().int().nonnegative(),
+  medianPrice: z.number().nullable(),
+  medianPpsqm: z.number().nullable(),
+  medianRooms: z.number().nullable(),
+  medianSize: z.number().nullable(),
+  enoughData: z.boolean(),
+});
+export type AreaStats = z.infer<typeof AreaStatsSchema>;
+
+export const ComparisonInputSchema = z.object({
+  cityA: z.string().min(1).max(60),
+  neighborhoodA: z.string().min(1).max(60).optional(),
+  cityB: z.string().min(1).max(60),
+  neighborhoodB: z.string().min(1).max(60).optional(),
+});
+export type ComparisonInput = z.infer<typeof ComparisonInputSchema>;
+
+export const ComparisonResultSchema = z.object({
+  a: AreaStatsSchema,
+  b: AreaStatsSchema,
+  verdict: z.string().nullable(),
+});
+export type ComparisonResult = z.infer<typeof ComparisonResultSchema>;
+
+// ---- Reality check (#7) -------------------------------------------------------
+
+export const RealityInputSchema = z.object({
+  budget: z.number().int().min(1),
+  city: z.string().min(1).max(60).optional(),
+});
+export type RealityInput = z.infer<typeof RealityInputSchema>;
+
+export const RealityResultSchema = z.object({
+  budget: z.number(),
+  affordable: z.number().int().nonnegative(),
+  byRooms: z.array(
+    z.object({ rooms: z.number(), deals: z.number().int(), medianSize: z.number().nullable() }),
+  ),
+  medianSize: z.number().nullable(),
+  medianPpsqm: z.number().nullable(),
+  enoughData: z.boolean(),
+});
+export type RealityResult = z.infer<typeof RealityResultSchema>;

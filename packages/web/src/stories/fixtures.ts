@@ -257,3 +257,18 @@ export const negotiation = {
     'המחיר המבוקש גבוה ב-4.4% מהחציון של השוואות (47,900 ₪/מ"ר).\n• עסקה N5000-0005 נסגרה ב-4,610,000 ₪.\n• הציעו קרוב לחציון והציגו את ההשוואות.',
   mode: 'llm' as const,
 };
+
+export const askLlmEn: AskResponse = {
+  ...askLlm,
+  narration:
+    'A 3-room apartment in Tel Aviv-Yafo has a median price of 3.74 million ₪ over the last year, based on 162 deals. Prices range from 180,000 ₪ to 9,625,000 ₪.',
+};
+
+export const sampleDealsEn: Deal[] = sampleDeals.map((d, i) => ({
+  ...d,
+  city: 'Tel Aviv-Yafo',
+  neighborhood: i === 0 ? 'Hamishtala' : 'Nofei Yam',
+  street: i === 0 ? 'Mordechai Zeira' : 'Sderot Nordau',
+  property_type: 'Apartment',
+  source: 'Tax Authority',
+}));

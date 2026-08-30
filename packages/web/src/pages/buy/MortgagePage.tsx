@@ -3,6 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
+import { CitySelect } from '../../components/CitySelect';
 import { DealsTable } from '../../components/DealsTable';
 import { SendToBanksModal } from '../../components/SendToBanksModal';
 import { StatRow, fmtPriceShort } from '../../components/StatRow';
@@ -11,7 +12,6 @@ const BUYER_TYPES: BuyerType[] = ['single', 'upgrader', 'investor'];
 
 export function MortgagePage() {
   const { t } = useTranslation();
-  const cities = useQuery({ queryKey: ['nearby'], queryFn: api.nearby });
   const [income, setIncome] = useState('20000');
   const [cash, setCash] = useState('500000');
   const [buyerType, setBuyerType] = useState<BuyerType>('single');
@@ -34,7 +34,6 @@ export function MortgagePage() {
   };
 
   const r = mortgage.data;
-  const availableCities = cities.data?.city ? [cities.data.city] : [];
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5 px-6 py-8">
@@ -81,18 +80,7 @@ export function MortgagePage() {
           </div>
         </Field>
         <Field label={t('mortgage.city')}>
-          <select
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-            className="w-full rounded-lg border border-line px-3 py-2 text-[15px]"
-          >
-            <option value="">{t('mortgage.anyCity')}</option>
-            {availableCities.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+          <CitySelect value={city} onChange={setCity} anyLabel={t('mortgage.anyCity')} />
         </Field>
         <div className="md:col-span-2">
           <button
