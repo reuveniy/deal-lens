@@ -1,17 +1,33 @@
+import type { RequirementTradeoff } from '@deallens/shared';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import { DealsTable } from '../../components/DealsTable';
 import { MarkdownLite } from '../../components/MarkdownLite';
-import { StatRow, fmtPriceShort } from '../../components/StatRow';
+
+/** Human value for a compiled criterion (₪ budgets, booleans, plain values). */
+function fmtValue(
+  field: string,
+  value: string | number | boolean,
+  t: (k: string) => string,
+): string {
+  if (typeof value === 'boolean') return value ? t('common.yes') : t('common.no');
+  if (typeof value === 'number' && (field === 'price_min' || field === 'price_max')) {
+    return `${value.toLocaleString()} ₪`;
+  }
+  return String(value);
+}
 
 export function RequirementsPage() {
   const { t } = useTranslation();
   const [text, setText] = useState('');
   const run = useMutation({ mutationFn: (v: string) => api.requirements(v) });
   const r = run.data;
-  const chips = r ? Object.entries(r.spec).map(([k, v]) => `${k}: ${String(v)}`) : [];
+
+  const fieldLabel = (field: string) => t(`requirements.fields.${field}`, field);
+  const criteria = r ? Object.entries(r.spec).filter(([, v]) => v !== undefined && v !== null) : [];
+
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5 px-6 py-8">
       <div>
@@ -35,19 +51,35 @@ export function RequirementsPage() {
           {t('requirements.translate')}
         </button>
       </div>
+
       {r ? (
         <div className="flex flex-col gap-4">
+          {/* Compiled criteria — the "translation" of the free text */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[13px] text-muted">{t('requirements.understood')}</span>
-            {chips.map((c) => (
+            {criteria.map(([k, v]) => (
               <span
-                key={c}
+                key={k}
                 className="rounded-full bg-primary-tint px-2.5 py-1 text-[12.5px] font-medium text-primary-strong"
               >
-                {c}
+                {fieldLabel(k)}: {fmtValue(k, v as string | number | boolean, t)}
               </span>
             ))}
           </div>
+
+          {/* Headline: how many match everything */}
+          <div
+            className={`rounded-xl border px-4 py-3 font-display text-[16px] font-semibold ${
+              r.baseMatches > 0
+                ? 'border-primary-soft bg-primary-tint text-primary-strong'
+                : 'border-premium-line bg-premium-tint text-premium'
+            }`}
+          >
+            {r.baseMatches > 0
+              ? t('requirements.allMatch', { count: r.baseMatches })
+              : t('requirements.noneMatch')}
+          </div>
+
           {r.explanation ? (
             <div className="rounded-xl border border-primary-soft bg-surface p-4">
               <div className="mb-1 font-display text-[15px] font-semibold">
@@ -56,19 +88,48 @@ export function RequirementsPage() {
               <MarkdownLite text={r.explanation} />
             </div>
           ) : null}
-          <StatRow
-            stats={[
-              {
-                label: t('buy.results', { total: r.result.totalMatches }),
-                value: r.result.totalMatches.toLocaleString('he-IL'),
-              },
-              {
-                label: t('buy.medianPrice'),
-                value: fmtPriceShort(r.result.aggregates.medianPrice),
-              },
-            ]}
-          />
-          <DealsTable deals={r.result.deals} total={r.result.totalMatches} />
+
+          {/* Trade-off table — the feature that sets this apart from ask-the-deals */}
+          {r.tradeoffs.length > 0 ? (
+            <div className="rounded-xl border border-line bg-surface p-4">
+              <div className="font-display text-[15px] font-semibold">
+                {t('requirements.tradeoffs')}
+              </div>
+              <div className="mt-0.5 text-[12.5px] text-faint">
+                {t('requirements.tradeoffHint')}
+              </div>
+              <ul className="mt-3 flex flex-col gap-1.5">
+                {r.tradeoffs.map((tr: RequirementTradeoff) => (
+                  <li
+                    key={tr.field}
+                    className="flex items-center gap-2 rounded-lg border border-line-soft px-3 py-2 text-[14px]"
+                  >
+                    <span className="text-muted">{t('requirements.drop')}</span>
+                    <span className="font-medium">
+                      {fieldLabel(tr.field)}
+                      <span className="text-faint"> ({fmtValue(tr.field, tr.value, t)})</span>
+                    </span>
+                    <span
+                      className={`ms-auto rounded-full px-2.5 py-1 text-[12.5px] font-semibold ${
+                        tr.unlocked > 0
+                          ? 'bg-primary-tint text-primary-strong'
+                          : 'bg-line-soft text-faint'
+                      }`}
+                    >
+                      {tr.unlocked > 0
+                        ? t('requirements.unlocks', { count: tr.unlocked })
+                        : t('requirements.noUnlock')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {/* The actual matching deals (when any match everything) */}
+          {r.result.deals.length > 0 ? (
+            <DealsTable deals={r.result.deals} total={r.result.totalMatches} />
+          ) : null}
         </div>
       ) : null}
     </div>

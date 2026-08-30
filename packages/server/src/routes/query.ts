@@ -22,6 +22,7 @@ import {
   computeFairDeal,
   computeMortgage,
   computeReality,
+  computeRequirementTradeoffs,
   computeSafeRoomPremium,
   safeRoomEligibleCities,
 } from '../engine/buyer.ts';
@@ -207,8 +208,10 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
     return response;
   });
 
-  // Requirement translator (#3): a free paragraph -> QuerySpec -> scored deals
-  // + an LLM trade-off explanation.
+  // Requirement translator (#3): a free wishlist -> QuerySpec -> trade-off
+  // analysis. Unlike ask-the-deals (a market Q&A), this compiles the buyer's
+  // OWN criteria and reports which requirement is binding — how many more deals
+  // each one would unlock if dropped — so it never dead-ends on "no matches".
   app.post('/api/requirements', async (request, reply) => {
     guard(request);
     const body = request.body as { text?: string };
@@ -221,22 +224,25 @@ export function registerQueryRoutes(app: FastifyInstance, deps: QueryDeps): void
       propertyTypes: KNOWN_PROPERTY_TYPES,
       conditions: KNOWN_CONDITIONS,
     };
-    const spec = spine.available()
-      ? await spine.compile(text, ctx)
-      : fallbackCompile(text, store.cities);
-    const effective = spec ?? fallbackCompile(text, store.cities);
+    const compiled = spine.available() ? await spine.compile(text, ctx) : null;
+    const effective = compiled ?? fallbackCompile(text, store.cities);
     const result = executeQuery(store, effective);
+    const { baseMatches, tradeoffs } = computeRequirementTradeoffs(store, effective);
+
     let explanation: string | null = null;
-    if (spine.available() && result.enoughData) {
+    if (spine.available()) {
+      const binding = tradeoffs.filter((tr) => tr.unlocked > 0).slice(0, 3);
       const q =
         locale === 'en'
-          ? `A buyer described their needs as: "${text}". Given the matching closed deals, explain what these criteria actually buy.`
-          : `קונה תיאר את הצרכים שלו כך: "${text}". לפי העסקאות שנמצאו, הסבירו מה הקריטריונים האלה קונים בפועל.`;
+          ? `A buyer's wishlist compiled to these criteria: ${JSON.stringify(effective)}. ${baseMatches} closed deals match all of them. Dropping a single requirement would unlock: ${JSON.stringify(binding)}. In 2-3 sentences, tell the buyer which requirement is the most expensive/binding and what a sensible compromise is.`
+          : `רשימת הדרישות של קונה תורגמה לקריטריונים: ${JSON.stringify(effective)}. ${baseMatches} עסקאות סגורות עונות על כולם. ויתור על דרישה בודדת יפתח: ${JSON.stringify(binding)}. ב-2-3 משפטים, ציינו איזו דרישה היא היקרה/המגבילה ביותר ומהי פשרה סבירה.`;
       explanation = await spine.narrate(q, result, locale);
     }
     const response: RequirementResult = {
       spec: effective,
       result: localizeResult(result, locale, store),
+      baseMatches,
+      tradeoffs,
       explanation,
     };
     return response;

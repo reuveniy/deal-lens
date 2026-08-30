@@ -324,10 +324,16 @@ export const tutorGrade = {
 };
 
 export const requirements = {
-  spec: { city: 'תל אביב-יפו', rooms_min: 3, rooms_max: 3, has_safe_room: true },
-  result: askLlm.result,
+  spec: { city: 'חולון', rooms_min: 4, price_max: 2500000, has_safe_room: true },
+  result: askNotEnough.result,
+  baseMatches: 0,
+  tradeoffs: [
+    { field: 'has_safe_room', value: true, matchesWithout: 244, unlocked: 244 },
+    { field: 'price_max', value: 2500000, matchesWithout: 12, unlocked: 12 },
+    { field: 'rooms_min', value: 4, matchesWithout: 8, unlocked: 8 },
+  ],
   explanation:
-    'לפי 162 עסקאות, דירת 3 חדרים עם ממ"ד בתל אביב-יפו נסגרה בחציון של 3.74 מיליון ₪. הטווח נע בין 180,000 ₪ ל-9,625,000 ₪.',
+    'הדרישה היקרה ביותר היא הממ"ד — ויתור עליה לבדה פותח 244 עסקאות. תקציב של 2.5 מיליון ₪ הוא המגבלה הבאה. פשרה סבירה: לוותר על הממ"ד או להעלות מעט את התקציב.',
 };
 
 export const reality = {

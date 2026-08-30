@@ -118,6 +118,7 @@ export class LlmSpine {
       `Write ONLY in ${lang}. You are a buyer's negotiation coach for Israeli real estate.`,
       'From the DATA (a fairness verdict, a suggested offer, and comparable closed deals), write a short negotiation brief:',
       'the situation in one line, then 2-4 bullet talking points a buyer can use.',
+      'Do NOT add a title or heading (no "# ..." line) — start directly with the situation line; the UI supplies the title.',
       'For prices/₪-per-sqm use ONLY figures present in DATA (the asking price, comp median, suggested-offer range, or a comp deal). Cite comp deals by deal_id in parentheses.',
       'You may freely use percentages, counts and years. Never invent a price. No legal/financial advice. Be concise.',
     ].join('\n');
@@ -130,7 +131,7 @@ export class LlmSpine {
       // context — percentages, counts, bullet indices and years are free.
       if (isGroundedPrices(text, context)) {
         llmRequests.inc({ stage: 'brief', outcome: 'ok' });
-        return text.trim();
+        return stripLeadingHeading(text.trim());
       }
       llmRequests.inc({ stage: 'brief', outcome: 'grounding-reject' });
     }
@@ -243,6 +244,14 @@ export function contextPack(result: QueryResult): Record<string, unknown> {
       price_nis: d.price_nis,
     })),
   };
+}
+
+/**
+ * Drop a single leading markdown heading line (e.g. "# NEGOTIATION BRIEF") so a
+ * model-added title doesn't duplicate the section title the UI already renders.
+ */
+export function stripLeadingHeading(text: string): string {
+  return text.replace(/^\s*#{1,6}\s+.*(?:\r?\n)+/, '');
 }
 
 /**

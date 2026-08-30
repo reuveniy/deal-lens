@@ -112,7 +112,9 @@
   "common": {
     "loading": "טוען…",
     "error": "משהו השתבש — נסו לרענן.",
-    "close": "סגירה"
+    "close": "סגירה",
+    "yes": "כן",
+    "no": "לא"
   },
   "buy": {
     "title": "קונים — שאלו את העסקאות",
@@ -360,8 +362,34 @@
     "subtitle": "כתבו במילים שלכם מה אתם מחפשים",
     "placeholder": "לדוגמה: 4 חדרים עם ממ\"ד בחולון עד 2.5 מיליון, חשוב מעלית",
     "translate": "תרגמו לחיפוש",
-    "understood": "הבנו:",
-    "explanation": "מה זה קונה"
+    "understood": "הבנו את הדרישות:",
+    "explanation": "מה זה קונה",
+    "allMatch": "{{count}} עסקאות עונות על כל הדרישות",
+    "noneMatch": "אף עסקה לא עונה על כל הדרישות יחד",
+    "tradeoffs": "ויתורים ומה הם פותחים",
+    "tradeoffHint": "כל שורה: כמה עסקאות נוספות ייפתחו אם תוותרו על הדרישה הזו בלבד",
+    "drop": "ויתור על",
+    "unlocks": "+{{count}} עסקאות",
+    "noUnlock": "לא משנה את התוצאה",
+    "binding": "מגביל",
+    "fields": {
+      "property_type": "סוג נכס",
+      "rooms_min": "מינימום חדרים",
+      "rooms_max": "מקסימום חדרים",
+      "price_min": "מחיר מינימום",
+      "price_max": "תקציב מקסימלי",
+      "sqm_min": "שטח מינימלי",
+      "sqm_max": "שטח מקסימלי",
+      "year_built_min": "נבנה משנת",
+      "condition": "מצב",
+      "has_safe_room": "ממ\"ד",
+      "has_elevator": "מעלית",
+      "has_parking": "חניה",
+      "has_balcony": "מרפסת",
+      "city": "עיר",
+      "neighborhood": "שכונה",
+      "months_back": "חודשים אחורה"
+    }
   },
   "auth": {
     "signInGoogle": "התחברות עם Google",

@@ -162,9 +162,20 @@ export const TutorAnswerSchema = z.object({
 });
 export type TutorAnswer = z.infer<typeof TutorAnswerSchema>;
 
+/** One relaxable constraint from a compiled wishlist and what dropping it unlocks. */
+export const RequirementTradeoffSchema = z.object({
+  field: z.string(), // QuerySpec key, e.g. 'has_elevator' or 'price_max'
+  value: z.union([z.string(), z.number(), z.boolean()]),
+  matchesWithout: z.number().int(), // total matches if this one constraint is dropped
+  unlocked: z.number().int(), // matchesWithout - baseMatches (>= 0)
+});
+export type RequirementTradeoff = z.infer<typeof RequirementTradeoffSchema>;
+
 export const RequirementResultSchema = z.object({
-  spec: QuerySpecSchema,
-  result: QueryResultSchema,
+  spec: QuerySpecSchema, // the compiled wishlist
+  result: QueryResultSchema, // deals matching ALL criteria
+  baseMatches: z.number().int(), // count matching all criteria
+  tradeoffs: z.array(RequirementTradeoffSchema), // per-constraint relaxations, most-unlocking first
   explanation: z.string().nullable(),
 });
 export type RequirementResult = z.infer<typeof RequirementResultSchema>;

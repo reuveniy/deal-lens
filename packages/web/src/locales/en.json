@@ -112,7 +112,9 @@
   "common": {
     "loading": "Loading…",
     "error": "Something went wrong — try refreshing.",
-    "close": "Close"
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No"
   },
   "buy": {
     "title": "Buyers — Ask the deals",
@@ -360,8 +362,34 @@
     "subtitle": "Describe what you want in your own words",
     "placeholder": "e.g. 4 rooms with a safe room in Holon up to 2.5M, elevator matters",
     "translate": "Translate to a search",
-    "understood": "Understood:",
-    "explanation": "What this buys"
+    "understood": "Your requirements:",
+    "explanation": "What this buys",
+    "allMatch": "{{count}} deals match all requirements",
+    "noneMatch": "No deal matches every requirement together",
+    "tradeoffs": "Trade-offs — what each unlocks",
+    "tradeoffHint": "Each row: how many more deals open up if you drop just this requirement",
+    "drop": "Drop",
+    "unlocks": "+{{count}} deals",
+    "noUnlock": "no change",
+    "binding": "binding",
+    "fields": {
+      "property_type": "Property type",
+      "rooms_min": "Min rooms",
+      "rooms_max": "Max rooms",
+      "price_min": "Min price",
+      "price_max": "Max budget",
+      "sqm_min": "Min size",
+      "sqm_max": "Max size",
+      "year_built_min": "Built since",
+      "condition": "Condition",
+      "has_safe_room": "Safe room",
+      "has_elevator": "Elevator",
+      "has_parking": "Parking",
+      "has_balcony": "Balcony",
+      "city": "City",
+      "neighborhood": "Neighborhood",
+      "months_back": "Months back"
+    }
   },
   "auth": {
     "signInGoogle": "Sign in with Google",

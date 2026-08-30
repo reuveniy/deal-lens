@@ -8,6 +8,8 @@ import {
   type MortgageInput,
   type MortgageResult,
   PTI_CEILING,
+  type QuerySpec,
+  type RequirementTradeoff,
   type SafeRoomPremium,
   type TutorQuestion,
   isPriceable,
@@ -252,4 +254,56 @@ export function buildTutorQuestion(store: DealStore, seed = Math.random()): Tuto
     deals: pick.ppsqm.length,
     prompt: `כמה עולה מ"ר של דירת ${pick.rooms} חדרים ב${pick.city}? (חציון)`,
   };
+}
+
+// ---- Requirement translator (#3) ---------------------------------------------
+
+// Which QuerySpec keys are buyer "requirements" that can be individually relaxed.
+// city/neighborhood anchor the search and months_back is a data window — not
+// relaxable requirements — so they are excluded from the trade-off analysis.
+const RELAXABLE_FIELDS: (keyof QuerySpec)[] = [
+  'property_type',
+  'rooms_min',
+  'rooms_max',
+  'price_min',
+  'price_max',
+  'sqm_min',
+  'sqm_max',
+  'year_built_min',
+  'condition',
+  'has_safe_room',
+  'has_elevator',
+  'has_parking',
+  'has_balcony',
+];
+
+/**
+ * Trade-off analysis for a compiled wishlist: how many deals match every
+ * criterion, and — for each relaxable constraint present — how many more would
+ * match if that one were dropped. This is what makes #3 different from
+ * ask-the-deals: it doesn't answer a market question, it tells the buyer which
+ * of THEIR requirements is the expensive/binding one.
+ */
+export function computeRequirementTradeoffs(
+  store: DealStore,
+  spec: QuerySpec,
+): { baseMatches: number; tradeoffs: RequirementTradeoff[] } {
+  const baseMatches = executeQuery(store, spec).totalMatches;
+  const tradeoffs: RequirementTradeoff[] = [];
+  for (const field of RELAXABLE_FIELDS) {
+    const value = spec[field];
+    if (value === undefined) continue;
+    const relaxed = { ...spec };
+    delete relaxed[field];
+    const matchesWithout = executeQuery(store, relaxed).totalMatches;
+    tradeoffs.push({
+      field,
+      value: value as string | number | boolean,
+      matchesWithout,
+      unlocked: Math.max(0, matchesWithout - baseMatches),
+    });
+  }
+  // Most-unlocking first — the binding constraints float to the top.
+  tradeoffs.sort((a, b) => b.unlocked - a.unlocked);
+  return { baseMatches, tradeoffs };
 }
