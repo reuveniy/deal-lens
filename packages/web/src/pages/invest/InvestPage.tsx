@@ -9,7 +9,7 @@ interface FeatureCard {
 
 const FEATURES: FeatureCard[] = [
   { key: 'flipScreener', to: '/invest/screener' },
-  { key: 'equityRadar', soon: true },
+  { key: 'equityRadar', to: '/invest/equity' },
   { key: 'portfolio', soon: true },
 ];
 

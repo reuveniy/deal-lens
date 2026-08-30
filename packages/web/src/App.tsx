@@ -31,6 +31,7 @@ import { ContactPage } from './pages/company/ContactPage';
 import { HomePage } from './pages/company/HomePage';
 import { LegalPage } from './pages/company/LegalPage';
 import { ProductsPage } from './pages/company/ProductsPage';
+import { EquityRadarPage } from './pages/invest/EquityRadarPage';
 import { FlipScreenerPage } from './pages/invest/FlipScreenerPage';
 import { InvestPage } from './pages/invest/InvestPage';
 import { PricingPage } from './pages/sell/PricingPage';
@@ -176,6 +177,7 @@ export default function App() {
           <Route path="/brokers/listing" element={<ListingPage />} />
           <Route path="/invest" element={<InvestPage />} />
           <Route path="/invest/screener" element={<FlipScreenerPage />} />
+          <Route path="/invest/equity" element={<EquityRadarPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
         <Footer />

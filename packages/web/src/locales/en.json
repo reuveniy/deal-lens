@@ -284,6 +284,7 @@
       "listing": "Listing writer",
       "invest": "Entrepreneurs — overview",
       "flipScreener": "Flip screener",
+      "equityRadar": "Equity radar",
       "buyHome": "Buyers — overview",
       "refinance": "Refinancing radar",
       "duel": "Deal duel"
@@ -734,7 +735,29 @@
     "thesisCited": "Every figure links to the comparable deals.",
     "thesisInsufficient": "Not enough area deals to ground a thesis ({{count}} only, need 5+).",
     "thesisNone": "The model did not return a grounded thesis — the numbers above are computed from the deals.",
-    "more": "Show 2 more"
+    "more": "Show 2 more",
+    "equity": {
+      "title": "Equity radar",
+      "subtitle": "Acquisition leads from sale histories — assets bought years ago at a low price whose estimated current value is far higher",
+      "minYears": "Min years held",
+      "anyYears": "8+ years",
+      "scan": "Find leads",
+      "scanning": "Scanning histories…",
+      "method": "Every number is computed from the deals: the original purchase price from the history, the current value from the area's median ₪/sqm × the asset size. The model only writes the thesis and cites them.",
+      "none": "No leads under these filters. The equity radar needs assets with a prior-sale history — only nadlan.gov.il captures carry one today, so the sample is small.",
+      "summary": "{{found}} leads from {{scanned}} assets with history ({{assets}} in total) across {{areas}} areas.",
+      "boughtIn": "Bought in {{year}}",
+      "yearsHeld": "Years held",
+      "yearsN": "{{n}} years",
+      "originalPrice": "Original purchase price",
+      "estCurrentValue": "Est. current value",
+      "equityGain": "Est. equity",
+      "estLine": "Estimate: {{size}} sqm × area median {{ppsqm}} ₪/sqm · {{sales}} sales on record",
+      "thesisTitle": "Lead thesis",
+      "thesisCited": "Every figure links to the asset's sale history and the area median.",
+      "thesisInsufficient": "Not enough area deals to ground an estimate ({{count}} only, need 5+).",
+      "more": "Show 2 more"
+    }
   },
   "auth": {
     "signInGoogle": "Sign in with Google",

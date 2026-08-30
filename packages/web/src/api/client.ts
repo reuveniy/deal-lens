@@ -9,6 +9,8 @@ import type {
   DealDuelInput,
   DealDuelResult,
   DelegationStatus,
+  EquityRadarInput,
+  EquityRadarResult,
   FairDealInput,
   FairDealResult,
   FlipScreenerInput,
@@ -249,6 +251,11 @@ export const api = {
     }),
   screener: (input: FlipScreenerInput) =>
     request<FlipScreenerResult>(withLocale('/api/invest/screener'), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+  equity: (input: EquityRadarInput) =>
+    request<EquityRadarResult>(withLocale('/api/invest/equity'), {
       method: 'POST',
       body: JSON.stringify(input),
     }),
