@@ -10,7 +10,7 @@ export default defineConfig({
       // tests, exercised against live providers only via the manual eval set)
       // are excluded.
       include: ['src/**/*.ts'],
-      exclude: ['src/index.ts', 'src/llm/provider.ts'],
+      exclude: ['src/index.ts', 'src/llm/provider.ts', 'src/scripts/**'],
       reporter: ['text', 'json-summary', 'html'],
       reportsDirectory: './coverage',
       // Regression floor at today's levels (engine/grounding core is covered;
