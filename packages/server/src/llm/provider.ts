@@ -46,7 +46,10 @@ interface LlmTurn {
 export class LlmSpine {
   readonly limiter: LlmRateLimiter;
 
-  constructor(private readonly keys: LlmKeyManager, limiter?: LlmRateLimiter) {
+  constructor(
+    private readonly keys: LlmKeyManager,
+    limiter?: LlmRateLimiter,
+  ) {
     this.limiter = limiter ?? new LlmRateLimiter();
   }
 
