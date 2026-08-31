@@ -22,7 +22,24 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
+      # Web has no test files yet; server runs under coverage (enforces the
+      # thresholds in packages/server/vitest.config.ts).
+      - run: npm test -w @deallens/web
+      - name: Server tests with coverage
+        run: npm run test:coverage -w @deallens/server
+      - name: Coverage report to job summary
+        if: always()
+        run: |
+          if [ -f packages/server/coverage/coverage-summary.json ]; then
+            node .github/coverage-summary.mjs packages/server/coverage/coverage-summary.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload full HTML coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-coverage-report
+          path: packages/server/coverage/
+          retention-days: 30
 
   deploy:
     needs: checks

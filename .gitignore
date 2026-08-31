@@ -7,3 +7,4 @@ data/raw/nadlan.gov.il/*_deals.csv
 .claude/worktrees/
 ops/.env
 ts.sh
+coverage
