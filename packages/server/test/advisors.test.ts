@@ -58,8 +58,10 @@ describe('computeWorkbench', () => {
       expect(r.clientCount).toBe(clients.length);
       expect(r.clients).toHaveLength(clients.length);
 
-      for (const c of r.clients) {
-        const income = clients.find((x) => x.id === c.id)?.netMonthlyIncome ?? 0;
+      // Results preserve input order (computeWorkbench is a straight map), so
+      // match positionally — generated ids can collide, making find() ambiguous.
+      r.clients.forEach((c, i) => {
+        const income = (clients[i] as WorkbenchClientInput).netMonthlyIncome;
         // payment never exceeds the PTI cap
         expect(c.mortgage.maxMonthlyPayment).toBeLessThanOrEqual(Math.round(income * PTI_CEILING));
         // the loan portion of the budget never exceeds the LTV of the home
@@ -73,13 +75,34 @@ describe('computeWorkbench', () => {
           Math.min(c.mortgage.budgetByIncome, c.mortgage.budgetByEquity) + 1,
         );
         expect(c.mortgage.ltvCeiling).toBe(LTV_CEILING[c.buyerType]);
-      }
+      });
 
       // rollup: totalBudget is the exact sum of the per-client budgets
       const sum = r.clients.reduce((acc, c) => acc + c.mortgage.budget, 0);
       expect(r.totalBudget).toBe(sum);
     },
   );
+
+  // Regression (CI seed -613129901): two clients sharing an id but differing in
+  // income made the id-based assertion compare a result against the wrong input.
+  test('duplicate client ids keep per-client results positionally correct', () => {
+    const base = {
+      label: 'משפחת כהן',
+      cashOnHand: 0,
+      buyerType: 'single' as const,
+      annualRatePct: 5,
+      termYears: 25,
+    };
+    const clients: WorkbenchClientInput[] = [
+      { id: 'c-R', netMonthlyIncome: 5000, ...base },
+      { id: 'c-R', netMonthlyIncome: 5002, ...base },
+    ];
+    const r = computeWorkbench(new DealStore([]), { clients });
+    r.clients.forEach((c, i) => {
+      const income = (clients[i] as WorkbenchClientInput).netMonthlyIncome;
+      expect(c.mortgage.maxMonthlyPayment).toBeLessThanOrEqual(Math.round(income * PTI_CEILING));
+    });
+  });
 
   test('flags enoughData per client from the matching-deal count', () => {
     // 6 deals at 1.8M in חולון → a 20k/500k single buyer clears the MIN_SAMPLE=5 floor

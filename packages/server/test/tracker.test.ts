@@ -22,7 +22,9 @@ describe('ScraperTracker', () => {
   test('a client crossing the limit is flagged, persists, expires after 24h, and can be unflagged', () => {
     const stateDir = mkdtempSync(path.join(dir, 'b-'));
     const tracker = new ScraperTracker(stateDir);
-    const t0 = Date.parse('2026-08-29T10:00:00Z');
+    // Anchor to the real clock: the reloaded tracker's constructor expires
+    // flags against Date.now(), so a fixed past t0 becomes a time bomb.
+    const t0 = Date.now();
     for (let i = 0; i <= 1001; i++) tracker.track('scraper-1', t0 + i);
     expect(tracker.isFlagged('scraper-1', t0 + 2000)).toBe(true);
 
