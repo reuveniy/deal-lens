@@ -67,6 +67,31 @@ describe('screenFlips invariants', () => {
     }
   });
 
+  // Regression (seed -881425895, path "70:2:0:5:6:8:13:12:12:12:12:13:13"):
+  // two near-identical deals (₪500,000 vs ₪500,001 for the same 37sqm) made the
+  // cheaper one an "opportunity" an epsilon below the median — 0% discount once
+  // rounded, and rounded dealPpsqm equal to the rounded median.
+  test('an epsilon below the area median is not an opportunity', () => {
+    const specs: Spec[] = [
+      {
+        city: 'תל אביב-יפו',
+        neighborhood: 'צפון',
+        size_sqm: 37,
+        price_nis: 500_000,
+        condition: null,
+      },
+      {
+        city: 'תל אביב-יפו',
+        neighborhood: 'צפון',
+        size_sqm: 37,
+        price_nis: 500_001,
+        condition: null,
+      },
+    ];
+    const r = screenFlips(storeFrom(specs), {});
+    expect(r.opportunities).toHaveLength(0);
+  });
+
   test.prop([poolArb])('every opportunity is undervalued vs its area median', (specs) => {
     const store = storeFrom(specs);
     const r = screenFlips(store, {});
